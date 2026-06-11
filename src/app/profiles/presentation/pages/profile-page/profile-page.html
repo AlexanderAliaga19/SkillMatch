@@ -1,0 +1,358 @@
+<section class="profile-page page-enter">
+  <section class="profile-hero">
+    <div class="profile-main">
+      <div class="profile-avatar">
+        {{ profileInitials }}
+      </div>
+
+      <div class="profile-copy">
+        <span class="eyebrow">
+          {{ 'app.profile.hero.eyebrow' | translate }}
+        </span>
+
+        <h1>{{ profileName }}</h1>
+
+        <p class="profile-role">
+          {{ profileRole | translate }} &middot; {{ profileLevel }}
+        </p>
+
+        <p class="profile-description">
+          {{ profileDescription | translate }}
+        </p>
+
+        <div class="hero-actions">
+          <button
+            mat-flat-button
+            class="primary-action"
+            type="button"
+            (click)="startEditing()">
+            {{ 'app.profile.hero.editProfile' | translate }}
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button mat-button class="secondary-action" routerLink="/requests">
+            {{ 'app.profile.hero.viewRequests' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-visual">
+      <div class="availability-card">
+        <mat-icon>event_available</mat-icon>
+
+        <div>
+          <strong>{{ 'app.profile.hero.availability' | translate }}</strong>
+          <span>{{ 'app.profile.availability.modeValue' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="floating-profile-chip chip-one">
+        <mat-icon>code</mat-icon>
+        Angular
+      </div>
+
+      <div class="floating-profile-chip chip-two">
+        <mat-icon>storage</mat-icon>
+        SQL Server
+      </div>
+
+      <div class="floating-profile-chip chip-three">
+        <mat-icon>verified</mat-icon>
+        {{ mentorRatingValue }} {{ 'app.profile.stats.mentorRating' | translate }}
+      </div>
+    </div>
+  </section>
+
+  @if (isEditing) {
+    <mat-card class="panel-card edit-profile-panel">
+      <mat-card-content>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.profile.edit.eyebrow' | translate }}
+            </span>
+
+            <h2>
+              {{ editTitleKey | translate }}
+            </h2>
+          </div>
+        </div>
+
+        <form class="profile-edit-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'app.profile.edit.fullName' | translate }}</mat-label>
+            <input matInput formControlName="fullName" />
+
+            @if (profileForm.controls.fullName.hasError('required')) {
+              <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'app.profile.edit.role' | translate }}</mat-label>
+            <input matInput formControlName="role" />
+
+            @if (profileForm.controls.role.hasError('required')) {
+              <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="wide-field">
+            <mat-label>
+              {{ (isMentor ? 'app.profile.edit.bio' : 'app.profile.edit.description') | translate }}
+            </mat-label>
+            <textarea matInput rows="3" formControlName="description"></textarea>
+            <mat-hint>
+              {{ (isMentor ? 'app.profile.edit.bioHint' : 'app.profile.edit.descriptionHint') | translate }}
+            </mat-hint>
+
+            @if (profileForm.controls.description.hasError('required')) {
+              <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="wide-field">
+            <mat-label>{{ 'app.profile.edit.skills' | translate }}</mat-label>
+            <textarea matInput rows="2" formControlName="skills"></textarea>
+            <mat-hint>{{ 'app.profile.edit.skillsHint' | translate }}</mat-hint>
+
+            @if (profileForm.controls.skills.hasError('required')) {
+              <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+            }
+          </mat-form-field>
+
+          @if (isMentor) {
+            <mat-form-field appearance="fill" class="wide-field">
+              <mat-label>{{ 'app.profile.edit.availability' | translate }}</mat-label>
+              <textarea matInput rows="3" formControlName="availability"></textarea>
+              <mat-hint>{{ 'app.profile.edit.availabilityHint' | translate }}</mat-hint>
+
+              @if (profileForm.controls.availability.hasError('required')) {
+                <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+              }
+            </mat-form-field>
+          } @else {
+            <mat-form-field appearance="fill" class="wide-field">
+              <mat-label>{{ 'app.profile.edit.goals' | translate }}</mat-label>
+              <textarea matInput rows="4" formControlName="goals"></textarea>
+              <mat-hint>{{ 'app.profile.edit.goalsHint' | translate }}</mat-hint>
+
+              @if (profileForm.controls.goals.hasError('required')) {
+                <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+              }
+            </mat-form-field>
+          }
+
+          <div class="edit-actions">
+            <button
+              mat-button
+              class="secondary-action"
+              type="button"
+              [disabled]="isSaving"
+              (click)="cancelEditing()">
+              {{ 'app.profile.edit.cancel' | translate }}
+            </button>
+
+            <button
+              mat-flat-button
+              class="primary-action"
+              type="submit"
+              [class.loading-action]="isSaving"
+              [disabled]="isSaving">
+              {{ (isSaving ? 'app.profile.edit.saving' : 'app.profile.edit.save') | translate }}
+              <mat-icon>{{ isSaving ? 'sync' : 'save' }}</mat-icon>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <section class="stats-grid">
+    @for (stat of stats; track stat.labelKey) {
+      <mat-card class="stat-card" [class]="stat.tone">
+        <mat-card-content>
+          <div class="stat-icon">
+            <mat-icon>{{ stat.icon }}</mat-icon>
+          </div>
+
+          <div>
+            <h2>{{ stat.value }}</h2>
+            <p>{{ stat.labelKey | translate }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </section>
+
+  <section class="profile-grid">
+    <mat-card class="panel-card about-panel">
+      <mat-card-content>
+        <span class="eyebrow">
+          {{ 'app.profile.sections.about' | translate }}
+        </span>
+
+        <h2>
+          {{ 'app.profile.hero.title' | translate }}
+        </h2>
+
+        <p>
+          {{ 'app.profile.about.description' | translate }}
+        </p>
+
+        <div class="skills-section">
+          <h3>{{ 'app.profile.sections.skills' | translate }}</h3>
+
+          <div class="skill-list">
+            @for (skill of skills; track skill) {
+              <mat-chip>{{ skill | translate }}</mat-chip>
+            }
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="panel-card availability-panel">
+      <mat-card-content>
+        <span class="eyebrow">
+          {{ 'app.profile.sections.availability' | translate }}
+        </span>
+
+        <h2>
+          {{ 'app.profile.hero.availability' | translate }}
+        </h2>
+
+        <div class="availability-list">
+          @for (item of availability; track item.labelKey) {
+            <article class="availability-item">
+              <div class="availability-icon">
+                <mat-icon>{{ item.icon }}</mat-icon>
+              </div>
+
+              <div>
+                <span>{{ item.labelKey | translate }}</span>
+                <strong>{{ item.valueKey | translate }}</strong>
+              </div>
+            </article>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    @if (isMentor) {
+      <mat-card class="panel-card mentor-agenda-panel">
+        <mat-card-content>
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">
+                {{ 'app.profile.sessions.eyebrow' | translate }}
+              </span>
+
+              <h2>
+                {{ 'app.profile.sessions.title' | translate }}
+              </h2>
+            </div>
+
+            <button mat-button routerLink="/requests">
+              {{ 'app.profile.sessions.viewAll' | translate }}
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+
+          <div class="profile-session-list">
+            @if (nextSessions.length === 0) {
+              <article class="profile-session-item empty-session-item">
+                <div class="session-icon">
+                  <mat-icon>event_busy</mat-icon>
+                </div>
+
+                <div>
+                  <h3>{{ 'app.profile.sessions.emptyTitle' | translate }}</h3>
+                  <p>{{ 'app.profile.sessions.emptyDescription' | translate }}</p>
+                </div>
+              </article>
+            } @else {
+              @for (request of nextSessions; track request.id) {
+                <article class="profile-session-item" [routerLink]="['/requests', request.id]">
+                  <div class="session-icon">
+                    <mat-icon>event_available</mat-icon>
+                  </div>
+
+                  <div>
+                    <h3>{{ request.titleKey | translate }}</h3>
+                    <p>{{ request.studentName || ('app.requests.cardLabels.student' | translate) }} &middot; {{ request.skill }}</p>
+                    <span>{{ formatSessionDate(request.session!.scheduledAt) }} &middot; {{ request.session!.durationMinutes }} min</span>
+                  </div>
+                </article>
+              }
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <mat-card class="panel-card goals-panel">
+      <mat-card-content>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.profile.sections.about' | translate }}
+            </span>
+
+            <h2>
+              {{ (isMentor ? 'app.profile.sections.mentorFocus' : 'app.profile.sections.goals') | translate }}
+            </h2>
+          </div>
+        </div>
+
+        <div class="goal-list">
+          @for (goal of goals; track goal.titleKey) {
+            <article class="goal-item">
+              <div class="goal-icon">
+                <mat-icon>{{ goal.icon }}</mat-icon>
+              </div>
+
+              <div>
+                <h3>{{ goal.titleKey | translate }}</h3>
+                <p>{{ goal.descriptionKey | translate }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="panel-card activity-panel">
+      <mat-card-content>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.dashboard.activity.eyebrow' | translate }}
+            </span>
+
+            <h2>
+              {{ 'app.profile.sections.activity' | translate }}
+            </h2>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          @for (activity of activities; track activity.titleKey) {
+            <article class="activity-item">
+              <div class="activity-icon">
+                <mat-icon>{{ activity.icon }}</mat-icon>
+              </div>
+
+              <div>
+                <h3>{{ activity.titleKey | translate }}</h3>
+                <p>{{ activity.descriptionKey | translate }}</p>
+                <span>{{ activity.timeKey | translate }}</span>
+              </div>
+            </article>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</section>

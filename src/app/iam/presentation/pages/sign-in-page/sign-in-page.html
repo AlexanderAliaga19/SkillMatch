@@ -1,0 +1,162 @@
+<section class="auth-page sign-in-page page-enter">
+  <section class="auth-visual">
+    <div class="visual-content">
+      <span class="eyebrow">
+        {{ 'public.auth.signIn.visual.eyebrow' | translate }}
+      </span>
+
+      <h1>
+        {{ 'public.auth.signIn.visual.title' | translate }}
+      </h1>
+
+      <p>
+        {{ 'public.auth.signIn.visual.description' | translate }}
+      </p>
+
+      <div class="visual-card match-card">
+        <mat-icon>hub</mat-icon>
+
+        <div>
+          <strong>{{ 'public.auth.signIn.visual.matchReady' | translate }}</strong>
+          <span>{{ 'public.auth.signIn.visual.angularAvailable' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="visual-card requests-card">
+        <mat-icon>assignment</mat-icon>
+
+        <div>
+          <strong>{{ 'public.auth.signIn.visual.activeRequests' | translate }}</strong>
+          <span>SkillMatch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-card-section">
+    <form class="auth-card" [formGroup]="signInForm" autocomplete="off" (ngSubmit)="signIn()">
+      <span class="eyebrow">
+        {{ 'public.auth.signIn.card.eyebrow' | translate }}
+      </span>
+
+      <h2>
+        {{ 'public.auth.signIn.card.title' | translate }}
+      </h2>
+
+      <p>
+        {{ 'public.auth.signIn.card.description' | translate }}
+      </p>
+
+      <div class="form-grid">
+        <mat-form-field appearance="fill">
+          <mat-label>
+            {{ 'public.auth.signIn.card.emailLabel' | translate }}
+          </mat-label>
+
+          <mat-icon matPrefix>mail</mat-icon>
+
+          <input
+            matInput
+            autocomplete="off"
+            type="email"
+            formControlName="email"
+            [placeholder]="'public.auth.signIn.card.emailPlaceholder' | translate" />
+
+          @if (signInForm.controls.email.hasError('required')) {
+            <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+          }
+
+          @if (signInForm.controls.email.hasError('email')) {
+            <mat-error>{{ 'app.forms.errors.email' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>
+            {{ 'public.auth.signIn.card.passwordLabel' | translate }}
+          </mat-label>
+
+          <mat-icon matPrefix>lock</mat-icon>
+
+          <input
+            matInput
+            autocomplete="off"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            formControlName="password"
+            [placeholder]="'public.auth.signIn.card.passwordPlaceholder' | translate" />
+
+          <button
+            matSuffix
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="passwordVisible() ? ('public.auth.signIn.card.hidePassword' | translate) : ('public.auth.signIn.card.showPassword' | translate)"
+            [attr.title]="passwordVisible() ? ('public.auth.signIn.card.hidePassword' | translate) : ('public.auth.signIn.card.showPassword' | translate)"
+            (click)="togglePasswordVisibility()">
+            <mat-icon>{{ passwordVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+
+          @if (signInForm.controls.password.hasError('required')) {
+            <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+          }
+
+          @if (signInForm.controls.password.hasError('minlength')) {
+            <mat-error>{{ 'app.forms.errors.minLength' | translate }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="form-options">
+        <mat-checkbox formControlName="rememberMe">
+          {{ 'public.auth.signIn.card.rememberMe' | translate }}
+        </mat-checkbox>
+
+        <button type="button" class="text-link" (click)="showPasswordHint()">
+          {{ 'public.auth.signIn.card.forgotPassword' | translate }}
+        </button>
+      </div>
+
+      @if (passwordHintVisible()) {
+        <p class="auth-hint">
+          {{ 'public.auth.signIn.card.passwordHint' | translate }}
+        </p>
+      }
+
+      @if (authError) {
+        <p class="auth-error">
+          {{ authError | translate }}
+        </p>
+      }
+
+      <button
+        mat-flat-button
+        class="primary-auth-button"
+        type="submit"
+        [disabled]="isLoading">
+        {{ 'public.auth.signIn.card.primaryAction' | translate }}
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+
+      <div class="auth-divider">
+        <span>{{ 'public.auth.signIn.card.divider' | translate }}</span>
+      </div>
+
+      <button
+        mat-button
+        class="university-button"
+        type="button"
+        [disabled]="isLoading"
+        (click)="signInWithUniversityAccount()">
+        <mat-icon>school</mat-icon>
+        {{ 'public.auth.signIn.card.universityAccount' | translate }}
+      </button>
+
+      <p class="auth-switch">
+        {{ 'public.auth.signIn.card.newUser' | translate }}
+
+        <a routerLink="/sign-up">
+          {{ 'public.auth.signIn.card.createAccount' | translate }}
+        </a>
+      </p>
+    </form>
+  </section>
+</section>

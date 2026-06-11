@@ -1,0 +1,1241 @@
+{
+  "brand": {
+    "name": "SkillMatch",
+    "tagline": "Matching de mentoría académica",
+    "workspaceTagline": "Espacio de mentoría"
+  },
+  "public": {
+    "nav": {
+      "home": "Inicio",
+      "explore": "Explorar",
+      "signIn": "Iniciar sesión",
+      "signUp": "Registrarse",
+      "getStarted": "Empezar"
+    },
+    "landing": {
+      "hero": {
+        "eyebrow": "Plataforma SkillMatch",
+        "title": "Encuentra el mentor académico correcto antes de quedarte estancado.",
+        "description": "SkillMatch conecta estudiantes que necesitan ayuda con mentores que ya dominan los cursos, tecnologías y habilidades que quieren aprender.",
+        "primaryAction": "Empezar",
+        "secondaryAction": "Explorar mentores"
+      },
+      "stats": {
+        "matchAccuracy": "Precisión de matching",
+        "availableMentors": "Mentores disponibles",
+        "averageResponse": "Respuesta promedio"
+      },
+      "preview": {
+        "eyebrow": "Matching inteligente",
+        "title": "Mejor mentor para Angular",
+        "verifiedMentors": "Mentores verificados",
+        "fastHelp": "Ayuda rápida",
+        "studentNetwork": "Red estudiantil"
+      },
+      "skills": {
+        "title": "Habilidades populares"
+      },
+      "howItWorks": {
+        "eyebrow": "Cómo funciona",
+        "title": "De la duda al mentor ideal en tres pasos.",
+        "description": "SkillMatch está diseñado para que la ayuda académica sea más fácil, rápida y organizada para los estudiantes.",
+        "steps": {
+          "goal": {
+            "title": "Crea tu objetivo de aprendizaje",
+            "description": "Indica qué curso, tecnología o tema necesitas reforzar."
+          },
+          "match": {
+            "title": "Recibe recomendaciones inteligentes",
+            "description": "La plataforma recomienda mentores según habilidades, nivel, calificación y disponibilidad."
+          },
+          "learn": {
+            "title": "Empieza a aprender más rápido",
+            "description": "Envía una solicitud, conecta con un mentor y avanza con apoyo enfocado."
+          }
+        }
+      },
+      "showcase": {
+        "eyebrow": "Por qué SkillMatch",
+        "title": "Una forma más inteligente de pedir ayuda y encontrar personas que realmente puedan guiarte.",
+        "description": "En lugar de buscar al azar o preguntar en grupos, los estudiantes pueden crear solicitudes específicas y recibir coincidencias basadas en señales académicas útiles.",
+        "centerLabel": "SkillMatch",
+        "benefits": {
+          "skillMatching": {
+            "title": "Matching por habilidades",
+            "description": "Encuentra mentores por habilidades reales, no por búsqueda aleatoria."
+          },
+          "availability": {
+            "title": "Disponibilidad primero",
+            "description": "Prioriza mentores que puedan ayudarte pronto."
+          },
+          "profiles": {
+            "title": "Perfiles de mentores estudiantes",
+            "description": "Muestra experiencia, calificaciones y fortalezas académicas."
+          },
+          "progress": {
+            "title": "Progreso de aprendizaje",
+            "description": "Haz seguimiento a tus solicitudes, objetivos y crecimiento."
+          }
+        }
+      },
+      "cta": {
+        "eyebrow": "Empieza ahora",
+        "title": "Construye tu red de apoyo académico con SkillMatch.",
+        "description": "Crea tu perfil, explora mentores y empieza a conectar según tus objetivos reales de aprendizaje.",
+        "primaryAction": "Crear cuenta",
+        "secondaryAction": "Ver panel"
+      }
+    },
+    "explore": {
+      "hero": {
+        "eyebrow": "Explora SkillMatch",
+        "title": "Vista previa de mentores antes de crear tu cuenta.",
+        "description": "Descubre cómo SkillMatch recomienda mentores académicos según habilidades, disponibilidad, calificación y objetivos de aprendizaje.",
+        "primaryAction": "Unirme a SkillMatch",
+        "secondaryAction": "Volver al inicio"
+      },
+      "preview": {
+        "scoreLabel": "Mejor match público",
+        "verified": "Verificado"
+      },
+      "skills": {
+        "title": "Habilidades populares de mentores"
+      },
+      "catalog": {
+        "eyebrow": "Vista pública",
+        "title": "Mentores destacados",
+        "viewAll": "Ver catálogo completo",
+        "match": "match",
+        "requestAfterSignUp": "Solicitar al registrarme"
+      },
+      "conversion": {
+        "eyebrow": "¿Quieres la experiencia completa?",
+        "title": "Crea tu cuenta para desbloquear perfiles completos de mentores.",
+        "description": "Regístrate para enviar solicitudes, ver disponibilidad detallada, guardar mentores y recibir recomendaciones más inteligentes.",
+        "action": "Empezar"
+      }
+    },
+    "auth": {
+      "signIn": {
+        "visual": {
+          "eyebrow": "Bienvenido de nuevo",
+          "title": "Continúa construyendo tu red de apoyo académico.",
+          "description": "Inicia sesión para descubrir mentores, administrar tus solicitudes y seguir mejorando tu ruta de aprendizaje con SkillMatch.",
+          "matchReady": "Match de mentor listo",
+          "angularAvailable": "Mentor de Angular disponible",
+          "activeRequests": "3 solicitudes activas"
+        },
+        "card": {
+          "eyebrow": "SkillMatch",
+          "title": "Inicia sesión en tu cuenta",
+          "description": "Accede a tu panel y continúa conectando con mentores académicos.",
+          "emailLabel": "Correo electrónico",
+          "emailPlaceholder": "alexander@email.com",
+          "passwordLabel": "Contraseña",
+          "passwordPlaceholder": "Ingresa tu contraseña",
+          "showPassword": "Mostrar contraseña",
+          "hidePassword": "Ocultar contraseña",
+          "rememberMe": "Recordarme",
+          "forgotPassword": "¿Olvidaste tu contraseña?",
+          "primaryAction": "Iniciar sesión",
+          "divider": "o continúa con",
+          "universityAccount": "Cuenta universitaria",
+          "newUser": "¿Nuevo en SkillMatch?",
+          "createAccount": "Crear una cuenta",
+          "passwordHint": "Para el MVP, usa student@skillmatch.com con la contraseña student123."
+        }
+      },
+      "signUp": {
+        "card": {
+          "eyebrow": "Únete a SkillMatch",
+          "title": "Crea tu cuenta",
+          "description": "Empieza a conectar con estudiantes, mentores y habilidades que encajan con tus objetivos académicos.",
+          "firstNameLabel": "Nombre",
+          "firstNamePlaceholder": "Alexander",
+          "lastNameLabel": "Apellido",
+          "lastNamePlaceholder": "Aliaga",
+          "emailLabel": "Correo electrónico",
+          "emailPlaceholder": "alexander@email.com",
+          "passwordLabel": "Contraseña",
+          "passwordPlaceholder": "Crea una contraseña segura",
+          "showPassword": "Mostrar contraseña",
+          "hidePassword": "Ocultar contraseña",
+          "primaryAction": "Crear cuenta",
+          "alreadyHaveAccount": "¿Ya tienes una cuenta?",
+          "signIn": "Iniciar sesión"
+        },
+        "roles": {
+          "student": {
+            "title": "Estudiante",
+            "description": "Encuentra mentores y solicita ayuda académica."
+          },
+          "mentor": {
+            "title": "Mentor",
+            "description": "Comparte tu conocimiento y ayuda a otros estudiantes."
+          }
+        },
+        "visual": {
+          "eyebrow": "Red académica",
+          "title": "Convierte tus habilidades en conexiones reales.",
+          "description": "SkillMatch ayuda a los estudiantes a encontrar el mentor correcto en el momento adecuado, mientras los mentores ganan experiencia ayudando a otros a crecer."
+        },
+        "benefits": {
+          "recommendations": "Recomendaciones inteligentes de mentores",
+          "support": "Apoyo académico basado en habilidades",
+          "tracking": "Seguimiento de tus solicitudes de aprendizaje"
+        }
+      }
+    }
+  },
+  "app": {
+    "nav": {
+      "dashboard": "Panel",
+      "mentors": "Mentores",
+      "requests": "Solicitudes",
+      "profile": "Perfil",
+      "admin": "Admin",
+      "settings": "Configuración"
+    },
+    "toolbar": {
+      "title": "Espacio de trabajo SkillMatch",
+      "subtitle": "Panel interno de mentoría académica",
+      "publicSite": "Sitio público",
+      "signOut": "Cerrar sesión"
+    },
+    "workspaceCard": {
+      "title": "Matching inteligente",
+      "subtitle": "Encuentra mentores más rápido"
+    },
+    "notifications": {
+      "label": "Notificaciones del workspace",
+      "closeLabel": "Cerrar notificaciones",
+      "eyebrow": "Bandeja de actividad",
+      "title": "Notificaciones",
+      "unread": "avisos",
+      "none": "Sin avisos",
+      "open": "Abrir",
+      "footerAction": "Revisar solicitudes",
+      "emptyTitle": "Todo al día",
+      "emptyDescription": "Las sesiones y acciones pendientes aparecerán aquí.",
+      "session": {
+        "title": "Sesión próxima",
+        "description": "Hay una sesión de mentoría programada lista para revisar."
+      },
+      "review": {
+        "title": "Review pendiente",
+        "description": "Califica tu sesión completada para actualizar el puntaje del mentor."
+      },
+      "schedule": {
+        "title": "Falta programar",
+        "description": "Un estudiante con match espera horario de sesión."
+      },
+      "progress": {
+        "title": "Sesión en progreso",
+        "description": "Una solicitud activa está lista para continuar."
+      },
+      "admin": {
+        "title": "Revisión admin pendiente",
+        "description": "Hay solicitudes abiertas que necesitan supervisión del sistema."
+      }
+    },
+    "admin": {
+      "hero": {
+        "eyebrow": "Consola Admin",
+        "title": "Controla SkillMatch con señales reales del sistema.",
+        "description": "Revisa usuarios, roles, solicitudes, sesiones y calidad de mentores desde una vista protegida.",
+        "refresh": "Actualizar",
+        "back": "Volver al panel",
+        "control": "Control del sistema",
+        "users": "Usuarios",
+        "sessions": "Sesiones",
+        "reviews": "Reviews"
+      },
+      "states": {
+        "loading": "Cargando datos de admin...",
+        "errorTitle": "Datos de admin no disponibles",
+        "errorDescription": "Solo usuarios admin pueden acceder a este workspace protegido."
+      },
+      "summary": {
+        "users": "Usuarios totales",
+        "requests": "Solicitudes totales",
+        "scheduled": "Sesiones programadas",
+        "rating": "Rating promedio"
+      },
+      "roles": {
+        "students": "Estudiantes",
+        "mentors": "Mentores",
+        "admins": "Admins",
+        "reviews": "Reviews"
+      },
+      "users": {
+        "eyebrow": "Usuarios",
+        "title": "Cuentas recientes",
+        "searchPlaceholder": "Buscar usuarios, correo o rol",
+        "roleLabel": "Rol",
+        "active": "Activo",
+        "suspended": "Suspendido",
+        "currentUser": "Tu cuenta",
+        "emptyTitle": "No hay usuarios en este filtro",
+        "emptyDescription": "Prueba otro rol o actualiza el panel de administración."
+      },
+      "requests": {
+        "eyebrow": "Solicitudes",
+        "title": "Actividad reciente",
+        "searchPlaceholder": "Buscar solicitudes, estudiantes, mentores o habilidades",
+        "emptyTitle": "No hay solicitudes en este filtro",
+        "emptyDescription": "Las solicitudes recientes aparecerán aquí cuando coincidan con este estado."
+      },
+      "actions": {
+        "clear": "Limpiar filtros",
+        "refresh": "Actualizar datos",
+        "export": "Exportar CSV",
+        "open": "Abrir",
+        "delete": "Eliminar",
+        "suspend": "Suspender",
+        "activate": "Activar"
+      },
+      "filters": {
+        "allRoles": "Todos los roles",
+        "students": "Estudiantes",
+        "mentors": "Mentores",
+        "admins": "Admins",
+        "allStatuses": "Todos los estados"
+      }
+    },
+    "dashboard": {
+      "hero": {
+        "eyebrow": "Panel de SkillMatch",
+        "title": "Construye tu red académica con mejores coincidencias de mentores.",
+        "description": "Revisa tu progreso de aprendizaje, descubre recomendaciones de mentores y administra tus solicitudes de ayuda académica desde un espacio profesional.",
+        "findMentor": "Buscar mentor",
+        "createRequest": "Crear solicitud",
+        "mentorEyebrow": "Espacio de mentor",
+        "mentorTitle": "Acompaña solicitudes asignadas desde un panel enfocado.",
+        "mentorDescription": "Revisa solicitudes con match, avanza sesiones y mantén tu perfil alineado con las habilidades que los estudiantes necesitan.",
+        "viewAssigned": "Ver solicitudes asignadas",
+        "updateProfile": "Actualizar perfil",
+        "skillMatch": "Match de habilidad",
+        "mentorReady": "Mentor listo",
+        "adminEyebrow": "Vista admin",
+        "adminTitle": "Supervisa SkillMatch sin romper el flujo de estudiantes.",
+        "adminDescription": "Revisa solicitudes, mentores, sesiones y actividad del sistema desde un espacio protegido de administración.",
+        "openAdmin": "Abrir panel admin",
+        "reviewRequests": "Revisar solicitudes"
+      },
+      "summary": {
+        "availableMentors": "Mentores disponibles",
+        "activeRequests": "Solicitudes activas",
+        "skillMatches": "Matches de habilidades",
+        "learningStreak": "Racha de aprendizaje",
+        "assignedRequests": "Solicitudes asignadas",
+        "activeMentorRequests": "Sesiones activas",
+        "completedSessions": "Sesiones completadas",
+        "focusSkills": "Habilidades foco",
+        "thisWeek": "+8 esta semana",
+        "inProgress": "3 en progreso",
+        "highCompatibility": "Alta compatibilidad",
+        "keepGoing": "Sigue así",
+        "catalogReady": "Catálogo de mentores listo",
+        "activeNow": "Abiertas ahora",
+        "noActiveRequests": "Sin solicitudes activas",
+        "scheduledSessions": "Sesiones programadas",
+        "nextSessionReady": "Próxima sesión lista",
+        "noScheduledSessions": "Sin sesiones programadas",
+        "assignedQueue": "Estudiantes esperando",
+        "noAssignedRequests": "Sin solicitudes asignadas",
+        "sessionsInProgress": "Listo para apoyar",
+        "completedSupport": "Apoyo completado",
+        "startMentoring": "Empieza a mentorizar",
+        "profileReady": "Perfil listo",
+        "noFocusSkills": "Agrega habilidades",
+        "matchesFound": "Matches encontrados",
+        "noSkillMatches": "Sin matches todavía",
+        "startStreak": "Empieza tu racha",
+        "adminActiveRequests": "Solicitudes abiertas",
+        "adminQueue": "Necesitan revisión",
+        "adminMatches": "Matches de mentores"
+      },
+      "recommended": {
+        "eyebrow": "Recomendado",
+        "title": "Mejores matches de mentores",
+        "viewAll": "Ver todo",
+        "match": "match"
+      },
+      "assigned": {
+        "eyebrow": "Trabajo asignado",
+        "title": "Estudiantes esperando apoyo",
+        "viewAll": "Ver solicitudes",
+        "emptyTitle": "Aún no tienes solicitudes asignadas",
+        "emptyDescription": "Cuando un estudiante haga match con tu perfil de mentor, su solicitud aparecerá aquí.",
+        "emptyAction": "Revisar disponibilidad"
+      },
+      "sessions": {
+        "eyebrow": "Próximas sesiones",
+        "title": "Siguientes reuniones programadas",
+        "viewAll": "Ver todo",
+        "emptyTitle": "Sin sesiones programadas",
+        "emptyDescription": "Cuando una solicitud tenga fecha y hora, aparecerá aquí para que ambos sepan qué sigue.",
+        "emptyStudentAction": "Crear una solicitud",
+        "emptyMentorAction": "Abrir cola asignada",
+        "emptyAdminAction": "Revisar actividad"
+      },
+      "progress": {
+        "eyebrow": "Progreso de aprendizaje",
+        "title": "Ruta frontend",
+        "description": "Estás cada vez más cerca de tu objetivo frontend. Sigue construyendo proyectos y pidiendo feedback a mentores.",
+        "completed": "Completado"
+      },
+      "activity": {
+        "eyebrow": "Línea de tiempo",
+        "title": "Actividad reciente",
+        "refresh": "Actualizar",
+        "emptyTitle": "Aún no hay actividad reciente",
+        "emptyDescription": "Las nuevas solicitudes, sesiones y reseñas aparecerán aquí cuando el workspace empiece a moverse.",
+        "emptyStudentAction": "Crear primera solicitud",
+        "emptyMentorAction": "Abrir cola de mentor",
+        "emptyAdminAction": "Abrir consola admin"
+      },
+      "action": {
+        "title": "¿Listo para solicitar ayuda?",
+        "description": "Crea una solicitud enfocada y SkillMatch sugerirá mentores según tus habilidades, nivel y disponibilidad.",
+        "button": "Iniciar solicitud"
+      },
+      "mentorAction": {
+        "title": "Mantén tu perfil de mentor actualizado",
+        "description": "Actualiza tus habilidades y disponibilidad para que SkillMatch te asigne mejores solicitudes de estudiantes.",
+        "button": "Revisar solicitudes"
+      },
+      "mentors": {
+        "camila": {
+          "role": "Mentora Frontend",
+          "skill": "Angular",
+          "availability": "Disponible hoy"
+        },
+        "mateo": {
+          "role": "Mentor Backend",
+          "skill": "ASP.NET Core",
+          "availability": "Mañana"
+        },
+        "lucia": {
+          "role": "Mentora de base de datos",
+          "skill": "SQL Server",
+          "availability": "Pocos cupos"
+        }
+      },
+      "activities": {
+        "newMatch": {
+          "title": "Nuevo match de mentor encontrado",
+          "description": "Hay un mentor de Angular disponible para tu objetivo frontend.",
+          "time": "Hace 8 min"
+        },
+        "requestUpdated": {
+          "title": "Solicitud actualizada",
+          "description": "Tu solicitud de ASP.NET Core recibió una respuesta.",
+          "time": "Hace 26 min"
+        },
+        "skillProgress": {
+          "title": "Tu progreso de habilidad aumentó",
+          "description": "Mejoraste tu puntuación de aprendizaje en TypeScript.",
+          "time": "Hace 1 hora"
+        }
+      },
+      "adminAction": {
+        "title": "¿Necesitas auditar el sistema?",
+        "description": "Abre la consola admin para revisar usuarios, calidad de mentores, solicitudes, sesiones y salud de la plataforma desde un solo lugar.",
+        "button": "Abrir panel admin"
+      }
+    },
+    "mentors": {
+      "hero": {
+        "eyebrow": "Catálogo de mentores",
+        "title": "Descubre mentores que ya dominan lo que quieres aprender.",
+        "description": "Busca por tecnología, curso o habilidad y encuentra estudiantes listos para guiarte con experiencia académica real.",
+        "mentorEyebrow": "Red de mentores",
+        "mentorTitle": "Revisa la red de mentores sin crear solicitudes de estudiante.",
+        "mentorDescription": "Explora perfiles, compara habilidades y mantén tu propio perfil de mentor listo para estudiantes asignados.",
+        "searchLabel": "Buscar mentores, habilidades o cursos",
+        "searchPlaceholder": "Angular, C#, bases de datos, UX...",
+        "matchNow": "Buscar match",
+        "smartMatching": "Matching inteligente",
+        "signals": "Habilidades · Disponibilidad · Calificación",
+        "adminEyebrow": "Auditoría de mentores",
+        "adminTitle": "Revisa cobertura de mentores y calidad de perfiles.",
+        "adminDescription": "Inspecciona habilidades, disponibilidad, ratings y perfiles activos antes de que los estudiantes los usen."
+      },
+      "filters": {
+        "eyebrow": "Explorar por habilidad",
+        "title": "Habilidades populares"
+      },
+      "card": {
+        "rating": "Calificación",
+        "sessions": "Sesiones",
+        "level": "Nivel",
+        "request": "Solicitar mentoría",
+        "viewProfile": "Ver perfil",
+        "manageProfile": "Gestionar perfil",
+        "yourProfile": "Tu perfil"
+      },
+      "empty": {
+        "title": "No se encontraron mentores",
+        "description": "Prueba con otra habilidad, curso o tecnología.",
+        "action": "Limpiar filtros"
+      },
+      "detail": {
+        "hero": {
+          "eyebrow": "Perfil de mentor",
+          "ownEyebrow": "Tu perfil de mentor",
+          "description": "Revisa este perfil de mentor, sus fortalezas académicas, disponibilidad y señales de match antes de solicitar una sesión.",
+          "mentorDescription": "Revisa habilidades y posicionamiento de mentores. Las solicitudes las crean estudiantes; los mentores gestionan sesiones asignadas.",
+          "back": "Volver a mentores",
+          "request": "Solicitar mentoría",
+          "manageProfile": "Gestionar perfil",
+          "mentorOnlyNote": "Solo vista de mentor",
+          "match": "Match de habilidad"
+        },
+        "sections": {
+          "overview": "Resumen del mentor",
+          "skills": "Habilidades principales",
+          "availability": "Disponibilidad",
+          "performance": "Rendimiento del mentor",
+          "about": "Sobre este mentor",
+          "nextSteps": "Antes de solicitar"
+        },
+        "labels": {
+          "university": "Universidad",
+          "mainSkill": "Habilidad principal",
+          "level": "Nivel",
+          "rating": "Calificación",
+          "sessions": "Sesiones",
+          "response": "Tiempo de respuesta"
+        },
+        "about": {
+          "description": "Este mentor tiene experiencia ayudando a estudiantes a comprender temas académicos mediante explicaciones prácticas, ejemplos claros y guía basada en proyectos."
+        },
+        "availability": {
+          "title": "Disponibilidad real del mentor.",
+          "description": "Estos horarios vienen del perfil del mentor y ayudan al estudiante a elegir una hora realista antes de crear la sesión.",
+          "emptyTitle": "Sin horarios publicados",
+          "emptyDescription": "Este mentor todavía no agregó disponibilidad."
+        },
+        "nextSteps": {
+          "requestGoal": "Prepara un objetivo claro de aprendizaje para la sesión.",
+          "shareContext": "Menciona tu bloqueo actual y lo que ya intentaste.",
+          "bringQuestions": "Lleva preguntas específicas para aprovechar mejor la sesión.",
+          "updateSkills": "Mantén tus habilidades y descripción de mentor actualizadas.",
+          "updateAvailability": "Revisa tu disponibilidad para que los estudiantes sepan cuándo puedes ayudar.",
+          "assignedRequests": "Usa Solicitudes para gestionar estudiantes asignados a tu perfil.",
+          "compareSkills": "Compara las habilidades de este mentor con tus áreas principales.",
+          "reviewAvailability": "Revisa cómo este perfil presenta disponibilidad y fortalezas.",
+          "sharePractice": "Usa perfiles sólidos como referencia para mejorar tu propio perfil."
+        },
+        "notFound": {
+          "title": "Mentor no encontrado",
+          "description": "El perfil del mentor que buscas no existe o no está disponible.",
+          "action": "Volver a mentores"
+        }
+      }
+    },
+    "requests": {
+      "hero": {
+        "eyebrow": "Solicitudes de ayuda",
+        "title": "Gestiona tus solicitudes de apoyo académico en un solo lugar.",
+        "description": "Crea solicitudes enfocadas, revisa su estado y conecta con mentores que pueden ayudarte a avanzar más rápido.",
+        "primaryAction": "Crear solicitud",
+        "secondaryAction": "Ver mentores",
+        "mentorEyebrow": "Solicitudes asignadas",
+        "mentorTitle": "Gestiona las solicitudes academicas asignadas a tu perfil de mentor.",
+        "mentorDescription": "Revisa el contexto del estudiante, avanza sesiones activas y completa solicitudes cuando se alcance el objetivo.",
+        "mentorSecondaryAction": "Ver perfil",
+        "activeRequests": "Solicitudes activas",
+        "matchedRequests": "Solicitudes con match",
+        "completedRequests": "Solicitudes completadas",
+        "adminEyebrow": "Auditoría de solicitudes",
+        "adminTitle": "Revisa todas las solicitudes académicas de SkillMatch.",
+        "adminDescription": "Inspecciona solicitudes, mentores asignados, sesiones y progreso sin alterar el flujo de trabajo.",
+        "adminSecondaryAction": "Abrir consola admin"
+      },
+      "mentorWorkbench": {
+        "eyebrow": "Cola de mentor",
+        "title": "Concéntrate en los estudiantes asignados a tu perfil.",
+        "description": "Inicia sesiones con match, completa apoyos activos y mantén tu cola avanzando sin salir del workspace.",
+        "waiting": "Esperando horario",
+        "ready": "Listas para iniciar",
+        "active": "Activas ahora",
+        "completed": "Completadas"
+      },
+      "mentorActionCenter": {
+        "eyebrow": "Centro de accion",
+        "title": "Atiende la siguiente solicitud que necesita tu accion.",
+        "items": "items",
+        "emptyTitle": "Tu cola de mentor esta limpia",
+        "emptyDescription": "Las solicitudes asignadas que necesiten horario, inicio o cierre apareceran aqui.",
+        "waitingTitle": "Esperando horario del estudiante",
+        "waitingDescription": "El estudiante debe elegir un horario segun tu disponibilidad antes de que puedas iniciar.",
+        "readyTitle": "Sesion lista para iniciar",
+        "readyDescription": "Ya hay una hora programada. Abre la solicitud, unete a la reunion e inicia el apoyo cuando empiece la sesion.",
+        "activeTitle": "Apoyo activo en progreso",
+        "activeDescription": "Esta sesion ya esta en progreso. Completala cuando el estudiante alcance el objetivo acordado.",
+        "reviewTitle": "Revisa el contexto del estudiante",
+        "reviewDescription": "Abre la solicitud para leer bloqueo, curso y resultado esperado antes de la sesion.",
+        "openRequest": "Abrir solicitud",
+        "startNow": "Iniciar ahora",
+        "completeNow": "Completar",
+        "reviewAvailability": "Revisar disponibilidad"
+      },
+      "mentorAgenda": {
+        "eyebrow": "Agenda de mentor",
+        "title": "Calendario de próximas sesiones",
+        "upcomingCount": "próximas",
+        "sessionCount": "sesiones",
+        "startsIn": "Empieza en",
+        "join": "Unirse",
+        "emptyTitle": "Sin sesiones programadas",
+        "emptyDescription": "Programa una solicitud con match y aparecera aqui con estudiante, habilidad y hora."
+      },
+      "sessionHistory": {
+        "eyebrow": "Historial de sesiones",
+        "title": "Sesiones de mentoria cerradas",
+        "items": "items",
+        "emptyTitle": "Aun no hay historial",
+        "emptyDescription": "Las sesiones completadas y canceladas apareceran aqui cuando las cierres."
+      },
+      "summary": {
+        "pending": "Pendientes",
+        "matched": "Con match",
+        "inProgress": "En progreso",
+        "completed": "Completadas"
+      },
+      "filters": {
+        "eyebrow": "Resumen de solicitudes",
+        "title": "Haz seguimiento a tus solicitudes",
+        "all": "Todas",
+        "pending": "Pendientes",
+        "matched": "Con match",
+        "inProgress": "En progreso",
+        "completed": "Completadas"
+      },
+      "cards": {
+        "angular": {
+          "title": "Necesito ayuda con rutas en Angular",
+          "course": "Desarrollo Frontend",
+          "description": "Necesito entender rutas anidadas, layouts y guards para mi proyecto en Angular."
+        },
+        "backend": {
+          "title": "Autenticación JWT en ASP.NET Core",
+          "course": "Desarrollo Backend",
+          "description": "Quiero orientación para implementar login seguro con JWT, roles y endpoints protegidos."
+        },
+        "database": {
+          "title": "Optimización de consultas en SQL Server",
+          "course": "Sistemas de Base de Datos",
+          "description": "Necesito ayuda para mejorar joins, índices y rendimiento de consultas en un proyecto académico."
+        }
+      },
+      "cardLabels": {
+        "status": "Estado",
+        "skill": "Habilidad",
+        "mentor": "Mentor",
+        "student": "Estudiante",
+        "created": "Creado",
+        "session": "Sesión",
+        "viewDetails": "Ver detalles",
+        "edit": "Editar",
+        "findMentor": "Buscar mentor",
+        "scheduleSession": "Programar sesión",
+        "upcomingSession": "Sesión próxima",
+        "startSession": "Iniciar sesión",
+        "completeSession": "Completar"
+      },
+      "status": {
+        "pending": "Pendiente",
+        "matched": "Con match",
+        "inProgress": "En progreso",
+        "completed": "Completado"
+      },
+      "mentorNames": {
+        "notAssigned": "Aún no asignado",
+        "camila": "Camila Torres",
+        "mateo": "Mateo Rivera",
+        "lucia": "Lucía Mendoza",
+        "diego": "Diego Salazar"
+      },
+      "dates": {
+        "today": "Hoy",
+        "yesterday": "Ayer",
+        "twoDaysAgo": "Hace 2 días"
+      },
+      "insights": {
+        "eyebrow": "Insights inteligentes",
+        "title": "Tus solicitudes están siendo más específicas.",
+        "description": "Las solicitudes claras, con habilidades, objetivos y resultados esperados, reciben mejores recomendaciones de mentores.",
+        "tipTitle": "Consejo pro",
+        "tipDescription": "Agrega el curso, tema, bloqueo actual y lo que ya intentaste antes de pedir ayuda.",
+        "quality": "Calidad",
+        "course": "Curso",
+        "goal": "Objetivo",
+        "context": "Contexto"
+      },
+      "mentorInsights": {
+        "eyebrow": "Ritmo de mentor",
+        "title": "Una cola clara hace que cada sesión sea más fácil de atender.",
+        "description": "Usa las solicitudes con match como sala de espera, avanza sesiones activas y completa solicitudes solo cuando se alcance el objetivo del estudiante.",
+        "tipDescription": "Antes de iniciar una sesión, revisa curso, bloqueo y resultado esperado para responder con precisión."
+      },
+      "emptyState": {
+        "title": "Aún no tienes solicitudes",
+        "description": "Crea tu primera solicitud de ayuda académica y SkillMatch sugerirá mentores según tus necesidades.",
+        "mentorTitle": "Aun no tienes solicitudes de estudiantes asignadas",
+        "mentorDescription": "Las nuevas solicitudes con match apareceran aqui cuando los estudiantes elijan tu perfil o el motor de matching te las asigne.",
+        "action": "Crear primera solicitud",
+        "adminTitle": "Aún no hay solicitudes en el sistema",
+        "adminDescription": "Cuando los estudiantes creen solicitudes de ayuda académica, aparecerán aquí para revisión admin."
+      },
+      "form": {
+        "hero": {
+          "eyebrow": "Nueva solicitud",
+          "title": "Crea una solicitud de ayuda académica clara.",
+          "description": "Cuéntale a SkillMatch qué necesitas, qué intentaste y qué habilidad quieres mejorar. Las solicitudes claras reciben mejores matches de mentores.",
+          "editEyebrow": "Editar solicitud",
+          "editTitle": "Mejora tu solicitud de ayuda académica.",
+          "editDescription": "Actualiza el curso, habilidad, contexto y resultado esperado antes de continuar con la mentoría."
+        },
+        "fields": {
+          "title": "Título de la solicitud",
+          "titlePlaceholder": "Ejemplo: Necesito ayuda con rutas en Angular",
+          "course": "Curso o área",
+          "coursePlaceholder": "Desarrollo Frontend",
+          "skill": "Habilidad principal",
+          "skillPlaceholder": "Angular",
+          "urgency": "Nivel de urgencia",
+          "description": "Describe tu problema",
+          "descriptionPlaceholder": "Explica en qué necesitas ayuda, qué intentaste y qué resultado esperas lograr.",
+          "descriptionHint": "Incluye tu bloqueo, lo que intentaste y el resultado que esperas."
+        },
+        "urgency": {
+          "low": "Baja",
+          "medium": "Media",
+          "high": "Alta"
+        },
+        "course": {
+          "frontend": "Desarrollo Frontend",
+          "backend": "Desarrollo Backend"
+        },
+        "path": {
+          "eyebrow": "Ruta inteligente",
+          "title": "SkillMatch usará esta ruta para el matching.",
+          "area": "Área",
+          "skill": "Habilidad",
+          "matching": "Matching",
+          "emptyCourse": "Elige un área",
+          "emptySkill": "Elige una habilidad",
+          "defaultHint": "Elige un área para afinar el match",
+          "frontendHint": "Ruta de mentor frontend",
+          "backendHint": "Ruta de mentor backend"
+        },
+        "selectedMentor": {
+          "eyebrow": "Mentor seleccionado"
+        },
+        "actions": {
+          "create": "Crear solicitud",
+          "save": "Guardar cambios",
+          "cancel": "Cancelar",
+          "back": "Volver a solicitudes",
+          "creating": "Creando...",
+          "saving": "Guardando..."
+        },
+        "tips": {
+          "title": "Cómo escribir una mejor solicitud",
+          "specific": "Sé específico con el curso, tema y bloqueo.",
+          "context": "Menciona qué intentaste antes de pedir ayuda.",
+          "goal": "Explica qué quieres lograr después de la sesión."
+        },
+        "visual": {
+          "request": "Solicitud",
+          "course": "Curso",
+          "skill": "Habilidad",
+          "match": "Match"
+        }
+      },
+      "detail": {
+        "hero": {
+          "eyebrow": "Detalle de solicitud",
+          "mentorEyebrow": "Solicitud de estudiante asignada",
+          "title": "Revisa tu solicitud de ayuda académica.",
+          "description": "Consulta la información de la solicitud, mentor asignado, estado y siguientes pasos para este objetivo de aprendizaje.",
+          "mentorDescription": "Revisa el contexto del estudiante, inicia la sesión cuando estés listo y complétala cuando se alcance el objetivo.",
+          "back": "Volver a solicitudes",
+          "edit": "Editar solicitud",
+          "delete": "Eliminar",
+          "findMentor": "Buscar mentor",
+          "markProgress": "Marcar en progreso",
+          "complete": "Completar solicitud",
+          "completed": "Completada",
+          "adminEyebrow": "Auditoría de solicitud",
+          "adminDescription": "Inspecciona esta solicitud, el contexto del estudiante, mentor asignado y estado de sesión sin alterar acciones de estudiante o mentor."
+        },
+        "sections": {
+          "overview": "Resumen de la solicitud",
+          "student": "Contexto del estudiante",
+          "description": "Descripción del problema",
+          "mentor": "Mentor asignado",
+          "timeline": "Línea de tiempo",
+          "nextSteps": "Siguientes pasos recomendados"
+        },
+        "labels": {
+          "course": "Curso",
+          "skill": "Habilidad",
+          "status": "Estado",
+          "created": "Creado",
+          "mentor": "Mentor",
+          "urgency": "Urgencia"
+        },
+        "student": {
+          "noEmail": "Correo no disponible"
+        },
+        "mentor": {
+          "notAssignedTitle": "Aún no hay mentor asignado",
+          "notAssignedDescription": "SkillMatch puede recomendar mentores según la habilidad y el tema de esta solicitud.",
+          "assignedDescription": "Este mentor coincide con tu solicitud por compatibilidad de habilidades, calificación y disponibilidad.",
+          "viewProfile": "Ver perfil del mentor"
+        },
+        "session": {
+          "eyebrow": "Horario de sesión",
+          "title": "Programa la sesión de mentoría.",
+          "description": "Elige fecha, duración y enlace opcional antes de mover esta solicitud a progreso.",
+          "scheduledTitle": "Sesión de mentoría programada.",
+          "scheduledDescription": "Ambas partes ya tienen una hora clara para reunirse y trabajar esta solicitud.",
+          "upcomingTitle": "Sesión de mentoría próxima.",
+          "upcomingDescription": "La sesión ya está lista. Únete desde aquí cuando llegue la hora acordada.",
+          "activeTitle": "Sesión en curso.",
+          "activeDescription": "Usa esta solicitud como espacio de trabajo mientras estudiante y mentor resuelven el bloqueo.",
+          "completedTitle": "Sesión completada.",
+          "completedDescription": "Esta sesión de mentoría quedó cerrada y lista para el feedback del estudiante.",
+          "startsIn": "Empieza en",
+          "joinMeeting": "Unirse a la reunión",
+          "action": "Programar sesión",
+          "saveChanges": "Guardar sesión",
+          "saving": "Guardando sesión...",
+          "reschedule": "Cambiar horario",
+          "cancel": "Cancelar sesión",
+          "openLink": "Abrir enlace",
+          "noLink": "Enlace pendiente",
+          "suggestions": "Horarios sugeridos según la disponibilidad del mentor",
+          "status": {
+            "scheduled": "Programada",
+            "completed": "Completada",
+            "cancelled": "Cancelada"
+          },
+          "labels": {
+            "when": "Cuándo",
+            "duration": "Duración",
+            "link": "Enlace"
+          },
+          "form": {
+            "when": "Fecha y hora",
+            "duration": "Duración en minutos",
+            "link": "Enlace de reunión",
+            "notes": "Notas de la sesión",
+            "linkPlaceholder": "Ejemplo: https://meet.google.com/abc-defg-hij",
+            "notesPlaceholder": "Ejemplo: Traer el archivo de rutas y la captura del error.",
+            "invalid": "Completa la fecha, hora y duración antes de programar.",
+            "durationInvalid": "Elige una duración entre 30 y 180 minutos."
+          }
+        },
+        "workflow": {
+          "eyebrow": "Flujo del mentor",
+          "waitingTitle": "Esperando que el estudiante programe la sesión.",
+          "waitingDescription": "Esta solicitud ya está asignada a ti. El siguiente paso lo hace el estudiante: debe elegir un horario según tu disponibilidad antes de que puedas iniciar.",
+          "readyTitle": "Sesión programada. Lista para iniciar.",
+          "readyDescription": "Únete a la reunión cuando llegue la hora y mueve la solicitud a en progreso cuando empiece el apoyo activo.",
+          "activeTitle": "Sesión en progreso.",
+          "activeDescription": "Usa esta solicitud como espacio de trabajo y complétala solo cuando el estudiante alcance el objetivo acordado.",
+          "completedTitle": "Solicitud de mentoría completada.",
+          "completedDescription": "Esta sesión quedó cerrada. El estudiante ya puede dejar una reseña y tu puntaje de mentor se actualizará.",
+          "waitingAction": "Esperando horario",
+          "reviewAvailability": "Revisar disponibilidad",
+          "startAction": "Iniciar sesión",
+          "completeAction": "Completar sesión",
+          "doneAction": "Completada",
+          "steps": {
+            "matched": "Con match",
+            "scheduled": "Programada",
+            "completed": "Completada"
+          }
+        },
+        "mentorNextAction": {
+          "eyebrow": "Siguiente accion del mentor",
+          "waitingTitle": "Manten esta solicitud lista mientras el estudiante programa.",
+          "waitingDescription": "Aun no puedes iniciar porque falta definir el horario. Revisa tu disponibilidad y el contexto del estudiante para que todo este listo cuando elija un espacio.",
+          "readyTitle": "Inicia la sesion programada cuando empiece.",
+          "readyDescription": "El estudiante ya eligio una hora. Unete a la reunion si hay enlace y mueve la solicitud a en progreso cuando empiece el apoyo.",
+          "activeTitle": "Cierra la sesion cuando se alcance el objetivo.",
+          "activeDescription": "Esta solicitud esta en progreso. Mantenla abierta como espacio compartido y completala solo cuando el bloqueo este resuelto.",
+          "completedTitle": "Este flujo de mentoria esta completo.",
+          "completedDescription": "La solicitud esta cerrada. El estudiante puede dejar una resena y la sesion queda en tu historial.",
+          "reviewTitle": "Revisa esta solicitud asignada.",
+          "reviewDescription": "Lee el bloqueo, curso, urgencia y habilidad del estudiante antes de avanzar la sesion.",
+          "reviewAvailability": "Revisar disponibilidad",
+          "startAction": "Iniciar sesion",
+          "completeAction": "Completar sesion",
+          "doneAction": "Completada"
+        },
+        "studentWorkflow": {
+          "eyebrow": "Tu siguiente paso",
+          "matchTitle": "Encuentra un mentor para esta solicitud.",
+          "matchDescription": "SkillMatch puede comparar tu habilidad, curso y contexto para recomendarte un mentor.",
+          "scheduleTitle": "Elige cuándo será la sesión.",
+          "scheduleDescription": "Ya tienes mentor asignado. Escoge un horario según su disponibilidad para que ambos sepan cuándo reunirse.",
+          "waitingTitle": "Tu solicitud ya tiene match.",
+          "waitingDescription": "El mentor está asignado. Revisa su perfil y programa la sesión cuando estés listo.",
+          "readyTitle": "Sesión programada. Ten el enlace listo.",
+          "readyDescription": "Ya tienes una hora reservada. Únete cuando empiece la reunión y lleva el contexto que escribiste en esta solicitud.",
+          "activeTitle": "Sesión en progreso.",
+          "activeDescription": "Usa esta solicitud como espacio compartido mientras tú y el mentor trabajan en el bloqueo.",
+          "reviewTitle": "Deja una reseña para cerrar el flujo.",
+          "reviewDescription": "Tu feedback actualiza la calificación del mentor y ayuda a futuros estudiantes a elegir mejor.",
+          "reviewedTitle": "Solicitud completada y calificada.",
+          "reviewedDescription": "Este flujo de mentoría quedó cerrado. Puedes crear una nueva solicitud cuando necesites ayuda otra vez.",
+          "scheduleAction": "Elegir horario",
+          "viewSessionAction": "Ver detalles de sesión",
+          "reviewAction": "Calificar mentor",
+          "doneAction": "Reseña enviada",
+          "steps": {
+            "requested": "Solicitada",
+            "matched": "Con match",
+            "scheduled": "Programada",
+            "review": "Reseña"
+          }
+        },
+        "review": {
+          "eyebrow": "Review de sesión",
+          "completedEyebrow": "Review enviada",
+          "title": "Califica esta sesión de mentoría.",
+          "description": "Tu review actualiza el rating del mentor y ayuda a futuros estudiantes a elegir con más confianza.",
+          "placeholder": "Ejemplo: El mentor me ayudó a entender el bloqueo y me dio pasos prácticos para seguir.",
+          "error": "Escribe un comentario corto antes de enviar.",
+          "action": "Enviar review",
+          "saving": "Guardando review...",
+          "thanks": "Gracias por calificar esta sesión."
+        },
+        "timeline": {
+          "created": "Solicitud creada",
+          "createdDescription": "Tu solicitud de ayuda académica fue registrada en SkillMatch.",
+          "matching": "Proceso de matching",
+          "matchingDescription": "SkillMatch está revisando mentores compatibles para tu solicitud.",
+          "mentorAssigned": "Mentor asignado",
+          "mentorAssignedDescription": "Un mentor compatible puede ayudarte a avanzar."
+        },
+        "nextSteps": {
+          "prepareContext": "Prepara el contexto antes de la sesión.",
+          "shareCode": "Comparte código, capturas o apuntes si ayudan a explicar el problema.",
+          "defineGoal": "Define qué resultado quieres lograr después de la mentoría.",
+          "mentorReviewContext": "Lee el bloqueo y resultado esperado del estudiante antes de responder.",
+          "mentorStartSession": "Mueve la solicitud a en progreso cuando empieces el apoyo activo.",
+          "mentorCloseLoop": "Completa la solicitud solo cuando el estudiante alcance el objetivo acordado.",
+          "adminAuditStatus": "Verifica que el estado de la solicitud coincida con la sesión más reciente.",
+          "adminCheckSession": "Revisa si una solicitud con match ya tiene una sesión programada.",
+          "adminReviewMentor": "Abre el perfil del mentor si la asignación necesita revisión de calidad."
+        },
+        "notFound": {
+          "title": "Solicitud no encontrada",
+          "description": "La solicitud que buscas no existe o fue eliminada.",
+          "action": "Volver a solicitudes"
+        },
+        "matching": {
+          "loading": "Buscando match...",
+          "title": "Buscando tu mejor mentor",
+          "description": "SkillMatch compara habilidades, disponibilidad y contexto de la solicitud para recomendar un mentor compatible.",
+          "success": "Mentor recomendado encontrado",
+          "steps": {
+            "skill": "Analizando habilidad",
+            "availability": "Revisando disponibilidad",
+            "compatibility": "Calculando compatibilidad"
+          }
+        }
+      },
+      "adminInsights": {
+        "eyebrow": "Auditoría admin",
+        "title": "La cola funciona mejor cuando cada solicitud tiene responsable y siguiente paso.",
+        "description": "Usa esta vista para detectar solicitudes sin sesión, matches detenidos y trabajo completado que aún necesita contexto de revisión.",
+        "tipDescription": "Revisa estado, mentor asignado y sesión antes de decidir si una solicitud necesita seguimiento."
+      }
+    },
+    "profile": {
+      "hero": {
+        "eyebrow": "Perfil del estudiante",
+        "title": "Muestra tus habilidades, objetivos y progreso académico.",
+        "description": "Tu perfil de SkillMatch ayuda a los mentores a entender tu ruta de aprendizaje, tus objetivos actuales y las habilidades que quieres mejorar.",
+        "mentorDescription": "Tu perfil de mentor ayuda a los estudiantes a entender tus fortalezas, disponibilidad y el tipo de apoyo academico que puedes brindar.",
+        "editProfile": "Editar perfil",
+        "viewRequests": "Ver solicitudes",
+        "studentRole": "Estudiante de Ingeniería de Software",
+        "availability": "Disponible para sesiones de mentoría"
+      },
+      "stats": {
+        "skillMatches": "Matches de habilidades",
+        "completedRequests": "Solicitudes completadas",
+        "mentorRating": "Calificación",
+        "learningStreak": "Racha de aprendizaje",
+        "assignedRequests": "Solicitudes asignadas",
+        "completedSessions": "Sesiones completadas",
+        "availabilitySlots": "Horarios disponibles"
+      },
+      "sections": {
+        "about": "Sobre el perfil",
+        "skills": "Habilidades principales",
+        "goals": "Objetivos de aprendizaje",
+        "mentorFocus": "Enfoque del mentor",
+        "activity": "Actividad académica reciente",
+        "availability": "Disponibilidad"
+      },
+      "about": {
+        "description": "Enfocado en desarrollo web, arquitectura frontend y fundamentos backend. Actualmente desarrollando SkillMatch como proyecto personal de portafolio usando Angular y ASP.NET Core."
+      },
+      "skills": {
+        "angular": "Angular",
+        "typescript": "TypeScript",
+        "aspnet": "ASP.NET Core",
+        "sql": "SQL Server",
+        "uxui": "UX/UI",
+        "api": "APIs REST"
+      },
+      "goals": {
+        "frontend": {
+          "title": "Mejorar arquitectura frontend",
+          "description": "Practicar layouts, routing, signals y componentes reutilizables en Angular."
+        },
+        "backend": {
+          "title": "Reforzar seguridad backend",
+          "description": "Aprender autenticación JWT, roles y endpoints protegidos con ASP.NET Core."
+        },
+        "database": {
+          "title": "Fortalecer bases de datos",
+          "description": "Mejorar consultas SQL, relaciones y modelado de datos."
+        },
+        "custom": {
+          "description": "Objetivo de aprendizaje agregado desde tu editor de perfil."
+        }
+      },
+      "activity": {
+        "requestCreated": {
+          "title": "Creó una nueva solicitud de ayuda",
+          "description": "Pidió orientación sobre rutas y layouts en Angular.",
+          "time": "Hoy"
+        },
+        "mentorMatched": {
+          "title": "Match con una mentora frontend",
+          "description": "Camila Torres coincidió con tu objetivo de aprendizaje en Angular.",
+          "time": "Ayer"
+        },
+        "profileUpdated": {
+          "title": "Actualizó habilidades",
+          "description": "Agregó ASP.NET Core y SQL Server a su perfil.",
+          "time": "Hace 2 días"
+        },
+        "empty": {
+          "title": "Aún no hay actividad académica reciente",
+          "description": "Crea o recibe una solicitud y SkillMatch mostrará tu progreso más reciente aquí.",
+          "time": "Sin iniciar"
+        }
+      },
+      "availability": {
+        "weekdays": "Días de semana",
+        "weekdaysTime": "7:00 PM - 10:00 PM",
+        "weekend": "Fin de semana",
+        "weekendTime": "10:00 AM - 1:00 PM",
+        "mode": "Modalidad preferida",
+        "modeValue": "Sesiones online"
+      },
+      "sessions": {
+        "eyebrow": "Agenda de mentor",
+        "title": "Proximas sesiones con estudiantes",
+        "viewAll": "Ver cola",
+        "emptyTitle": "Sin sesiones programadas",
+        "emptyDescription": "Las solicitudes programadas apareceran aqui con estudiante, habilidad y hora de reunion."
+      },
+      "days": {
+        "monday": "Lunes",
+        "tuesday": "Martes",
+        "wednesday": "Miercoles",
+        "thursday": "Jueves",
+        "friday": "Viernes",
+        "saturday": "Sabado",
+        "sunday": "Domingo"
+      },
+      "edit": {
+        "eyebrow": "Editor de perfil",
+        "title": "Actualiza tu perfil de aprendizaje",
+        "mentorTitle": "Actualiza tu perfil publico de mentor",
+        "fullName": "Nombre completo",
+        "role": "Rol",
+        "description": "Descripcion del perfil",
+        "descriptionHint": "Escribe un resumen corto de tu ruta academica.",
+        "bio": "Bio del mentor",
+        "bioHint": "Explica en que puedes ayudar y como guias las sesiones.",
+        "skills": "Habilidades, separadas por comas",
+        "goals": "Objetivos, uno por línea como título | descripción",
+        "availability": "Horarios disponibles",
+        "save": "Guardar perfil",
+        "cancel": "Cancelar",
+        "skillsHint": "Ejemplo: Angular, TypeScript, SQL Server",
+        "goalsHint": "Escribe un objetivo por línea. Usa título | descripción para más detalle.",
+        "availabilityHint": "Usa un horario por linea: Monday | 19:00 | 22:00",
+        "saving": "Guardando..."
+      }
+    },
+    "settings": {
+      "hero": {
+        "eyebrow": "Configuración",
+        "title": "Personaliza tu experiencia en SkillMatch.",
+        "description": "Gestiona tus preferencias de cuenta, idioma, notificaciones y visibilidad desde un espacio limpio y profesional.",
+        "saveChanges": "Guardar cambios",
+        "reset": "Restablecer",
+        "saving": "Guardando...",
+        "resetting": "Restableciendo..."
+      },
+      "sections": {
+        "account": "Preferencias de cuenta",
+        "notifications": "Notificaciones",
+        "privacy": "Privacidad",
+        "learning": "Preferencias de aprendizaje",
+        "appearance": "Apariencia"
+      },
+      "account": {
+        "profileVisibility": "Visibilidad del perfil",
+        "profileVisibilityDescription": "Permite que mentores y estudiantes vean tu perfil académico.",
+        "mentorMode": "Modo mentor",
+        "mentorModeDescription": "Permite que otros estudiantes te soliciten sesiones de mentoría.",
+        "universityEmail": "Correo universitario",
+        "universityEmailDescription": "Usa tu correo académico para verificación y señales de confianza."
+      },
+      "notifications": {
+        "newMatches": "Nuevos matches de mentores",
+        "newMatchesDescription": "Recibe alertas cuando SkillMatch encuentre una recomendación fuerte de mentor.",
+        "requestUpdates": "Actualizaciones de solicitudes",
+        "requestUpdatesDescription": "Recibe avisos cuando un mentor responda o cambie el estado de tu solicitud.",
+        "weeklySummary": "Resumen semanal de aprendizaje",
+        "weeklySummaryDescription": "Recibe un resumen breve de tu progreso de aprendizaje cada semana."
+      },
+      "privacy": {
+        "showAvailability": "Mostrar disponibilidad",
+        "showAvailabilityDescription": "Muestra tus horarios disponibles de mentoría en tu perfil.",
+        "showRating": "Mostrar calificación",
+        "showRatingDescription": "Permite que otros vean tu calificación como mentor y feedback de sesiones.",
+        "dataUsage": "Datos para recomendaciones inteligentes",
+        "dataUsageDescription": "Usa tus habilidades, solicitudes y actividad para mejorar el matching de mentores."
+      },
+      "learning": {
+        "mainGoal": "Objetivo principal de aprendizaje",
+        "mainGoalValue": "Mejorar habilidades full-stack",
+        "preferredMode": "Modalidad de mentoría preferida",
+        "preferredModeValue": "Sesiones online",
+        "focusArea": "Área de enfoque actual",
+        "focusAreaValue": "Angular y ASP.NET Core"
+      },
+      "appearance": {
+        "theme": "Tema",
+        "themeValue": "Claro premium",
+        "language": "Idioma",
+        "languageValue": "Inglés / Español",
+        "density": "Densidad de interfaz",
+        "densityValue": "Cómoda"
+      },
+      "status": {
+        "enabled": "Activado",
+        "disabled": "Desactivado",
+        "recommended": "Recomendado"
+      },
+      "feedback": {
+        "saved": "Configuración guardada",
+        "reset": "Configuración restablecida"
+      },
+      "visual": {
+        "control": "Control",
+        "alerts": "Alertas",
+        "privacy": "Privacidad"
+      }
+    },
+    "common": {
+      "availableToday": "Disponible hoy",
+      "availableTomorrow": "Disponible mañana",
+      "fewSlotsLeft": "Pocos cupos",
+      "usuallyRepliesIn": "Suele responder en",
+      "minutes": "min"
+    },
+    "forms": {
+      "errors": {
+        "required": "Este campo es obligatorio.",
+        "email": "Ingresa un correo válido.",
+        "minLength": "Agrega un poco más de detalle."
+      }
+    },
+    "feedback": {
+      "dashboardRefreshed": "Panel actualizado con la actividad más reciente.",
+      "authFormInvalid": "Completa tu correo y contraseña antes de continuar.",
+      "mentorAssigned": "Mentor asignado correctamente.",
+      "requestInProgress": "Solicitud marcada como en progreso.",
+      "requestCompleted": "Solicitud completada. Buen trabajo.",
+      "profileSaved": "Perfil guardado correctamente.",
+      "profileFormInvalid": "Completa los campos resaltados del perfil antes de guardar.",
+      "requestCreated": "Solicitud creada correctamente.",
+      "requestUpdated": "Solicitud actualizada correctamente.",
+      "requestFormInvalid": "Completa los campos resaltados antes de crear la solicitud.",
+      "requestDeleted": "Solicitud eliminada.",
+      "reviewSubmitted": "Review enviada correctamente.",
+      "reviewFormInvalid": "Escribe una breve review antes de enviar tu calificación.",
+      "sessionScheduled": "Sesión programada correctamente.",
+      "sessionCancelled": "Sesión cancelada.",
+      "sessionRequired": "Programa la sesión antes de iniciar.",
+      "sessionFormInvalid": "Completa los datos de la sesión antes de guardar.",
+      "sessionScheduleFailed": "Elige una hora dentro de la disponibilidad del mentor y sin otra sesión programada.",
+      "sessionAvailabilityFailed": "Elige una hora dentro de la disponibilidad del mentor.",
+      "sessionConflictFailed": "Ese horario se cruza con otra sesión programada.",
+      "sessionFutureFailed": "Elige una fecha y hora futura.",
+      "sessionStateFailed": "Esta solicitud necesita mentor asignado y estado con match antes de programar.",
+      "sessionPermissionFailed": "Solo el estudiante que creó la solicitud puede programar la sesión.",
+      "sessionCancelFailed": "No pudimos cancelar la sesión. Inténtalo otra vez.",
+      "adminExported": "Exportación admin descargada.",
+      "adminUserSuspended": "Usuario suspendido. Ya no puede iniciar sesión.",
+      "adminUserActivated": "Usuario activado.",
+      "adminRoleChanged": "Rol de usuario actualizado.",
+      "adminRequestDeleted": "Solicitud eliminada desde la consola admin.",
+      "adminActionFailed": "No se pudo completar la acción admin.",
+      "adminSelfActionBlocked": "No puedes cambiar ni suspender tu propia cuenta admin desde aquí.",
+      "filtersCleared": "Filtros limpiados.",
+      "settingsSaved": "Configuración guardada correctamente.",
+      "settingsReset": "Configuración restablecida.",
+      "sessionExpired": "Tu sesión expiró. Inicia sesión de nuevo para continuar."
+    }
+  },
+  "footer": {
+    "public": {
+      "description": "Una plataforma inteligente de mentoría académica creada para conectar estudiantes con los mentores, habilidades y oportunidades de aprendizaje correctas.",
+      "platform": "Plataforma",
+      "builtForLearning": "Creado para aprender",
+      "fastMatching": "Matching rápido",
+      "studentMentors": "Mentores estudiantes",
+      "smartSkills": "Habilidades inteligentes"
+    },
+    "app": {
+      "portfolioProject": "Proyecto de portafolio",
+      "versionLabel": "Versión",
+      "developedBy": "Desarrollado por Alexander Auden Aliaga Ocampo."
+    },
+    "developedBy": "Desarrollado por Alexander Auden Aliaga Ocampo.",
+    "copyright": "© {{ year }} SkillMatch. Desarrollado por Alexander Auden Aliaga Ocampo.",
+    "portfolioProject": "Proyecto de portafolio"
+  },
+  "auth": {
+    "errors": {
+      "invalidCredentials": "No pudimos iniciar sesión. Revisa tus credenciales.",
+      "signUpFailed": "No pudimos crear tu cuenta. Inténtalo nuevamente.",
+      "emailAlreadyRegistered": "Este correo ya está registrado. Intenta iniciar sesión.",
+      "validation": "Revisa la información e inténtalo nuevamente.",
+      "sessionExpired": "Tu sesión expiró. Inicia sesión nuevamente."
+    }
+  },
+  "language": {
+    "english": "Inglés",
+    "spanish": "Español"
+  }
+}

@@ -1,0 +1,362 @@
+<section class="dashboard-page page-enter">
+  <section class="dashboard-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        {{ heroEyebrowKey | translate }}
+      </span>
+
+      <h1>
+        {{ heroTitleKey | translate }}
+      </h1>
+
+      <p>
+        {{ heroDescriptionKey | translate }}
+      </p>
+
+      <div class="hero-actions">
+        <button mat-flat-button class="primary-action" [routerLink]="primaryActionRoute">
+          {{ primaryActionLabelKey | translate }}
+          <mat-icon>{{ primaryActionIcon }}</mat-icon>
+        </button>
+
+        <button mat-button class="secondary-action" [routerLink]="secondaryActionRoute">
+          {{ secondaryActionLabelKey | translate }}
+          <mat-icon>{{ secondaryActionIcon }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="match-orb">
+        <mat-icon>auto_awesome</mat-icon>
+        <span>{{ 'app.dashboard.hero.skillMatch' | translate }}</span>
+      </div>
+
+      <div class="floating-pill pill-one">
+        <mat-icon>verified</mat-icon>
+        {{ 'app.dashboard.hero.mentorReady' | translate }}
+      </div>
+
+      <div class="floating-pill pill-two">
+        <mat-icon>hub</mat-icon>
+        {{ 'app.dashboard.hero.skillMatch' | translate }}
+      </div>
+
+      <div class="floating-pill pill-three">
+        <mat-icon>school</mat-icon>
+        Angular
+      </div>
+    </div>
+  </section>
+
+  <section class="summary-grid">
+    @if (isLoading()) {
+      @for (item of [1, 2, 3, 4]; track item) {
+        <mat-card class="summary-card skeleton-card">
+          <mat-card-content>
+            <div class="skeleton-icon"></div>
+
+            <div class="skeleton-copy">
+              <span></span>
+              <strong></strong>
+              <p></p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    } @else {
+      @for (card of summaryCards; track card.labelKey) {
+        <mat-card class="summary-card" [class]="card.tone">
+          <mat-card-content>
+            <div class="summary-icon">
+              <mat-icon>{{ card.icon }}</mat-icon>
+            </div>
+
+            <div>
+              <span>{{ card.labelKey | translate }}</span>
+              <strong>{{ card.value }}</strong>
+              <p>{{ card.changeKey | translate }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    }
+  </section>
+
+  <section class="dashboard-grid">
+    <mat-card class="panel-card mentors-panel">
+      <mat-card-content>
+        @if (isMentor) {
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">
+                {{ 'app.dashboard.assigned.eyebrow' | translate }}
+              </span>
+
+              <h2>
+                {{ 'app.dashboard.assigned.title' | translate }}
+              </h2>
+            </div>
+
+            <button mat-button routerLink="/requests">
+              {{ 'app.dashboard.assigned.viewAll' | translate }}
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+
+          <div class="activity-list compact-activity-list">
+            @if (recentActivities.length === 0) {
+              <article class="activity-row empty-activity-row">
+                <div class="activity-icon">
+                  <mat-icon>assignment_late</mat-icon>
+                </div>
+
+                <div>
+                  <h3>{{ 'app.dashboard.assigned.emptyTitle' | translate }}</h3>
+                  <p>{{ 'app.dashboard.assigned.emptyDescription' | translate }}</p>
+
+                  <div class="empty-row-actions">
+                    <button mat-button routerLink="/profile">
+                      {{ 'app.dashboard.assigned.emptyAction' | translate }}
+                      <mat-icon>event_available</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            } @else {
+              @for (activity of recentActivities; track activity.icon + $index) {
+                <article class="activity-row">
+                  <div class="activity-icon">
+                    <mat-icon>{{ activity.icon }}</mat-icon>
+                  </div>
+
+                  <div>
+                    <h3>{{ activity.titleKey | translate }}</h3>
+                    <p>{{ activity.descriptionKey | translate }}</p>
+                    <span>{{ activity.timeKey | translate }}</span>
+                  </div>
+                </article>
+              }
+            }
+          </div>
+        } @else {
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">
+                {{ 'app.dashboard.recommended.eyebrow' | translate }}
+              </span>
+
+              <h2>
+                {{ 'app.dashboard.recommended.title' | translate }}
+              </h2>
+            </div>
+
+            <button mat-button routerLink="/mentors">
+              {{ 'app.dashboard.recommended.viewAll' | translate }}
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+
+          <div class="mentor-list">
+            @for (mentor of recommendedMentors; track mentor.id) {
+              <article class="mentor-row">
+                <div class="mentor-avatar" [class]="mentor.gradient">
+                  {{ mentor.avatar }}
+                </div>
+
+                <div class="mentor-info">
+                  <h3>{{ mentor.name }}</h3>
+                  <p>{{ mentor.role }} &middot; {{ mentor.mainSkill }}</p>
+                  <span>{{ mentor.availabilityKey | translate }}</span>
+                </div>
+
+                <div class="mentor-match">
+                  <strong>{{ mentor.match }}</strong>
+                  <span>{{ 'app.dashboard.recommended.match' | translate }}</span>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="panel-card sessions-panel">
+      <mat-card-content>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.dashboard.sessions.eyebrow' | translate }}
+            </span>
+
+            <h2>
+              {{ 'app.dashboard.sessions.title' | translate }}
+            </h2>
+          </div>
+
+          <button mat-button routerLink="/requests">
+            {{ 'app.dashboard.sessions.viewAll' | translate }}
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+
+        <div class="session-list">
+          @if (nextSessions.length === 0) {
+            <article class="session-row empty-session-row">
+              <div class="session-icon">
+                <mat-icon>event_busy</mat-icon>
+              </div>
+
+              <div>
+                <h3>{{ 'app.dashboard.sessions.emptyTitle' | translate }}</h3>
+                <p>{{ 'app.dashboard.sessions.emptyDescription' | translate }}</p>
+
+                <div class="empty-row-actions">
+                  <button mat-button [routerLink]="sessionsEmptyActionRoute">
+                    {{ sessionsEmptyActionLabelKey | translate }}
+                    <mat-icon>{{ sessionsEmptyActionIcon }}</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </article>
+          } @else {
+            @for (session of nextSessions; track session.id) {
+              <article class="session-row" [routerLink]="['/requests', session.helpRequestId]">
+                <div class="session-icon">
+                  <mat-icon>event_available</mat-icon>
+                </div>
+
+                <div>
+                  <h3>{{ session.requestTitle | translate }}</h3>
+                  <p>
+                    {{ (isMentor ? session.studentName : session.mentorName) | translate }}
+                    &middot; {{ session.skill }}
+                  </p>
+                  <span>{{ formatSessionDate(session.scheduledAt) }} &middot; {{ session.durationMinutes }} min</span>
+                </div>
+              </article>
+            }
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="panel-card progress-panel">
+      <mat-card-content>
+        <span class="eyebrow">
+          {{ 'app.dashboard.progress.eyebrow' | translate }}
+        </span>
+
+        <h2>
+          {{ 'app.dashboard.progress.title' | translate }}
+        </h2>
+
+        <p>
+          {{ 'app.dashboard.progress.description' | translate }}
+        </p>
+
+        <div class="progress-ring" [style.--progress-degrees]="learningProgressDegrees">
+          <div class="ring-center">
+            <strong>{{ learningProgressPercent }}%</strong>
+            <span>{{ 'app.dashboard.progress.completed' | translate }}</span>
+          </div>
+        </div>
+
+        <div class="focus-skills">
+          @for (skill of focusSkills; track skill) {
+            <span>{{ skill }}</span>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="panel-card activity-panel">
+      <mat-card-content>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.dashboard.activity.eyebrow' | translate }}
+            </span>
+
+            <h2>
+              {{ 'app.dashboard.activity.title' | translate }}
+            </h2>
+          </div>
+
+          <button
+            mat-button
+            type="button"
+            [class.refreshing]="isRefreshing()"
+            [disabled]="isRefreshing()"
+            (click)="refreshActivity()">
+            {{ 'app.dashboard.activity.refresh' | translate }}
+            <mat-icon>refresh</mat-icon>
+          </button>
+        </div>
+
+        <div class="activity-list">
+          @for (activity of recentActivities; track activity.icon + $index) {
+            <article class="activity-row">
+              <div class="activity-icon">
+                <mat-icon>{{ activity.icon }}</mat-icon>
+              </div>
+
+              <div>
+                <h3>
+                  {{ activity.titleKey | translate }}
+                </h3>
+
+                <p>
+                  {{ activity.descriptionKey | translate }}
+                </p>
+
+                <span>
+                  {{ activity.timeKey | translate }}
+                </span>
+              </div>
+            </article>
+          } @empty {
+            <article class="activity-row empty-activity-row">
+              <div class="activity-icon">
+                <mat-icon>notifications_none</mat-icon>
+              </div>
+
+              <div>
+                <h3>{{ 'app.dashboard.activity.emptyTitle' | translate }}</h3>
+                <p>{{ 'app.dashboard.activity.emptyDescription' | translate }}</p>
+
+                <div class="empty-row-actions">
+                  <button mat-button [routerLink]="activityEmptyActionRoute">
+                    {{ activityEmptyActionLabelKey | translate }}
+                    <mat-icon>{{ activityEmptyActionIcon }}</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="panel-card action-panel">
+      <mat-card-content>
+        <div class="action-icon">
+          <mat-icon>{{ actionIcon }}</mat-icon>
+        </div>
+
+        <h2>
+          {{ actionTitleKey | translate }}
+        </h2>
+
+        <p>
+          {{ actionDescriptionKey | translate }}
+        </p>
+
+        <button mat-flat-button [routerLink]="actionRoute">
+          {{ actionButtonKey | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</section>

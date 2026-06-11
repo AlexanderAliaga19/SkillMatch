@@ -1,0 +1,176 @@
+<section class="mentor-catalog-page page-enter">
+  <section class="mentor-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        {{ heroEyebrowKey | translate }}
+      </span>
+
+      <h1>
+        {{ heroTitleKey | translate }}
+      </h1>
+
+      <p>
+        {{ heroDescriptionKey | translate }}
+      </p>
+
+      <mat-form-field appearance="fill" class="search-field">
+        <mat-label>
+          {{ 'app.mentors.hero.searchLabel' | translate }}
+        </mat-label>
+
+        <mat-icon matPrefix>search</mat-icon>
+
+        <input
+          matInput
+          [value]="searchTerm"
+          (input)="updateSearchTerm($event)"
+          [placeholder]="'app.mentors.hero.searchPlaceholder' | translate">
+      </mat-form-field>
+    </div>
+
+    <div class="hero-visual">
+      <div class="match-orb">
+        <mat-icon>auto_awesome</mat-icon>
+        <span>{{ 'app.mentors.hero.smartMatching' | translate }}</span>
+      </div>
+
+      <div class="floating-pill pill-one">
+        <mat-icon>hub</mat-icon>
+        {{ 'app.mentors.hero.matchNow' | translate }}
+      </div>
+
+      <div class="floating-pill pill-two">
+        <mat-icon>bolt</mat-icon>
+        {{ 'app.mentors.hero.signals' | translate }}
+      </div>
+    </div>
+  </section>
+
+  <section class="filters-section">
+    <div>
+      <span class="eyebrow">
+        {{ 'app.mentors.filters.eyebrow' | translate }}
+      </span>
+
+      <h2>
+        {{ 'app.mentors.filters.title' | translate }}
+      </h2>
+    </div>
+
+    <div class="skill-list">
+      @for (skill of skillFilters; track skill) {
+        <button
+          type="button"
+          class="skill-chip"
+          [class.active]="selectedSkill === skill"
+          (click)="selectSkill(skill)">
+          {{ skill }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="mentor-grid">
+    @if (isLoading()) {
+      @for (item of [1, 2, 3, 4]; track item) {
+        <mat-card class="mentor-card mentor-skeleton-card">
+          <mat-card-content>
+            <div class="mentor-header">
+              <div class="mentor-skeleton-avatar"></div>
+              <div class="mentor-skeleton-copy">
+                <span></span>
+                <p></p>
+              </div>
+            </div>
+
+            <div class="mentor-skeleton-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    } @else {
+      @for (mentor of mentors; track mentor.id) {
+      <mat-card class="mentor-card" [class.own-profile]="isOwnMentorProfile(mentor)">
+        <mat-card-content>
+          <div class="mentor-header">
+            <div class="mentor-avatar" [class]="mentor.gradient">
+              {{ mentor.avatar }}
+            </div>
+
+            <div>
+              <h3>{{ mentor.name }}</h3>
+              <p>{{ mentor.role }}</p>
+            </div>
+
+            @if (isOwnMentorProfile(mentor)) {
+              <span class="own-profile-badge">
+                {{ 'app.mentors.card.yourProfile' | translate }}
+              </span>
+            }
+          </div>
+
+          <div class="mentor-meta">
+            <span>
+              <mat-icon>school</mat-icon>
+              {{ mentor.university }}
+            </span>
+
+            <span>
+              <mat-icon>forum</mat-icon>
+              {{ mentor.sessions }}
+            </span>
+          </div>
+
+          <div class="mentor-stats">
+            <article>
+              <span>{{ 'app.mentors.card.rating' | translate }}</span>
+              <strong>{{ mentor.rating }}</strong>
+            </article>
+
+            <article>
+              <span>{{ 'app.mentors.card.sessions' | translate }}</span>
+              <strong>{{ mentor.sessions }}</strong>
+            </article>
+
+            <article>
+              <span>{{ 'app.mentors.card.level' | translate }}</span>
+              <strong>{{ mentor.level }}</strong>
+            </article>
+          </div>
+
+          <div class="mentor-skills">
+            @for (skill of mentor.skills; track skill) {
+              <span>{{ skill }}</span>
+            }
+          </div>
+
+          <div class="mentor-footer">
+            <span class="match-badge">
+              {{ mentor.match }} {{ 'app.dashboard.recommended.match' | translate }}
+            </span>
+
+            <button mat-flat-button [routerLink]="mentorActionRoute(mentor)">
+              {{ mentorActionLabelKey(mentor) | translate }}
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+      } @empty {
+      <section class="empty-state">
+        <mat-icon>person_search</mat-icon>
+
+        <h2>{{ 'app.mentors.empty.title' | translate }}</h2>
+
+        <p>{{ 'app.mentors.empty.description' | translate }}</p>
+
+        <button mat-flat-button type="button" (click)="clearFilters()">
+          {{ 'app.mentors.empty.action' | translate }}
+        </button>
+      </section>
+      }
+    }
+  </section>
+</section>

@@ -1,59 +1,220 @@
 # SkillMatch
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+SkillMatch es una plataforma web full stack de mentoria academica. Permite que estudiantes encuentren mentores, creen solicitudes de ayuda, agenden sesiones, dejen reviews y sigan su progreso desde un dashboard moderno. Tambien incluye experiencia diferenciada para mentores y un panel de administracion.
 
-## Development server
+Este proyecto esta preparado para trabajarse en Windows con WebStorm.
 
-To start a local development server, run:
+## Stack
 
-```bash
-ng serve
+- Frontend: Angular moderno, standalone components, Angular Material, signals, ngx-translate, GSAP, AOS y CSS responsive.
+- Backend: ASP.NET Core Web API, JWT, Swagger, arquitectura por capas y Entity Framework Core.
+- Base de datos: MySQL, revisable desde MySQL Workbench.
+- Roles: Student, Mentor y Admin.
+
+## Estructura
+
+```txt
+skillMatch/
+├── src/                       Angular frontend
+├── public/i18n/               Traducciones EN/ES
+├── backend/
+│   ├── SkillMatch.Api         Controllers, Swagger, JWT y configuracion
+│   ├── SkillMatch.Application Servicios, DTOs y casos de uso
+│   ├── SkillMatch.Domain      Entidades y enums del dominio
+│   ├── SkillMatch.Infrastructure EF Core, repositorios, seed y persistencia
+│   └── SkillMatch.sln
+└── README.md
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Requisitos
 
-## Code scaffolding
+- Node.js y npm.
+- Angular CLI desde el proyecto con `npm.cmd start`.
+- .NET SDK instalado.
+- MySQL Server activo.
+- MySQL Workbench para revisar tablas y datos.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Ejecutar En WebStorm
 
-```bash
-ng generate component component-name
+Abre la carpeta completa `skillMatch` en WebStorm y usa dos terminales integradas.
+
+Frontend:
+
+```powershell
+npm install
+npm.cmd start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Angular queda en:
 
-```bash
-ng generate --help
+```txt
+http://localhost:4200
 ```
 
-## Building
+Backend:
 
-To build the project run:
-
-```bash
-ng build
+```powershell
+cd backend
+dotnet restore
+dotnet run --project SkillMatch.Api
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Swagger queda en:
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```txt
+http://localhost:5201/swagger
 ```
 
-## Running end-to-end tests
+Health check:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```txt
+http://localhost:5201/api/health
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## MySQL Workbench
 
-## Additional Resources
+Crea la base si todavia no existe:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```sql
+CREATE DATABASE IF NOT EXISTS skillmatch_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+```
+
+Verifica datos principales:
+
+```sql
+USE skillmatch_db;
+
+SHOW TABLES;
+
+SELECT Id, FullName, Email, Role, IsSuspended, CreatedAt
+FROM Users
+ORDER BY Id DESC;
+
+SELECT Id, FullName, Title, Rating, SessionsCompleted, UserId
+FROM MentorProfiles
+ORDER BY Rating DESC;
+
+SELECT Id, Title, Course, Skill, Status, StudentUserId, MentorProfileId, CreatedAt, UpdatedAt
+FROM HelpRequests
+ORDER BY Id DESC;
+
+SELECT Id, MentorProfileId, DayOfWeek, StartTime, EndTime
+FROM AvailabilitySlots
+ORDER BY MentorProfileId, DayOfWeek, StartTime;
+
+SELECT Id, HelpRequestId, MentorProfileId, StudentUserId, ScheduledAt, DurationMinutes, MeetingLink, Status
+FROM MentoringSessions
+ORDER BY ScheduledAt DESC;
+
+SELECT Id, HelpRequestId, MentorProfileId, StudentUserId, Rating, Comment, CreatedAt
+FROM Reviews
+ORDER BY CreatedAt DESC;
+```
+
+## Cuentas Demo
+
+La API asegura estas cuentas al iniciar:
+
+```txt
+Student: student@skillmatch.com / student123
+Mentor:  mentor@skillmatch.com  / mentor123
+Admin:   admin@skillmatch.com   / admin123
+```
+
+Tambien puedes crear cuentas nuevas desde Sign Up. El rol seleccionado define la experiencia interna.
+
+## Flujo De QA
+
+Student:
+
+1. Iniciar sesion o crear cuenta Student.
+2. Entrar a Mentors.
+3. Elegir un mentor disponible.
+4. Crear request, elegir horario y confirmar.
+5. Revisar Requests y Dashboard.
+6. Abrir detalle de request.
+7. Avanzar el estado hasta completar.
+8. Dejar review cuando corresponda.
+
+Mentor:
+
+1. Iniciar sesion o crear cuenta Mentor.
+2. Revisar Dashboard de mentor.
+3. Gestionar disponibilidad.
+4. Revisar requests asignadas.
+5. Abrir sesiones proximas.
+6. Completar sesiones.
+7. Validar que las metricas cambien.
+
+Admin:
+
+1. Iniciar sesion como `admin@skillmatch.com`.
+2. Abrir Admin.
+3. Filtrar usuarios por rol.
+4. Cambiar roles.
+5. Suspender y reactivar usuarios.
+6. Revisar solicitudes.
+7. Abrir y eliminar solicitudes cuando sea necesario.
+8. Exportar CSV.
+
+## Comandos De Verificacion
+
+Frontend:
+
+```powershell
+npm.cmd run build
+```
+
+Backend:
+
+```powershell
+cd backend
+dotnet build SkillMatch.Api\SkillMatch.Api.csproj
+```
+
+API:
+
+```powershell
+Invoke-RestMethod -Uri http://localhost:5201/api/health
+```
+
+## Problemas Comunes
+
+Si `dotnet run --project SkillMatch.Api` muestra:
+
+```txt
+Failed to bind to address http://127.0.0.1:5201: address already in use
+```
+
+significa que el backend ya esta corriendo en el puerto `5201`. Puedes usar Swagger directamente o cerrar el proceso anterior.
+
+Para encontrar el proceso:
+
+```powershell
+netstat -ano | findstr :5201
+```
+
+Para detenerlo:
+
+```powershell
+Stop-Process -Id PID
+```
+
+Reemplaza `PID` por el numero mostrado por `netstat`.
+
+## Estado Tecnico
+
+- Autenticacion con JWT.
+- Rutas privadas protegidas.
+- Dashboard conectado al usuario logueado.
+- Requests persistidas en MySQL.
+- Mentores conectados al backend.
+- Perfiles Student y Mentor conectados al backend.
+- Disponibilidad real de mentor.
+- Flujo de sesiones con horario, meeting link y estado.
+- Reviews conectadas a requests completadas.
+- Panel Admin con usuarios, roles, suspensiones, solicitudes y exportacion.
+- Interfaz responsive con tema oscuro premium, animaciones y microinteracciones.
+

@@ -1,0 +1,919 @@
+<section class="request-detail-page page-enter">
+  @if (request(); as currentRequest) {
+    <section class="detail-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          {{ heroEyebrowKey() | translate }}
+        </span>
+
+        <h1>
+          {{ currentRequest.titleKey | translate }}
+        </h1>
+
+        <p>
+          {{ heroDescriptionKey() | translate }}
+        </p>
+
+        <div class="hero-actions">
+          <button mat-button class="secondary-action" routerLink="/requests">
+            <mat-icon>arrow_back</mat-icon>
+            {{ 'app.requests.detail.hero.back' | translate }}
+          </button>
+
+          @if (canEdit()) {
+            <button
+              mat-button
+              class="secondary-action"
+              [routerLink]="['/requests', currentRequest.id, 'edit']">
+              <mat-icon>edit</mat-icon>
+              {{ 'app.requests.detail.hero.edit' | translate }}
+            </button>
+          }
+
+          @if (canFindMentor()) {
+            <button
+              mat-flat-button
+              class="primary-action"
+              type="button"
+              (click)="assignMentor()">
+              {{ 'app.requests.detail.hero.findMentor' | translate }}
+              <mat-icon>hub</mat-icon>
+            </button>
+          }
+
+          @if (matchingState() === 'matching') {
+            <button
+              mat-flat-button
+              class="primary-action matching-action"
+              type="button"
+              disabled>
+              {{ 'app.requests.detail.matching.loading' | translate }}
+              <mat-icon>sync</mat-icon>
+            </button>
+          }
+
+          @if (isAwaitingStudentSchedule()) {
+            <button
+              mat-button
+              class="secondary-action waiting-action"
+              type="button"
+              disabled>
+              <mat-icon>event</mat-icon>
+              {{ 'app.requests.detail.workflow.waitingAction' | translate }}
+            </button>
+          }
+
+          @if (canStartSession()) {
+            <button
+              mat-flat-button
+              class="primary-action"
+              type="button"
+              (click)="markInProgress()">
+              {{ 'app.requests.detail.hero.markProgress' | translate }}
+              <mat-icon>rocket_launch</mat-icon>
+            </button>
+          }
+
+          @if (canCompleteSession()) {
+            <button
+              mat-flat-button
+              class="primary-action"
+              type="button"
+              (click)="completeRequest()">
+              {{ 'app.requests.detail.hero.complete' | translate }}
+              <mat-icon>verified</mat-icon>
+            </button>
+          }
+
+          @if (isCompleted()) {
+            <button
+              mat-flat-button
+              class="primary-action completed-action"
+              type="button"
+              disabled>
+              {{ 'app.requests.detail.hero.completed' | translate }}
+              <mat-icon>check_circle</mat-icon>
+            </button>
+          }
+
+          @if (canDelete()) {
+            <button
+              mat-button
+              class="secondary-action danger-action"
+              type="button"
+              (click)="deleteRequest()">
+              <mat-icon>delete</mat-icon>
+              {{ 'app.requests.detail.hero.delete' | translate }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="request-orb">
+          <mat-icon>{{ currentRequest.icon }}</mat-icon>
+          <span>{{ currentRequest.statusKey | translate }}</span>
+        </div>
+
+        <div class="floating-pill pill-one">
+          <mat-icon>school</mat-icon>
+          {{ currentRequest.courseKey | translate }}
+        </div>
+
+        <div class="floating-pill pill-two">
+          <mat-icon>psychology</mat-icon>
+          {{ currentRequest.skill }}
+        </div>
+
+        <div class="floating-pill pill-three">
+          <mat-icon>event</mat-icon>
+          {{ currentRequest.createdKey | translate }}
+        </div>
+      </div>
+    </section>
+
+    @if (isMentor() && isAssignedToCurrentMentor()) {
+      <section class="mentor-next-action" [class]="mentorNextActionTone()">
+        <div class="mentor-next-icon">
+          <mat-icon>{{ mentorNextActionIcon() }}</mat-icon>
+        </div>
+
+        <div class="mentor-next-copy">
+          <span>{{ 'app.requests.detail.mentorNextAction.eyebrow' | translate }}</span>
+          <h2>{{ mentorNextActionTitleKey() | translate }}</h2>
+          <p>{{ mentorNextActionDescriptionKey() | translate }}</p>
+
+          <div class="mentor-next-meta">
+            <small>
+              <mat-icon>person</mat-icon>
+              {{ getStudentName(currentRequest) }}
+            </small>
+
+            <small>
+              <mat-icon>psychology</mat-icon>
+              {{ currentRequest.skill }}
+            </small>
+
+            @if (currentRequest.session?.status === 'Scheduled') {
+              <small>
+                <mat-icon>event</mat-icon>
+                {{ formatSessionDate(currentRequest.session!.scheduledAt) }}
+              </small>
+            }
+          </div>
+        </div>
+
+        <div class="mentor-next-actions">
+          @if (isAwaitingStudentSchedule()) {
+            <button mat-button class="secondary-action" routerLink="/profile">
+              <mat-icon>event_available</mat-icon>
+              {{ 'app.requests.detail.mentorNextAction.reviewAvailability' | translate }}
+            </button>
+          }
+
+          @if (canStartSession()) {
+            @if (currentRequest.session?.meetingLink) {
+              <a
+                class="meeting-action"
+                [href]="currentRequest.session!.meetingLink"
+                target="_blank"
+                rel="noreferrer">
+                <mat-icon>open_in_new</mat-icon>
+                {{ 'app.requests.detail.session.joinMeeting' | translate }}
+              </a>
+            }
+
+            <button mat-flat-button class="primary-action" type="button" (click)="markInProgress()">
+              {{ 'app.requests.detail.mentorNextAction.startAction' | translate }}
+              <mat-icon>play_arrow</mat-icon>
+            </button>
+          }
+
+          @if (canCompleteSession()) {
+            <button mat-flat-button class="primary-action" type="button" (click)="completeRequest()">
+              {{ 'app.requests.detail.mentorNextAction.completeAction' | translate }}
+              <mat-icon>verified</mat-icon>
+            </button>
+          }
+
+          @if (isCompleted()) {
+            <button mat-button class="secondary-action completed-action" type="button" disabled>
+              <mat-icon>check_circle</mat-icon>
+              {{ 'app.requests.detail.mentorNextAction.doneAction' | translate }}
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="detail-grid">
+      @if ((isMentor() && isAssignedToCurrentMentor()) || isAdmin()) {
+        <mat-card class="panel-card student-context-card">
+          <mat-card-content>
+            <span class="eyebrow">
+              {{ 'app.requests.detail.sections.student' | translate }}
+            </span>
+
+            <div class="student-context">
+              <div class="student-context-avatar">
+                {{ getStudentInitials(currentRequest) }}
+              </div>
+
+              <div>
+                <h2>{{ getStudentName(currentRequest) }}</h2>
+                <p>{{ currentRequest.studentEmail || ('app.requests.detail.student.noEmail' | translate) }}</p>
+              </div>
+            </div>
+
+            <div class="student-context-meta">
+              <article>
+                <span>{{ 'app.requests.detail.labels.urgency' | translate }}</span>
+                <strong>{{ currentRequest.urgency }}</strong>
+              </article>
+
+              <article>
+                <span>{{ 'app.requests.detail.labels.skill' | translate }}</span>
+                <strong>{{ currentRequest.skill }}</strong>
+              </article>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+
+      @if (canShowStudentWorkflow()) {
+        <mat-card class="panel-card student-workflow-card">
+          <mat-card-content>
+            <div class="mentor-workflow-header">
+              <div class="workflow-icon student-flow-icon">
+                <mat-icon>route</mat-icon>
+              </div>
+
+              <div>
+                <span class="eyebrow">
+                  {{ 'app.requests.detail.studentWorkflow.eyebrow' | translate }}
+                </span>
+
+                <h2>{{ studentWorkflowTitleKey() | translate }}</h2>
+                <p>{{ studentWorkflowDescriptionKey() | translate }}</p>
+              </div>
+            </div>
+
+            <div class="student-workflow-steps">
+              <article [class.active]="isPending()" [class.done]="!isPending()">
+                <span>1</span>
+                <strong>{{ 'app.requests.detail.studentWorkflow.steps.requested' | translate }}</strong>
+              </article>
+
+              <article
+                [class.active]="isMatched() && !hasScheduledSession()"
+                [class.done]="hasAssignedMentor() && !isPending()">
+                <span>2</span>
+                <strong>{{ 'app.requests.detail.studentWorkflow.steps.matched' | translate }}</strong>
+              </article>
+
+              <article
+                [class.active]="hasScheduledSession() || isInProgress()"
+                [class.done]="isInProgress() || isCompleted()">
+                <span>3</span>
+                <strong>{{ 'app.requests.detail.studentWorkflow.steps.scheduled' | translate }}</strong>
+              </article>
+
+              <article
+                [class.active]="canReview()"
+                [class.done]="isCompleted() && !!currentRequest.review">
+                <span>4</span>
+                <strong>{{ 'app.requests.detail.studentWorkflow.steps.review' | translate }}</strong>
+              </article>
+            </div>
+
+            <div class="mentor-workflow-actions">
+              @if (canFindMentor()) {
+                <button mat-flat-button class="primary-action" type="button" (click)="assignMentor()">
+                  {{ 'app.requests.detail.hero.findMentor' | translate }}
+                  <mat-icon>hub</mat-icon>
+                </button>
+              }
+
+              @if (canScheduleSession()) {
+                <button mat-flat-button class="primary-action" type="button" (click)="scrollToSection('session-panel')">
+                  {{ 'app.requests.detail.studentWorkflow.scheduleAction' | translate }}
+                  <mat-icon>event_available</mat-icon>
+                </button>
+              }
+
+              @if (hasScheduledSession()) {
+                @if (currentRequest.session?.meetingLink) {
+                  <a
+                    class="meeting-action"
+                    [href]="currentRequest.session!.meetingLink"
+                    target="_blank"
+                    rel="noreferrer">
+                    <mat-icon>open_in_new</mat-icon>
+                    {{ 'app.requests.detail.session.joinMeeting' | translate }}
+                  </a>
+                }
+
+                <button mat-button class="secondary-action" type="button" (click)="scrollToSection('session-panel')">
+                  <mat-icon>event</mat-icon>
+                  {{ 'app.requests.detail.studentWorkflow.viewSessionAction' | translate }}
+                </button>
+              }
+
+              @if (canReview()) {
+                <button mat-flat-button class="primary-action" type="button" (click)="scrollToSection('review-panel')">
+                  {{ 'app.requests.detail.studentWorkflow.reviewAction' | translate }}
+                  <mat-icon>star</mat-icon>
+                </button>
+              }
+
+              @if (isCompleted() && currentRequest.review) {
+                <button mat-button class="secondary-action completed-action" type="button" disabled>
+                  <mat-icon>check_circle</mat-icon>
+                  {{ 'app.requests.detail.studentWorkflow.doneAction' | translate }}
+                </button>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+
+      @if (canShowMentorWorkflow()) {
+        <mat-card class="panel-card mentor-workflow-card">
+          <mat-card-content>
+            <div class="mentor-workflow-header">
+              <div class="workflow-icon">
+                <mat-icon>route</mat-icon>
+              </div>
+
+              <div>
+                <span class="eyebrow">
+                  {{ 'app.requests.detail.workflow.eyebrow' | translate }}
+                </span>
+
+                <h2>{{ mentorWorkflowTitleKey() | translate }}</h2>
+                <p>{{ mentorWorkflowDescriptionKey() | translate }}</p>
+              </div>
+            </div>
+
+            <div class="mentor-workflow-steps">
+              <article class="done">
+                <span>1</span>
+                <strong>{{ 'app.requests.detail.workflow.steps.matched' | translate }}</strong>
+              </article>
+
+              <article
+                [class.active]="isAwaitingStudentSchedule() || canStartSession()"
+                [class.done]="canStartSession() || isInProgress() || isCompleted()">
+                <span>2</span>
+                <strong>{{ 'app.requests.detail.workflow.steps.scheduled' | translate }}</strong>
+              </article>
+
+              <article
+                [class.active]="isInProgress()"
+                [class.done]="isCompleted()">
+                <span>3</span>
+                <strong>{{ 'app.requests.detail.workflow.steps.completed' | translate }}</strong>
+              </article>
+            </div>
+
+            <div class="mentor-workflow-actions">
+              @if (isAwaitingStudentSchedule()) {
+                <button mat-button class="secondary-action waiting-action" type="button" disabled>
+                  <mat-icon>hourglass_empty</mat-icon>
+                  {{ 'app.requests.detail.workflow.waitingAction' | translate }}
+                </button>
+
+                <button mat-button class="secondary-action" routerLink="/profile">
+                  <mat-icon>event_available</mat-icon>
+                  {{ 'app.requests.detail.workflow.reviewAvailability' | translate }}
+                </button>
+              }
+
+              @if (canStartSession()) {
+                @if (currentRequest.session?.meetingLink) {
+                  <a
+                    class="meeting-action"
+                    [href]="currentRequest.session!.meetingLink"
+                    target="_blank"
+                    rel="noreferrer">
+                    <mat-icon>open_in_new</mat-icon>
+                    {{ 'app.requests.detail.session.joinMeeting' | translate }}
+                  </a>
+                }
+
+                <button mat-flat-button class="primary-action" type="button" (click)="markInProgress()">
+                  {{ 'app.requests.detail.workflow.startAction' | translate }}
+                  <mat-icon>rocket_launch</mat-icon>
+                </button>
+              }
+
+              @if (canCompleteSession()) {
+                @if (currentRequest.session?.meetingLink) {
+                  <a
+                    class="meeting-action"
+                    [href]="currentRequest.session!.meetingLink"
+                    target="_blank"
+                    rel="noreferrer">
+                    <mat-icon>open_in_new</mat-icon>
+                    {{ 'app.requests.detail.session.joinMeeting' | translate }}
+                  </a>
+                }
+
+                <button mat-flat-button class="primary-action" type="button" (click)="completeRequest()">
+                  {{ 'app.requests.detail.workflow.completeAction' | translate }}
+                  <mat-icon>verified</mat-icon>
+                </button>
+              }
+
+              @if (isCompleted()) {
+                <button mat-button class="secondary-action completed-action" type="button" disabled>
+                  <mat-icon>check_circle</mat-icon>
+                  {{ 'app.requests.detail.workflow.doneAction' | translate }}
+                </button>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+
+      <mat-card class="panel-card overview-card">
+        <mat-card-content>
+          <span class="eyebrow">
+            {{ 'app.requests.detail.sections.overview' | translate }}
+          </span>
+
+          <div class="overview-list">
+            <article>
+              <span>{{ 'app.requests.detail.labels.course' | translate }}</span>
+              <strong>{{ currentRequest.courseKey | translate }}</strong>
+            </article>
+
+            <article>
+              <span>{{ 'app.requests.detail.labels.skill' | translate }}</span>
+              <strong>{{ currentRequest.skill }}</strong>
+            </article>
+
+            <article>
+              <span>{{ 'app.requests.detail.labels.status' | translate }}</span>
+              <strong>{{ currentRequest.statusKey | translate }}</strong>
+            </article>
+
+            <article>
+              <span>{{ 'app.requests.detail.labels.created' | translate }}</span>
+              <strong>{{ currentRequest.createdKey | translate }}</strong>
+            </article>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="panel-card description-card">
+        <mat-card-content>
+          <span class="eyebrow">
+            {{ 'app.requests.detail.sections.description' | translate }}
+          </span>
+
+          <h2>
+            {{ currentRequest.titleKey | translate }}
+          </h2>
+
+          <p>
+            {{ currentRequest.descriptionKey | translate }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="panel-card mentor-card">
+        <mat-card-content>
+          <span class="eyebrow">
+            {{ 'app.requests.detail.sections.mentor' | translate }}
+          </span>
+
+          @if (matchingState() === 'matching') {
+            <div class="matching-feedback">
+              <div class="matching-spinner">
+                <mat-icon>hub</mat-icon>
+              </div>
+
+              <div>
+                <h2>{{ 'app.requests.detail.matching.title' | translate }}</h2>
+                <p>{{ 'app.requests.detail.matching.description' | translate }}</p>
+
+                <div class="matching-step-list">
+                  @for (step of matchingSteps; track step.labelKey; let index = $index) {
+                    <span [class.active]="index <= matchingStepIndex()">
+                      <mat-icon>{{ step.icon }}</mat-icon>
+                      {{ step.labelKey | translate }}
+                    </span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (assignedMentor(); as mentor) {
+            <div class="assigned-mentor-card">
+              @if (matchingState() === 'matched') {
+                <div class="match-success-pill">
+                  <mat-icon>auto_awesome</mat-icon>
+                  {{ 'app.requests.detail.matching.success' | translate }}
+                </div>
+              }
+
+              <div class="assigned-mentor-header">
+                <div class="assigned-mentor-avatar" [class]="mentor.gradient">
+                  {{ mentor.avatar }}
+                </div>
+
+                <div>
+                  <h2>{{ mentor.name }}</h2>
+                  <p>{{ mentor.role }} &middot; {{ mentor.university }}</p>
+                </div>
+              </div>
+
+              <div class="assigned-mentor-stats">
+                <article>
+                  <span>{{ 'app.mentors.detail.labels.rating' | translate }}</span>
+                  <strong>{{ mentor.rating }}</strong>
+                </article>
+
+                <article>
+                  <span>{{ 'app.mentors.detail.labels.sessions' | translate }}</span>
+                  <strong>{{ mentor.sessions }}</strong>
+                </article>
+
+                <article>
+                  <span>{{ 'app.mentors.detail.hero.match' | translate }}</span>
+                  <strong>{{ mentor.match }}</strong>
+                </article>
+              </div>
+
+              <p class="assigned-mentor-description">
+                {{ 'app.requests.detail.mentor.assignedDescription' | translate }}
+              </p>
+
+              <button mat-flat-button [routerLink]="['/mentors', mentor.id]">
+                {{ 'app.requests.detail.mentor.viewProfile' | translate }}
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+          } @else {
+            <div class="mentor-box">
+              <div class="mentor-avatar">
+                <mat-icon>person_search</mat-icon>
+              </div>
+
+              <div>
+                <h2>
+                  {{ 'app.requests.detail.mentor.notAssignedTitle' | translate }}
+                </h2>
+
+                <p>
+                  {{ 'app.requests.detail.mentor.notAssignedDescription' | translate }}
+                </p>
+              </div>
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+
+      @if (hasAssignedMentor() && ((currentRequest.session && currentRequest.session.status !== 'Cancelled') || canScheduleSession())) {
+        <mat-card id="session-panel" class="panel-card session-card">
+          <mat-card-content>
+            <span class="eyebrow">
+              {{ 'app.requests.detail.session.eyebrow' | translate }}
+            </span>
+
+            @if (currentRequest.session && currentRequest.session.status !== 'Cancelled') {
+              <div
+                class="session-summary"
+                [class.upcoming]="sessionStateClass() === 'upcoming'"
+                [class.active]="sessionStateClass() === 'active'"
+                [class.completed]="sessionStateClass() === 'completed'">
+                <div class="session-icon">
+                  <mat-icon>event_available</mat-icon>
+                </div>
+
+                <div>
+                  <h2>{{ sessionStateTitleKey() | translate }}</h2>
+                  <p>{{ sessionStateDescriptionKey() | translate }}</p>
+                </div>
+
+                <div class="session-summary-actions">
+                  @if (currentRequest.session.status === 'Scheduled') {
+                    <span class="session-countdown">
+                      <mat-icon>schedule</mat-icon>
+                      {{ 'app.requests.detail.session.startsIn' | translate }} {{ getSessionCountdown(currentRequest.session.scheduledAt) }}
+                    </span>
+                  }
+
+                  <span class="session-status">
+                    {{ getSessionStatusKey(currentRequest.session.status) | translate }}
+                  </span>
+
+                  @if (currentRequest.session.meetingLink && currentRequest.session.status !== 'Completed') {
+                    <a
+                      class="meeting-action"
+                      [href]="currentRequest.session.meetingLink"
+                      target="_blank"
+                      rel="noreferrer">
+                      <mat-icon>open_in_new</mat-icon>
+                      {{ 'app.requests.detail.session.joinMeeting' | translate }}
+                    </a>
+                  }
+                </div>
+              </div>
+
+              <div class="session-details">
+                <article>
+                  <span>{{ 'app.requests.detail.session.labels.when' | translate }}</span>
+                  <strong>{{ formatSessionDate(currentRequest.session.scheduledAt) }}</strong>
+                </article>
+
+                <article>
+                  <span>{{ 'app.requests.detail.session.labels.duration' | translate }}</span>
+                  <strong>{{ currentRequest.session.durationMinutes }} min</strong>
+                </article>
+
+                <article>
+                  <span>{{ 'app.requests.detail.session.labels.link' | translate }}</span>
+                  @if (currentRequest.session.meetingLink) {
+                    <a [href]="currentRequest.session.meetingLink" target="_blank" rel="noreferrer">
+                      {{ 'app.requests.detail.session.openLink' | translate }}
+                    </a>
+                  } @else {
+                    <strong>{{ 'app.requests.detail.session.noLink' | translate }}</strong>
+                  }
+                </article>
+              </div>
+
+              @if (currentRequest.session.notes) {
+                <p class="session-notes">
+                  {{ currentRequest.session.notes }}
+                </p>
+              }
+
+              @if (canRescheduleSession()) {
+                <details class="session-reschedule-panel">
+                  <summary>
+                    <mat-icon>edit_calendar</mat-icon>
+                    {{ 'app.requests.detail.session.reschedule' | translate }}
+                  </summary>
+
+                  @if (assignedMentor(); as mentor) {
+                    @if (mentor.availabilitySlots.length > 0) {
+                      <div class="suggested-slots">
+                        <span>{{ 'app.requests.detail.session.suggestions' | translate }}</span>
+
+                        <div>
+                          @for (slot of mentor.availabilitySlots; track slot.day + slot.startTime) {
+                            <button type="button" (click)="applySuggestedSlot(slot)">
+                              {{ getDayLabelKey(slot.day) | translate }} &middot; {{ slot.startTime }}
+                            </button>
+                          }
+                        </div>
+                      </div>
+                    }
+                  }
+
+                  <form class="session-form" [formGroup]="sessionForm" (ngSubmit)="submitSession()">
+                    <label>
+                      <span>{{ 'app.requests.detail.session.form.when' | translate }}</span>
+                      <input type="datetime-local" [formControl]="sessionForm.controls.scheduledAt">
+                    </label>
+
+                    <label>
+                      <span>{{ 'app.requests.detail.session.form.duration' | translate }}</span>
+                      <input type="number" min="30" max="180" step="15" [formControl]="sessionForm.controls.durationMinutes">
+                    </label>
+
+                    <label class="wide-field">
+                      <span>{{ 'app.requests.detail.session.form.link' | translate }}</span>
+                      <input type="url" [formControl]="sessionForm.controls.meetingLink" [placeholder]="'app.requests.detail.session.form.linkPlaceholder' | translate">
+                    </label>
+
+                    <label class="wide-field">
+                      <span>{{ 'app.requests.detail.session.form.notes' | translate }}</span>
+                      <textarea rows="3" [formControl]="sessionForm.controls.notes" [placeholder]="'app.requests.detail.session.form.notesPlaceholder' | translate"></textarea>
+                    </label>
+
+                    @if (sessionErrorKey(); as errorKey) {
+                      <div class="session-form-alert">
+                        <mat-icon>error</mat-icon>
+                        <span>{{ errorKey | translate }}</span>
+                      </div>
+                    }
+
+                    <div class="session-actions">
+                      <button mat-flat-button class="primary-action" type="submit" [disabled]="isSavingSession()">
+                        {{ (isSavingSession() ? 'app.requests.detail.session.saving' : 'app.requests.detail.session.saveChanges') | translate }}
+                        <mat-icon>{{ isSavingSession() ? 'sync' : 'event_available' }}</mat-icon>
+                      </button>
+
+                      <button mat-button class="secondary-action danger-action" type="button" (click)="cancelSession()">
+                        <mat-icon>event_busy</mat-icon>
+                        {{ 'app.requests.detail.session.cancel' | translate }}
+                      </button>
+                    </div>
+                  </form>
+                </details>
+              }
+            } @else {
+              <div class="session-empty">
+                <div class="session-icon">
+                  <mat-icon>edit_calendar</mat-icon>
+                </div>
+
+                <div>
+                  <h2>{{ 'app.requests.detail.session.title' | translate }}</h2>
+                  <p>{{ 'app.requests.detail.session.description' | translate }}</p>
+                </div>
+              </div>
+
+              @if (assignedMentor(); as mentor) {
+                @if (mentor.availabilitySlots.length > 0) {
+                  <div class="suggested-slots">
+                    <span>{{ 'app.requests.detail.session.suggestions' | translate }}</span>
+
+                    <div>
+                      @for (slot of mentor.availabilitySlots; track slot.day + slot.startTime) {
+                        <button type="button" (click)="applySuggestedSlot(slot)">
+                          {{ getDayLabelKey(slot.day) | translate }} &middot; {{ slot.startTime }}
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              }
+
+              <form class="session-form" [formGroup]="sessionForm" (ngSubmit)="submitSession()">
+                <label>
+                  <span>{{ 'app.requests.detail.session.form.when' | translate }}</span>
+                  <input type="datetime-local" [formControl]="sessionForm.controls.scheduledAt">
+                </label>
+
+                <label>
+                  <span>{{ 'app.requests.detail.session.form.duration' | translate }}</span>
+                  <input type="number" min="30" max="180" step="15" [formControl]="sessionForm.controls.durationMinutes">
+                </label>
+
+                <label class="wide-field">
+                  <span>{{ 'app.requests.detail.session.form.link' | translate }}</span>
+                  <input type="url" [formControl]="sessionForm.controls.meetingLink" [placeholder]="'app.requests.detail.session.form.linkPlaceholder' | translate">
+                </label>
+
+                <label class="wide-field">
+                  <span>{{ 'app.requests.detail.session.form.notes' | translate }}</span>
+                  <textarea rows="3" [formControl]="sessionForm.controls.notes" [placeholder]="'app.requests.detail.session.form.notesPlaceholder' | translate"></textarea>
+                </label>
+
+                @if (sessionErrorKey(); as errorKey) {
+                  <div class="session-form-alert">
+                    <mat-icon>error</mat-icon>
+                    <span>{{ errorKey | translate }}</span>
+                  </div>
+                }
+
+                <button mat-flat-button class="primary-action session-submit" type="submit" [disabled]="isSavingSession()">
+                  {{ (isSavingSession() ? 'app.requests.detail.session.saving' : 'app.requests.detail.session.action') | translate }}
+                  <mat-icon>{{ isSavingSession() ? 'sync' : 'event_available' }}</mat-icon>
+                </button>
+              </form>
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+
+      @if (currentRequest.review) {
+        <mat-card id="review-panel" class="panel-card review-card">
+          <mat-card-content>
+            <span class="eyebrow">
+              {{ 'app.requests.detail.review.completedEyebrow' | translate }}
+            </span>
+
+            <div class="review-summary">
+              <div class="review-stars">
+                @for (star of [1, 2, 3, 4, 5]; track star) {
+                  <mat-icon [class.active]="star <= currentRequest.review.rating">star</mat-icon>
+                }
+              </div>
+
+              <strong>
+                {{ 'app.requests.detail.review.thanks' | translate }}
+              </strong>
+
+              <p>
+                {{ currentRequest.review.comment }}
+              </p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      } @else if (canReview()) {
+        <mat-card id="review-panel" class="panel-card review-card">
+          <mat-card-content>
+            <span class="eyebrow">
+              {{ 'app.requests.detail.review.eyebrow' | translate }}
+            </span>
+
+            <h2>
+              {{ 'app.requests.detail.review.title' | translate }}
+            </h2>
+
+            <p>
+              {{ 'app.requests.detail.review.description' | translate }}
+            </p>
+
+            <div class="rating-picker" role="group">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <button
+                  type="button"
+                  [class.active]="star <= reviewRating()"
+                  (click)="selectReviewRating(star)">
+                  <mat-icon>star</mat-icon>
+                </button>
+              }
+            </div>
+
+            <textarea
+              class="review-textarea"
+              rows="4"
+              [formControl]="reviewComment"
+              [placeholder]="'app.requests.detail.review.placeholder' | translate">
+            </textarea>
+
+            @if (reviewComment.invalid && reviewComment.touched) {
+              <span class="review-error">
+                {{ 'app.requests.detail.review.error' | translate }}
+              </span>
+            }
+
+            <button
+              mat-flat-button
+              class="primary-action review-submit"
+              type="button"
+              [disabled]="isSubmittingReview()"
+              (click)="submitReview()">
+              {{ (isSubmittingReview() ? 'app.requests.detail.review.saving' : 'app.requests.detail.review.action') | translate }}
+              <mat-icon>{{ isSubmittingReview() ? 'sync' : 'rate_review' }}</mat-icon>
+            </button>
+          </mat-card-content>
+        </mat-card>
+      }
+
+      <mat-card class="panel-card timeline-card">
+        <mat-card-content>
+          <span class="eyebrow">
+            {{ 'app.requests.detail.sections.timeline' | translate }}
+          </span>
+
+          <div class="timeline-list">
+            @for (item of timelineItems; track item.titleKey) {
+              <article>
+                <div class="timeline-icon">
+                  <mat-icon>{{ item.icon }}</mat-icon>
+                </div>
+
+                <div>
+                  <h3>{{ item.titleKey | translate }}</h3>
+                  <p>{{ item.descriptionKey | translate }}</p>
+                </div>
+              </article>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="panel-card next-card">
+        <mat-card-content>
+          <span class="eyebrow">
+            {{ 'app.requests.detail.sections.nextSteps' | translate }}
+          </span>
+
+          <div class="next-list">
+            @for (step of nextSteps; track step) {
+              <article>
+                <mat-icon>check_circle</mat-icon>
+                <span>{{ step | translate }}</span>
+              </article>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  } @else {
+    <section class="not-found-card">
+      <mat-icon>search_off</mat-icon>
+
+      <h1>
+        {{ 'app.requests.detail.notFound.title' | translate }}
+      </h1>
+
+      <p>
+        {{ 'app.requests.detail.notFound.description' | translate }}
+      </p>
+
+      <button mat-flat-button routerLink="/requests">
+        {{ 'app.requests.detail.notFound.action' | translate }}
+      </button>
+    </section>
+  }
+</section>

@@ -29,8 +29,13 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# Backend (ASP.NET Core)
+backend/**/bin/
+backend/**/obj/
+backend/**/appsettings.Development.json
+
 # Miscellaneous
-/.angular/cache
+/.angular/
 .sass-cache/
 /connect.lock
 /coverage

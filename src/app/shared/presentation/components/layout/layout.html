@@ -1,0 +1,168 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav class="sidenav" mode="side" opened>
+    <div class="brand-section">
+      <div class="brand-logo">
+        <mat-icon>hub</mat-icon>
+      </div>
+
+      <div>
+        <h2>{{ 'brand.name' | translate }}</h2>
+        <p>{{ 'brand.workspaceTagline' | translate }}</p>
+      </div>
+    </div>
+
+    <mat-nav-list>
+      @for (item of visibleNavigationItems(); track item.route) {
+        <a mat-list-item
+           [routerLink]="item.route"
+           routerLinkActive="active-link"
+           #rla="routerLinkActive"
+           [title]="item.labelKey | translate"
+           [attr.aria-label]="item.labelKey | translate"
+           [attr.aria-current]="rla.isActive ? 'page' : null">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.labelKey | translate }}</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="sidenav-footer">
+      <div class="workspace-card">
+        <mat-icon>auto_awesome</mat-icon>
+
+        <div>
+          <strong>{{ 'app.workspaceCard.title' | translate }}</strong>
+          <span>{{ 'app.workspaceCard.subtitle' | translate }}</span>
+        </div>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content-wrapper">
+    <mat-toolbar class="toolbar">
+      <div class="toolbar-heading">
+        <span class="toolbar-title">{{ 'app.toolbar.title' | translate }}</span>
+        <small>{{ 'app.toolbar.subtitle' | translate }}</small>
+      </div>
+
+      <span class="spacer"></span>
+
+      <div class="notification-shell">
+        <button
+          mat-icon-button
+          class="notification-button"
+          type="button"
+          [attr.aria-label]="'app.notifications.label' | translate"
+          [attr.aria-expanded]="showNotifications()"
+          aria-haspopup="dialog"
+          (click)="toggleNotifications()">
+          <mat-icon>notifications</mat-icon>
+          @if (unreadCount() > 0) {
+            <span class="notification-count">{{ unreadCount() }}</span>
+          }
+        </button>
+
+        @if (showNotifications()) {
+          <button
+            class="notification-scrim"
+            type="button"
+            [attr.aria-label]="'app.notifications.closeLabel' | translate"
+            (click)="closeNotifications()">
+          </button>
+
+          <div
+            class="notification-popover"
+            [class.closing]="notificationsClosing()"
+            role="dialog"
+            [attr.aria-label]="'app.notifications.title' | translate">
+            <div class="notification-heading">
+              <div>
+                <span>{{ 'app.notifications.eyebrow' | translate }}</span>
+                <strong>{{ 'app.notifications.title' | translate }}</strong>
+              </div>
+
+              @if (unreadCount() === 0) {
+                <span class="notification-status-pill is-clear">{{ 'app.notifications.none' | translate }}</span>
+              } @else {
+                <span class="notification-status-pill">{{ unreadCount() }} {{ 'app.notifications.unread' | translate }}</span>
+              }
+            </div>
+
+            @if (notifications().length === 0) {
+              <article class="notification-empty">
+                <span class="notification-empty-icon">
+                  <mat-icon>task_alt</mat-icon>
+                </span>
+
+                <div>
+                  <strong>{{ 'app.notifications.emptyTitle' | translate }}</strong>
+                  <span>{{ 'app.notifications.emptyDescription' | translate }}</span>
+                </div>
+              </article>
+            } @else {
+              <div class="notification-list">
+                @for (notification of notifications(); track notification.titleKey) {
+                  <a
+                    class="notification-item"
+                    [class.blue]="notification.tone === 'blue'"
+                    [class.green]="notification.tone === 'green'"
+                    [class.orange]="notification.tone === 'orange'"
+                    [class.purple]="notification.tone === 'purple'"
+                    [routerLink]="notification.route"
+                    (click)="closeNotifications()">
+                    <span class="notification-item-icon">
+                      <mat-icon>{{ notification.icon }}</mat-icon>
+                    </span>
+
+                    <div class="notification-item-copy">
+                      <strong>{{ notification.titleKey | translate }}</strong>
+                      <span>{{ notification.descriptionKey | translate }}</span>
+                    </div>
+                  </a>
+                }
+              </div>
+            }
+
+            <a class="notification-footer-link" routerLink="/requests" (click)="closeNotifications()">
+              <mat-icon>assignment</mat-icon>
+              {{ 'app.notifications.footerAction' | translate }}
+            </a>
+          </div>
+        }
+      </div>
+
+      <app-language-switcher />
+
+      <button mat-button class="public-site-button" routerLink="/">
+        <mat-icon>public</mat-icon>
+        {{ 'app.toolbar.publicSite' | translate }}
+      </button>
+
+      <button
+        mat-button
+        class="sign-out-button"
+        type="button"
+        [title]="'app.toolbar.signOut' | translate"
+        (click)="signOut()">
+        <mat-icon>logout</mat-icon>
+        {{ 'app.toolbar.signOut' | translate }}
+      </button>
+
+      <button
+        mat-icon-button
+        class="sign-out-mobile"
+        type="button"
+        [attr.aria-label]="'app.toolbar.signOut' | translate"
+        [title]="'app.toolbar.signOut' | translate"
+        (click)="signOut()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+
+    <app-app-footer />
+  </mat-sidenav-content>
+</mat-sidenav-container>

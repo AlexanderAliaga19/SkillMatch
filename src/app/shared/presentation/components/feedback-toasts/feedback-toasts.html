@@ -1,0 +1,20 @@
+<section class="toast-stack" aria-live="polite">
+  @for (toast of toasts; track toast.id) {
+    <article
+      class="feedback-toast"
+      [class]="toast.tone"
+      [class.leaving]="toast.leaving"
+      (mouseenter)="pause(toast.id)"
+      (mouseleave)="resume(toast.id)">
+      <div class="toast-icon">
+        <mat-icon>{{ toast.icon }}</mat-icon>
+      </div>
+
+      <p>{{ toast.messageKey | translate }}</p>
+
+      <button type="button" (click)="dismiss(toast.id)" aria-label="Dismiss notification">
+        <mat-icon>close</mat-icon>
+      </button>
+    </article>
+  }
+</section>

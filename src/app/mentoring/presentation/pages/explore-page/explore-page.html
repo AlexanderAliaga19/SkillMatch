@@ -1,0 +1,126 @@
+<section class="explore-page page-enter">
+  <section class="explore-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">{{ 'public.explore.hero.eyebrow' | translate }}</span>
+
+      <h1>{{ 'public.explore.hero.title' | translate }}</h1>
+
+      <p>{{ 'public.explore.hero.description' | translate }}</p>
+
+      <div class="hero-actions">
+        <button mat-flat-button class="primary-action" routerLink="/sign-up">
+          {{ 'public.explore.hero.primaryAction' | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <button mat-button class="secondary-action" routerLink="/">
+          {{ 'public.explore.hero.secondaryAction' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-preview">
+      <div class="match-score">
+        <strong>96%</strong>
+        <span>{{ 'public.explore.preview.scoreLabel' | translate }}</span>
+      </div>
+
+      <div class="floating-skill skill-one">
+        <mat-icon>code</mat-icon>
+        Angular
+      </div>
+
+      <div class="floating-skill skill-two">
+        <mat-icon>storage</mat-icon>
+        SQL
+      </div>
+
+      <div class="floating-skill skill-three">
+        <mat-icon>verified</mat-icon>
+        {{ 'public.explore.preview.verified' | translate }}
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-strip">
+    <span>{{ 'public.explore.skills.title' | translate }}</span>
+
+    <div class="skills-list">
+      @for (skill of skills; track skill) {
+        <mat-chip>{{ skill }}</mat-chip>
+      }
+    </div>
+  </section>
+
+  <section class="public-catalog">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{{ 'public.explore.catalog.eyebrow' | translate }}</span>
+        <h2>{{ 'public.explore.catalog.title' | translate }}</h2>
+      </div>
+
+      <button mat-button routerLink="/sign-up">
+        {{ 'public.explore.catalog.viewAll' | translate }}
+      </button>
+    </div>
+
+    <div class="mentor-grid">
+      @for (mentor of publicMentors; track mentor.name) {
+        <mat-card class="mentor-card">
+          <mat-card-content>
+            <div class="mentor-top">
+              <div class="mentor-avatar">
+                {{ mentor.initials }}
+              </div>
+
+              <div class="match-pill">
+                {{ mentor.match }} {{ 'public.explore.catalog.match' | translate }}
+              </div>
+            </div>
+
+            <div class="mentor-info">
+              <h3>{{ mentor.name }}</h3>
+              <p>{{ mentor.role }} · {{ mentor.university }}</p>
+            </div>
+
+            <div class="mentor-stats">
+              <span>
+                <mat-icon>star</mat-icon>
+                {{ mentor.rating }}
+              </span>
+
+              <span>
+                <mat-icon>schedule</mat-icon>
+                {{ mentor.availability }}
+              </span>
+            </div>
+
+            <div class="tag-list">
+              @for (tag of mentor.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </div>
+
+            <button mat-flat-button routerLink="/sign-up">
+              {{ 'public.explore.catalog.requestAfterSignUp' | translate }}
+              <mat-icon>lock_open</mat-icon>
+            </button>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </section>
+
+  <section class="conversion-card">
+    <div>
+      <span class="eyebrow">{{ 'public.explore.conversion.eyebrow' | translate }}</span>
+      <h2>{{ 'public.explore.conversion.title' | translate }}</h2>
+      <p>{{ 'public.explore.conversion.description' | translate }}</p>
+    </div>
+
+    <button mat-flat-button routerLink="/sign-up">
+      {{ 'public.explore.conversion.action' | translate }}
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </section>
+</section>

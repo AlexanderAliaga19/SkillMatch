@@ -1,0 +1,257 @@
+<section class="request-form-page page-enter">
+  <section class="form-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        {{ (isEditMode() ? 'app.requests.form.hero.editEyebrow' : 'app.requests.form.hero.eyebrow') | translate }}
+      </span>
+
+      <h1>
+        {{ (isEditMode() ? 'app.requests.form.hero.editTitle' : 'app.requests.form.hero.title') | translate }}
+      </h1>
+
+      <p>
+        {{ (isEditMode() ? 'app.requests.form.hero.editDescription' : 'app.requests.form.hero.description') | translate }}
+      </p>
+
+      <button mat-button class="back-button" routerLink="/requests">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'app.requests.form.actions.back' | translate }}
+      </button>
+    </div>
+
+    <div class="hero-visual">
+      <div class="form-orb">
+        <mat-icon>edit_note</mat-icon>
+        <span>{{ 'app.requests.form.visual.request' | translate }}</span>
+      </div>
+
+      <div class="floating-tip tip-one">
+        <mat-icon>school</mat-icon>
+        {{ 'app.requests.form.visual.course' | translate }}
+      </div>
+
+      <div class="floating-tip tip-two">
+        <mat-icon>psychology</mat-icon>
+        {{ 'app.requests.form.visual.skill' | translate }}
+      </div>
+
+      <div class="floating-tip tip-three">
+        <mat-icon>bolt</mat-icon>
+        {{ 'app.requests.form.visual.match' | translate }}
+      </div>
+    </div>
+  </section>
+
+  <section class="form-grid">
+    <mat-card class="form-card">
+      <mat-card-content>
+        <form [formGroup]="requestForm" autocomplete="off" (ngSubmit)="createRequest()">
+          @if (selectedMentor) {
+            <section class="selected-mentor-panel">
+              <div class="selected-mentor-avatar" [class]="selectedMentor.gradient">
+                {{ selectedMentor.avatar }}
+              </div>
+
+              <div>
+                <span>{{ 'app.requests.form.selectedMentor.eyebrow' | translate }}</span>
+                <strong>{{ selectedMentor.name }}</strong>
+                <p>{{ selectedMentor.role }} &middot; {{ selectedMentor.match }} {{ 'app.dashboard.recommended.match' | translate }}</p>
+              </div>
+
+              <mat-icon>verified</mat-icon>
+            </section>
+          }
+
+          <section class="request-path-panel">
+            <div class="path-header">
+              <div>
+                <span>{{ 'app.requests.form.path.eyebrow' | translate }}</span>
+                <strong>{{ 'app.requests.form.path.title' | translate }}</strong>
+              </div>
+
+              <mat-icon>auto_awesome</mat-icon>
+            </div>
+
+            <div class="path-steps">
+              <article style="--i: 0">
+                <mat-icon>category</mat-icon>
+                <span>{{ 'app.requests.form.path.area' | translate }}</span>
+                <strong>{{ getSelectedCourseLabelKey() | translate }}</strong>
+              </article>
+
+              <article style="--i: 1">
+                <mat-icon>hub</mat-icon>
+                <span>{{ 'app.requests.form.path.skill' | translate }}</span>
+                <strong>{{ getSelectedSkillLabel() | translate }}</strong>
+              </article>
+
+              <article style="--i: 2">
+                <mat-icon>radar</mat-icon>
+                <span>{{ 'app.requests.form.path.matching' | translate }}</span>
+                <strong>{{ getPathHintKey() | translate }}</strong>
+              </article>
+            </div>
+          </section>
+
+          <div class="field-grid">
+            <mat-form-field appearance="fill">
+              <mat-label>
+                {{ 'app.requests.form.fields.title' | translate }}
+              </mat-label>
+
+              <mat-icon matPrefix>title</mat-icon>
+
+              <input
+                matInput
+                autocomplete="off"
+                formControlName="title"
+                [placeholder]="'app.requests.form.fields.titlePlaceholder' | translate" />
+
+              @if (requestForm.controls.title.hasError('required')) {
+                <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+              }
+
+              @if (requestForm.controls.title.hasError('minlength')) {
+                <mat-error>{{ 'app.forms.errors.minLength' | translate }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>
+                {{ 'app.requests.form.fields.course' | translate }}
+              </mat-label>
+
+              <mat-icon matPrefix>school</mat-icon>
+
+              <mat-select
+                formControlName="course"
+                [placeholder]="'app.requests.form.fields.coursePlaceholder' | translate"
+                (selectionChange)="onCourseChanged()">
+                @for (option of courseOptions; track option.value) {
+                  <mat-option [value]="option.value">
+                    {{ option.labelKey | translate }}
+                  </mat-option>
+                }
+              </mat-select>
+
+              @if (requestForm.controls.course.hasError('required')) {
+                <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>
+                {{ 'app.requests.form.fields.skill' | translate }}
+              </mat-label>
+
+              <mat-icon matPrefix>hub</mat-icon>
+
+              <mat-select
+                formControlName="skill"
+                [placeholder]="'app.requests.form.fields.skillPlaceholder' | translate">
+                @for (option of filteredSkillOptions(); track option.value) {
+                  <mat-option [value]="option.value">
+                    {{ option.label }}
+                  </mat-option>
+                }
+              </mat-select>
+
+              @if (requestForm.controls.skill.hasError('required')) {
+                <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>
+                {{ 'app.requests.form.fields.urgency' | translate }}
+              </mat-label>
+
+              <mat-icon matPrefix>priority_high</mat-icon>
+
+              <mat-select formControlName="urgency">
+                @for (option of urgencyOptions; track option.value) {
+                  <mat-option [value]="option.value">
+                    {{ option.labelKey | translate }}
+                  </mat-option>
+                }
+              </mat-select>
+
+              @if (requestForm.controls.urgency.hasError('required')) {
+                <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="full-field">
+              <mat-label>
+                {{ 'app.requests.form.fields.description' | translate }}
+              </mat-label>
+
+              <textarea
+                matInput
+                autocomplete="off"
+                rows="6"
+                formControlName="description"
+                [placeholder]="'app.requests.form.fields.descriptionPlaceholder' | translate">
+              </textarea>
+
+              <mat-hint>{{ 'app.requests.form.fields.descriptionHint' | translate }}</mat-hint>
+
+              @if (requestForm.controls.description.hasError('required')) {
+                <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+              }
+
+              @if (requestForm.controls.description.hasError('minlength')) {
+                <mat-error>{{ 'app.forms.errors.minLength' | translate }}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="form-actions">
+            <button mat-button type="button" routerLink="/requests" [disabled]="isSubmitting">
+              {{ 'app.requests.form.actions.cancel' | translate }}
+            </button>
+
+            <button
+              mat-flat-button
+              class="primary-action"
+              type="submit"
+              [class.loading-action]="isSubmitting"
+              [disabled]="isSubmitting">
+              {{ (isSubmitting ? 'app.requests.form.actions.saving' : (isEditMode() ? 'app.requests.form.actions.save' : 'app.requests.form.actions.create')) | translate }}
+              <mat-icon>{{ isSubmitting ? 'sync' : (isEditMode() ? 'save' : 'arrow_forward') }}</mat-icon>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="tips-card">
+      <mat-card-content>
+        <div class="tips-icon">
+          <mat-icon>tips_and_updates</mat-icon>
+        </div>
+
+        <h2>
+          {{ 'app.requests.form.tips.title' | translate }}
+        </h2>
+
+        <div class="tips-list">
+          <article>
+            <mat-icon>check_circle</mat-icon>
+            <span>{{ 'app.requests.form.tips.specific' | translate }}</span>
+          </article>
+
+          <article>
+            <mat-icon>check_circle</mat-icon>
+            <span>{{ 'app.requests.form.tips.context' | translate }}</span>
+          </article>
+
+          <article>
+            <mat-icon>check_circle</mat-icon>
+            <span>{{ 'app.requests.form.tips.goal' | translate }}</span>
+          </article>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</section>

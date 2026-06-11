@@ -1,0 +1,30 @@
+@if (hasSource()) {
+  <canvas #canvas class="lottie-canvas" aria-label="SkillMatch animated mentor matching"></canvas>
+} @else {
+  <div class="matching-network" aria-label="SkillMatch animated mentor matching">
+    <div class="network-glow"></div>
+    <div class="network-ring ring-one"></div>
+    <div class="network-ring ring-two"></div>
+
+    <div class="network-line line-angular"></div>
+    <div class="network-line line-csharp"></div>
+    <div class="network-line line-sql"></div>
+    <div class="network-line line-ux"></div>
+
+    <div class="network-node node-angular">Angular</div>
+    <div class="network-node node-csharp">C#</div>
+    <div class="network-node node-sql">SQL</div>
+    <div class="network-node node-ux">UX</div>
+
+    <div class="network-core">
+      <span class="core-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <strong>SkillMatch</strong>
+    </div>
+  </div>
+}

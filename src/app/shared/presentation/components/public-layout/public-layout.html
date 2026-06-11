@@ -1,0 +1,51 @@
+<section class="public-layout">
+  <header class="public-navbar">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark">
+        <mat-icon>hub</mat-icon>
+      </span>
+
+      <span class="brand-text">
+        <strong>{{ 'brand.name' | translate }}</strong>
+        <small>{{ 'brand.tagline' | translate }}</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Public navigation">
+      <a routerLink="/" routerLinkActive="active" #rlHome="routerLinkActive"
+         [routerLinkActiveOptions]="{ exact: true }"
+         [attr.aria-current]="rlHome.isActive ? 'page' : null">
+        {{ 'public.nav.home' | translate }}
+      </a>
+
+      <a routerLink="/explore" routerLinkActive="active" #rlExplore="routerLinkActive"
+         [attr.aria-current]="rlExplore.isActive ? 'page' : null">
+        {{ 'public.nav.explore' | translate }}
+      </a>
+
+      <a routerLink="/sign-in" routerLinkActive="active" #rlSignIn="routerLinkActive"
+         [attr.aria-current]="rlSignIn.isActive ? 'page' : null">
+        {{ 'public.nav.signIn' | translate }}
+      </a>
+    </nav>
+
+    <div class="navbar-actions">
+      <app-language-switcher />
+
+      <button mat-button routerLink="/sign-in" class="ghost-button">
+        {{ 'public.nav.signIn' | translate }}
+      </button>
+
+      <button mat-flat-button routerLink="/sign-up" class="primary-button">
+        {{ 'public.nav.getStarted' | translate }}
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </header>
+
+  <main class="public-content">
+    <router-outlet />
+  </main>
+
+  <app-footer />
+</section>

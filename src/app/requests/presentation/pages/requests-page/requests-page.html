@@ -1,0 +1,560 @@
+<section class="requests-page page-enter">
+  <section class="requests-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        {{ heroEyebrowKey | translate }}
+      </span>
+
+      <h1>
+        {{ heroTitleKey | translate }}
+      </h1>
+
+      <p>
+        {{ heroDescriptionKey | translate }}
+      </p>
+
+      <div class="hero-actions">
+        @if (isStudent) {
+          <button mat-flat-button class="primary-action" routerLink="/requests/new">
+            {{ 'app.requests.hero.primaryAction' | translate }}
+            <mat-icon>add</mat-icon>
+          </button>
+        }
+
+        <button mat-button class="secondary-action" [routerLink]="isAdmin ? '/admin' : (isMentor ? '/profile' : '/mentors')">
+          {{ (isAdmin ? 'app.requests.hero.adminSecondaryAction' : (isMentor ? 'app.requests.hero.mentorSecondaryAction' : 'app.requests.hero.secondaryAction')) | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="request-orb">
+        <strong>{{ activeRequestsCount }}</strong>
+        <span>{{ 'app.requests.hero.activeRequests' | translate }}</span>
+      </div>
+
+      <div class="floating-request-card card-one">
+        <mat-icon>hub</mat-icon>
+        <span>{{ 'app.requests.hero.matchedRequests' | translate }}</span>
+      </div>
+
+      <div class="floating-request-card card-two">
+        <mat-icon>verified</mat-icon>
+        <span>{{ 'app.requests.hero.completedRequests' | translate }}</span>
+      </div>
+
+      <div class="floating-request-card card-three">
+        <mat-icon>bolt</mat-icon>
+        <span>{{ 'app.requests.summary.inProgress' | translate }}</span>
+      </div>
+    </div>
+  </section>
+
+  @if (isMentor) {
+    <section class="mentor-workbench">
+      <div class="mentor-workbench-copy">
+        <span class="eyebrow">
+          {{ 'app.requests.mentorWorkbench.eyebrow' | translate }}
+        </span>
+
+        <h2>
+          {{ 'app.requests.mentorWorkbench.title' | translate }}
+        </h2>
+
+        <p>
+          {{ 'app.requests.mentorWorkbench.description' | translate }}
+        </p>
+      </div>
+
+      <div class="mentor-workbench-stats">
+        <article>
+          <mat-icon>assignment_ind</mat-icon>
+          <strong>{{ mentorWaitingCount }}</strong>
+          <span>{{ 'app.requests.mentorWorkbench.waiting' | translate }}</span>
+        </article>
+
+        <article>
+          <mat-icon>play_circle</mat-icon>
+          <strong>{{ mentorReadyCount }}</strong>
+          <span>{{ 'app.requests.mentorWorkbench.ready' | translate }}</span>
+        </article>
+
+        <article>
+          <mat-icon>rocket_launch</mat-icon>
+          <strong>{{ mentorActiveCount }}</strong>
+          <span>{{ 'app.requests.mentorWorkbench.active' | translate }}</span>
+        </article>
+      </div>
+
+      <div class="mentor-action-center">
+        <div class="mentor-action-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.requests.mentorActionCenter.eyebrow' | translate }}
+            </span>
+
+            <h3>{{ 'app.requests.mentorActionCenter.title' | translate }}</h3>
+          </div>
+
+          <span class="agenda-count">
+            {{ mentorPriorityQueue.length }} {{ 'app.requests.mentorActionCenter.items' | translate }}
+          </span>
+        </div>
+
+        @if (mentorPriorityQueue.length === 0) {
+          <article class="mentor-action-empty">
+            <mat-icon>done_all</mat-icon>
+            <div>
+              <strong>{{ 'app.requests.mentorActionCenter.emptyTitle' | translate }}</strong>
+              <span>{{ 'app.requests.mentorActionCenter.emptyDescription' | translate }}</span>
+            </div>
+          </article>
+        } @else {
+          <div class="mentor-action-list">
+            @for (item of mentorPriorityQueue; track item.request.id) {
+              <article [class]="item.tone">
+                <div class="mentor-action-icon">
+                  <mat-icon>{{ item.icon }}</mat-icon>
+                </div>
+
+                <div class="mentor-action-copy">
+                  <span>{{ item.titleKey | translate }}</span>
+                  <strong>{{ item.request.titleKey | translate }}</strong>
+                  <p>{{ item.descriptionKey | translate }}</p>
+
+                  <div class="mentor-action-meta">
+                    <small>{{ getStudentName(item.request) }}</small>
+                    <small>{{ item.request.skill }}</small>
+                    @if (item.request.session?.status === 'Scheduled') {
+                      <small>{{ formatSessionDate(item.request.session!.scheduledAt) }}</small>
+                    }
+                  </div>
+                </div>
+
+                <div class="mentor-action-buttons">
+                  <button mat-button [routerLink]="['/requests', item.request.id]">
+                    {{ 'app.requests.mentorActionCenter.openRequest' | translate }}
+                  </button>
+
+                  @if (canStartSession(item.request)) {
+                    <button mat-flat-button class="match-action" type="button" (click)="markInProgress(item.request)">
+                      {{ 'app.requests.mentorActionCenter.startNow' | translate }}
+                    </button>
+                  }
+
+                  @if (canCompleteSession(item.request)) {
+                    <button mat-flat-button class="match-action" type="button" (click)="completeRequest(item.request)">
+                      {{ 'app.requests.mentorActionCenter.completeNow' | translate }}
+                    </button>
+                  }
+
+                  @if (mentorNeedsStudentSchedule(item.request)) {
+                    <button mat-button class="waiting-action" routerLink="/profile">
+                      {{ 'app.requests.mentorActionCenter.reviewAvailability' | translate }}
+                    </button>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="mentor-agenda">
+        <div class="mentor-agenda-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.requests.mentorAgenda.eyebrow' | translate }}
+            </span>
+
+            <h3>{{ 'app.requests.mentorAgenda.title' | translate }}</h3>
+          </div>
+
+          <span class="agenda-count">
+            {{ nextMentorSessions.length }} {{ 'app.requests.mentorAgenda.upcomingCount' | translate }}
+          </span>
+        </div>
+
+        @if (nextMentorSessions.length === 0) {
+          <article class="mentor-agenda-empty">
+            <mat-icon>event_busy</mat-icon>
+            <div>
+              <strong>{{ 'app.requests.mentorAgenda.emptyTitle' | translate }}</strong>
+              <span>{{ 'app.requests.mentorAgenda.emptyDescription' | translate }}</span>
+            </div>
+          </article>
+        } @else {
+          <div class="mentor-agenda-list">
+            @for (request of nextMentorSessions; track request.id) {
+              <article [routerLink]="['/requests', request.id]">
+                <mat-icon>event_available</mat-icon>
+                <div>
+                  <strong>{{ formatFullSessionDate(request.session!.scheduledAt) }}</strong>
+                  <span>{{ getStudentName(request) }} &middot; {{ request.skill }}</span>
+                </div>
+              </article>
+            }
+          </div>
+
+          <div class="mentor-calendar">
+            @for (day of mentorCalendarDays; track day.dateKey) {
+              <section class="mentor-calendar-day">
+                <div class="calendar-day-label">
+                  <strong>{{ day.dayLabel }}</strong>
+                  <span>{{ day.sessions.length }} {{ 'app.requests.mentorAgenda.sessionCount' | translate }}</span>
+                </div>
+
+                <div class="calendar-session-list">
+                  @for (sessionRequest of day.sessions; track sessionRequest.id) {
+                    <article>
+                      <time>{{ formatSessionTime(sessionRequest.session!.scheduledAt) }}</time>
+
+                      <div>
+                        <strong>{{ getStudentName(sessionRequest) }}</strong>
+                        <span>{{ sessionRequest.skill }}</span>
+                      </div>
+
+                      @if (sessionRequest.session!.meetingLink) {
+                        <a
+                          [href]="sessionRequest.session!.meetingLink"
+                          target="_blank"
+                          rel="noreferrer"
+                          (click)="$event.stopPropagation()">
+                          <mat-icon>open_in_new</mat-icon>
+                          {{ 'app.requests.mentorAgenda.join' | translate }}
+                        </a>
+                      } @else {
+                        <button mat-button [routerLink]="['/requests', sessionRequest.id]">
+                          {{ 'app.requests.cardLabels.viewDetails' | translate }}
+                        </button>
+                      }
+                    </article>
+                  }
+                </div>
+              </section>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="mentor-history">
+        <div class="mentor-history-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'app.requests.sessionHistory.eyebrow' | translate }}
+            </span>
+
+            <h3>{{ 'app.requests.sessionHistory.title' | translate }}</h3>
+          </div>
+
+          <span class="agenda-count">
+            {{ mentorSessionHistory.length }} {{ 'app.requests.sessionHistory.items' | translate }}
+          </span>
+        </div>
+
+        @if (mentorSessionHistory.length === 0) {
+          <article class="mentor-agenda-empty">
+            <mat-icon>history</mat-icon>
+            <div>
+              <strong>{{ 'app.requests.sessionHistory.emptyTitle' | translate }}</strong>
+              <span>{{ 'app.requests.sessionHistory.emptyDescription' | translate }}</span>
+            </div>
+          </article>
+        } @else {
+          <div class="mentor-history-list">
+            @for (historyRequest of mentorSessionHistory; track historyRequest.id) {
+              <a [routerLink]="['/requests', historyRequest.id]">
+                <mat-icon>
+                  {{ historyRequest.session!.status === 'Completed' ? 'verified' : 'event_busy' }}
+                </mat-icon>
+
+                <div>
+                  <strong>{{ historyRequest.titleKey | translate }}</strong>
+                  <span>{{ getStudentName(historyRequest) }} - {{ historyRequest.skill }}</span>
+                </div>
+
+                <small>
+                  {{ getSessionStatusKey(historyRequest.session!.status) | translate }}
+                </small>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="summary-grid">
+    @for (card of summaryCards; track card.labelKey) {
+      <mat-card class="summary-card" [class]="card.tone">
+        <mat-card-content>
+          <div class="summary-icon">
+            <mat-icon>{{ card.icon }}</mat-icon>
+          </div>
+
+          <div>
+            <h2>{{ card.value }}</h2>
+            <p>{{ card.labelKey | translate }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </section>
+
+  <section class="requests-overview">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">
+          {{ 'app.requests.filters.eyebrow' | translate }}
+        </span>
+
+        <h2>
+          {{ 'app.requests.filters.title' | translate }}
+        </h2>
+      </div>
+      <div class="filter-list">
+        @for (filter of filters; track filter.labelKey) {
+          <button
+            type="button"
+            class="filter-chip"
+            [class.active]="filter.active"
+            (click)="selectFilter(filter.labelKey)">
+            {{ filter.labelKey | translate }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="request-grid">
+      @if (isLoading()) {
+        @for (item of [1, 2, 3]; track item) {
+          <mat-card class="request-card request-skeleton-card">
+            <mat-card-content>
+              <div class="request-top">
+                <div class="request-skeleton-icon"></div>
+                <span class="request-skeleton-pill"></span>
+              </div>
+
+              <div class="request-skeleton-main">
+                <span></span>
+                <h3></h3>
+                <p></p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      } @else {
+        @if (requests.length === 0) {
+          <article class="empty-request-state">
+            <div class="empty-icon">
+              <mat-icon>add_task</mat-icon>
+            </div>
+
+            <div>
+              <h3>{{ (isAdmin ? 'app.requests.emptyState.adminTitle' : (isMentor ? 'app.requests.emptyState.mentorTitle' : 'app.requests.emptyState.title')) | translate }}</h3>
+              <p>{{ (isAdmin ? 'app.requests.emptyState.adminDescription' : (isMentor ? 'app.requests.emptyState.mentorDescription' : 'app.requests.emptyState.description')) | translate }}</p>
+            </div>
+
+            @if (isStudent) {
+              <button mat-flat-button class="primary-action" routerLink="/requests/new">
+                {{ 'app.requests.emptyState.action' | translate }}
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            }
+          </article>
+        } @else {
+          @for (request of requests; track request.id) {
+          <mat-card class="request-card" [class]="request.tone">
+            <mat-card-content>
+              <div class="request-top">
+                @if (isMentor) {
+                  <div class="student-avatar">
+                    {{ getStudentInitials(request) }}
+                  </div>
+                } @else {
+                  <div class="request-icon">
+                    <mat-icon>{{ request.icon }}</mat-icon>
+                  </div>
+                }
+
+                <span class="status-pill">
+                  {{ request.statusKey | translate }}
+                </span>
+
+                @if (request.session?.status === 'Scheduled') {
+                  <span class="session-badge">
+                    <mat-icon>event_available</mat-icon>
+                    {{ 'app.requests.cardLabels.upcomingSession' | translate }}
+                  </span>
+                }
+              </div>
+
+              <div class="request-main">
+                <span class="course-label">
+                  {{ request.courseKey | translate }}
+                </span>
+
+                @if (isMentor) {
+                  <div class="student-line">
+                    <mat-icon>person</mat-icon>
+                    <span>{{ getStudentName(request) }}</span>
+                  </div>
+                }
+
+                <h3>
+                  {{ request.titleKey | translate }}
+                </h3>
+
+                <p>
+                  {{ request.descriptionKey | translate }}
+                </p>
+              </div>
+
+              <div class="request-meta">
+                <div>
+                  <span>{{ 'app.requests.cardLabels.skill' | translate }}</span>
+                  <strong>{{ request.skill }}</strong>
+                </div>
+
+                <div>
+                  <span>{{ (isMentor ? 'app.requests.cardLabels.student' : 'app.requests.cardLabels.mentor') | translate }}</span>
+                  <strong>{{ isMentor ? getStudentName(request) : (request.mentorKey | translate) }}</strong>
+                </div>
+
+                <div>
+                  <span>{{ (request.session?.status === 'Scheduled' ? 'app.requests.cardLabels.session' : 'app.requests.cardLabels.created') | translate }}</span>
+                  <strong>
+                    @if (request.session?.status === 'Scheduled') {
+                      {{ formatSessionDate(request.session!.scheduledAt) }}
+                    } @else {
+                      {{ request.createdKey | translate }}
+                    }
+                  </strong>
+                </div>
+              </div>
+
+              <div class="request-actions">
+                <button mat-button [routerLink]="['/requests', request.id]">
+                  {{ 'app.requests.cardLabels.viewDetails' | translate }}
+                </button>
+
+                @if (canEdit(request)) {
+                  <button mat-button [routerLink]="['/requests', request.id, 'edit']">
+                    {{ 'app.requests.cardLabels.edit' | translate }}
+                  </button>
+                }
+
+                @if (canFindMentor(request)) {
+                  <button
+                    mat-flat-button
+                    class="match-action"
+                    type="button"
+                    (click)="assignMentor(request)">
+                    {{ 'app.requests.cardLabels.findMentor' | translate }}
+                  </button>
+                }
+
+                @if (canStartSession(request)) {
+                  <button
+                    mat-flat-button
+                    class="match-action"
+                    type="button"
+                    (click)="markInProgress(request)">
+                    {{ 'app.requests.cardLabels.startSession' | translate }}
+                  </button>
+                }
+
+                @if (mentorNeedsStudentSchedule(request)) {
+                  <button
+                    mat-button
+                    class="waiting-action"
+                    type="button"
+                    disabled>
+                    {{ 'app.requests.detail.workflow.waitingAction' | translate }}
+                  </button>
+                }
+
+                @if (needsSessionSchedule(request)) {
+                  <button
+                    mat-button
+                    class="schedule-action"
+                    [routerLink]="['/requests', request.id]">
+                    {{ 'app.requests.cardLabels.scheduleSession' | translate }}
+                  </button>
+                }
+
+                @if (canCompleteSession(request)) {
+                  <button
+                    mat-flat-button
+                    class="match-action"
+                    type="button"
+                    (click)="completeRequest(request)">
+                    {{ 'app.requests.cardLabels.completeSession' | translate }}
+                  </button>
+                }
+
+                @if (canDelete(request)) {
+                  <button
+                    mat-button
+                    class="delete-action"
+                    type="button"
+                    (click)="deleteRequest(request)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                }
+              </div>
+            </mat-card-content>
+          </mat-card>
+          }
+        }
+      }
+    </div>
+  </section>
+
+  <section class="insights-panel">
+    <div class="insight-copy">
+      <span class="eyebrow">
+        {{ insightsEyebrowKey | translate }}
+      </span>
+
+      <h2>
+        {{ insightsTitleKey | translate }}
+      </h2>
+
+      <p>
+        {{ insightsDescriptionKey | translate }}
+      </p>
+
+      <div class="tip-card">
+        <mat-icon>tips_and_updates</mat-icon>
+
+        <div>
+          <strong>{{ 'app.requests.insights.tipTitle' | translate }}</strong>
+          <span>{{ insightsTipDescriptionKey | translate }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-visual">
+      <div class="insight-ring">
+        <span>84%</span>
+        <small>{{ 'app.requests.insights.quality' | translate }}</small>
+      </div>
+
+      <div class="insight-floating skill-a">
+        <mat-icon>school</mat-icon>
+        {{ 'app.requests.insights.course' | translate }}
+      </div>
+
+      <div class="insight-floating skill-b">
+        <mat-icon>psychology</mat-icon>
+        {{ 'app.requests.insights.goal' | translate }}
+      </div>
+
+      <div class="insight-floating skill-c">
+        <mat-icon>check_circle</mat-icon>
+        {{ 'app.requests.insights.context' | translate }}
+      </div>
+    </div>
+  </section>
+</section>

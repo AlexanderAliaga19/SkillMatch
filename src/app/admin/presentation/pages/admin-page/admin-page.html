@@ -1,0 +1,311 @@
+<section class="admin-page page-enter">
+  <section class="admin-hero">
+    <div>
+      <span class="eyebrow">{{ 'app.admin.hero.eyebrow' | translate }}</span>
+      <h1>{{ 'app.admin.hero.title' | translate }}</h1>
+      <p>{{ 'app.admin.hero.description' | translate }}</p>
+
+      <div class="hero-actions">
+        <button mat-flat-button class="primary-action" type="button" (click)="refresh()">
+          <mat-icon>sync</mat-icon>
+          {{ 'app.admin.hero.refresh' | translate }}
+        </button>
+
+        <button mat-button class="secondary-action" routerLink="/dashboard">
+          {{ 'app.admin.hero.back' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div class="admin-orbit" aria-hidden="true">
+      <div class="admin-orb">
+        <mat-icon>admin_panel_settings</mat-icon>
+        <span>{{ 'app.admin.hero.control' | translate }}</span>
+      </div>
+      <span class="orbit-chip chip-users">{{ 'app.admin.hero.users' | translate }}</span>
+      <span class="orbit-chip chip-sessions">{{ 'app.admin.hero.sessions' | translate }}</span>
+      <span class="orbit-chip chip-reviews">{{ 'app.admin.hero.reviews' | translate }}</span>
+    </div>
+  </section>
+
+  @if (isLoading()) {
+    <section class="admin-loading">
+      <mat-icon>hourglass_top</mat-icon>
+      <span>{{ 'app.admin.states.loading' | translate }}</span>
+    </section>
+  } @else if (hasError()) {
+    <section class="admin-empty">
+      <mat-icon>lock</mat-icon>
+      <h2>{{ 'app.admin.states.errorTitle' | translate }}</h2>
+      <p>{{ 'app.admin.states.errorDescription' | translate }}</p>
+    </section>
+  } @else if (dashboard(); as data) {
+    <section class="admin-summary">
+      <mat-card class="admin-summary-card purple">
+        <mat-card-content>
+          <mat-icon>groups</mat-icon>
+          <div>
+            <strong>{{ data.totalUsers }}</strong>
+            <span>{{ 'app.admin.summary.users' | translate }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="admin-summary-card blue">
+        <mat-card-content>
+          <mat-icon>assignment</mat-icon>
+          <div>
+            <strong>{{ data.totalRequests }}</strong>
+            <span>{{ 'app.admin.summary.requests' | translate }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="admin-summary-card green">
+        <mat-card-content>
+          <mat-icon>event_available</mat-icon>
+          <div>
+            <strong>{{ data.scheduledSessions }}</strong>
+            <span>{{ 'app.admin.summary.scheduled' | translate }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="admin-summary-card pink">
+        <mat-card-content>
+          <mat-icon>star</mat-icon>
+          <div>
+            <strong>{{ data.averageMentorRating }}</strong>
+            <span>{{ 'app.admin.summary.rating' | translate }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <section class="admin-role-grid">
+      <article>
+        <span>{{ 'app.admin.roles.students' | translate }}</span>
+        <strong>{{ data.totalStudents }}</strong>
+      </article>
+      <article>
+        <span>{{ 'app.admin.roles.mentors' | translate }}</span>
+        <strong>{{ data.totalMentors }}</strong>
+      </article>
+      <article>
+        <span>{{ 'app.admin.roles.admins' | translate }}</span>
+        <strong>{{ data.totalAdmins }}</strong>
+      </article>
+      <article>
+        <span>{{ 'app.admin.roles.reviews' | translate }}</span>
+        <strong>{{ data.totalReviews }}</strong>
+      </article>
+    </section>
+
+    <section class="admin-panels">
+      <article class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">{{ 'app.admin.users.eyebrow' | translate }}</span>
+            <h2>{{ 'app.admin.users.title' | translate }}</h2>
+          </div>
+
+          <div class="panel-tools">
+            <label class="admin-search">
+              <mat-icon>search</mat-icon>
+              <input
+                type="search"
+                [value]="userSearchTerm()"
+                [placeholder]="'app.admin.users.searchPlaceholder' | translate"
+                (input)="updateUserSearch($event)" />
+            </label>
+
+            <div class="admin-filter-list" role="group">
+              @for (role of userRoleFilters; track role) {
+                <button
+                  type="button"
+                  [class.active]="selectedUserRole() === role"
+                  (click)="selectUserRole(role)">
+                  {{ getRoleFilterLabelKey(role) | translate }}
+                </button>
+              }
+            </div>
+
+            <div class="admin-table-actions">
+              <button type="button" (click)="clearUserFilters()">
+                <mat-icon>filter_alt_off</mat-icon>
+                {{ 'app.admin.actions.clear' | translate }}
+              </button>
+
+              <button type="button" (click)="exportUsers()">
+                <mat-icon>download</mat-icon>
+                {{ 'app.admin.actions.export' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-list">
+          @for (user of filteredUsers(); track user.id) {
+            <div class="admin-user-row" [class.suspended]="user.isSuspended">
+              <div class="user-avatar">{{ getUserInitials(user) }}</div>
+              <div>
+                <strong>{{ user.fullName }}</strong>
+                <span>{{ user.email }}</span>
+              </div>
+              <div class="admin-row-controls">
+                <small [class.suspended]="user.isSuspended">{{ getUserStatusKey(user) | translate }}</small>
+
+                <div class="role-switcher" [attr.aria-label]="'app.admin.users.roleLabel' | translate">
+                  <span>{{ 'app.admin.users.roleLabel' | translate }}</span>
+                  <div class="role-choice-list" role="group">
+                    @for (role of editableRoles; track role) {
+                      <button
+                        type="button"
+                        class="role-choice"
+                        [class.active]="user.role === role"
+                        [disabled]="busyActionKey() !== '' || user.role === role || isCurrentUser(user)"
+                        (click)="changeUserRole(user, role)">
+                        {{ role }}
+                      </button>
+                    }
+                  </div>
+                </div>
+
+                @if (isCurrentUser(user)) {
+                  <span class="current-user-badge">
+                    <mat-icon>admin_panel_settings</mat-icon>
+                    {{ 'app.admin.users.currentUser' | translate }}
+                  </span>
+                } @else {
+                  <button
+                    type="button"
+                    class="row-action"
+                    [class.warning]="!user.isSuspended"
+                    [disabled]="busyActionKey() !== ''"
+                    (click)="toggleUserSuspension(user)">
+                    <mat-icon>{{ user.isSuspended ? 'person_check' : 'block' }}</mat-icon>
+                    {{ (user.isSuspended ? 'app.admin.actions.activate' : 'app.admin.actions.suspend') | translate }}
+                  </button>
+                }
+              </div>
+            </div>
+          } @empty {
+            <article class="admin-empty-row">
+              <mat-icon>manage_accounts</mat-icon>
+              <div class="admin-empty-copy">
+                <strong>{{ 'app.admin.users.emptyTitle' | translate }}</strong>
+                <span>{{ 'app.admin.users.emptyDescription' | translate }}</span>
+
+                <div class="admin-empty-actions">
+                  <button type="button" (click)="clearUserFilters()">
+                    <mat-icon>filter_alt_off</mat-icon>
+                    {{ 'app.admin.actions.clear' | translate }}
+                  </button>
+
+                  <button type="button" (click)="refresh()">
+                    <mat-icon>refresh</mat-icon>
+                    {{ 'app.admin.actions.refresh' | translate }}
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </article>
+
+      <article class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">{{ 'app.admin.requests.eyebrow' | translate }}</span>
+            <h2>{{ 'app.admin.requests.title' | translate }}</h2>
+          </div>
+
+          <div class="panel-tools">
+            <label class="admin-search">
+              <mat-icon>search</mat-icon>
+              <input
+                type="search"
+                [value]="requestSearchTerm()"
+                [placeholder]="'app.admin.requests.searchPlaceholder' | translate"
+                (input)="updateRequestSearch($event)" />
+            </label>
+
+            <div class="admin-filter-list" role="group">
+              @for (status of requestStatusFilters; track status) {
+                <button
+                  type="button"
+                  [class.active]="selectedRequestStatus() === status"
+                  (click)="selectRequestStatus(status)">
+                  {{ getStatusFilterLabelKey(status) | translate }}
+                </button>
+              }
+            </div>
+
+            <div class="admin-table-actions">
+              <button type="button" (click)="clearRequestFilters()">
+                <mat-icon>filter_alt_off</mat-icon>
+                {{ 'app.admin.actions.clear' | translate }}
+              </button>
+
+              <button type="button" (click)="exportRequests()">
+                <mat-icon>download</mat-icon>
+                {{ 'app.admin.actions.export' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-list">
+          @for (request of filteredRequests(); track request.id) {
+            <article class="admin-request-row">
+              <div>
+                <strong>{{ request.title }}</strong>
+                <span>{{ request.studentName }} &middot; {{ request.skill }}</span>
+                <em>{{ request.mentorName }}</em>
+              </div>
+              <div class="request-row-side">
+                <small>{{ getStatusKey(request) | translate }}</small>
+                <time>{{ formatDate(request.createdAt) }}</time>
+                <div class="request-admin-actions">
+                  <button type="button" [routerLink]="['/requests', request.id]">
+                    <mat-icon>open_in_new</mat-icon>
+                    {{ 'app.admin.actions.open' | translate }}
+                  </button>
+
+                  <button
+                    type="button"
+                    class="danger"
+                    [disabled]="busyActionKey() !== ''"
+                    (click)="deleteAdminRequest(request)">
+                    <mat-icon>delete</mat-icon>
+                    {{ 'app.admin.actions.delete' | translate }}
+                  </button>
+                </div>
+              </div>
+            </article>
+          } @empty {
+            <article class="admin-empty-row">
+              <mat-icon>assignment_late</mat-icon>
+              <div class="admin-empty-copy">
+                <strong>{{ 'app.admin.requests.emptyTitle' | translate }}</strong>
+                <span>{{ 'app.admin.requests.emptyDescription' | translate }}</span>
+
+                <div class="admin-empty-actions">
+                  <button type="button" (click)="clearRequestFilters()">
+                    <mat-icon>filter_alt_off</mat-icon>
+                    {{ 'app.admin.actions.clear' | translate }}
+                  </button>
+
+                  <button type="button" (click)="refresh()">
+                    <mat-icon>refresh</mat-icon>
+                    {{ 'app.admin.actions.refresh' | translate }}
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </article>
+    </section>
+  }
+</section>

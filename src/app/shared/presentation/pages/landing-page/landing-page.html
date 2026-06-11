@@ -1,0 +1,209 @@
+<section class="landing-page page-enter">
+  <section class="landing-hero">
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">
+        {{ 'public.landing.hero.eyebrow' | translate }}
+      </span>
+
+      <h1>
+        {{ 'public.landing.hero.title' | translate }}
+      </h1>
+
+      <p>
+        {{ 'public.landing.hero.description' | translate }}
+      </p>
+
+      <div class="hero-actions">
+        <button mat-flat-button class="primary-action" routerLink="/sign-up">
+          {{ 'public.landing.hero.primaryAction' | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <button mat-button class="secondary-action" routerLink="/explore">
+          {{ 'public.landing.hero.secondaryAction' | translate }}
+        </button>
+      </div>
+
+      <div class="stats-row">
+        @for (stat of stats; track stat.labelKey) {
+          <div class="stat-item">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.labelKey | translate }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="hero-product-preview">
+      <div class="preview-card main-preview">
+        <div class="preview-header">
+          <div>
+            <span class="eyebrow">
+              {{ 'public.landing.preview.eyebrow' | translate }}
+            </span>
+
+            <h2>
+              {{ 'public.landing.preview.title' | translate }}
+            </h2>
+          </div>
+
+          <div class="score-pill">
+            96%
+          </div>
+        </div>
+
+        <div class="mentor-preview-list">
+          @for (mentor of mentorPreview; track mentor.name) {
+            <article class="mentor-preview-row">
+              <div class="mentor-avatar">
+                {{ mentor.initials }}
+              </div>
+
+              <div>
+                <h3>{{ mentor.name }}</h3>
+                <p>{{ mentor.role }}</p>
+              </div>
+
+              <span>{{ mentor.match }}</span>
+            </article>
+          }
+        </div>
+      </div>
+
+      <div class="floating-chip chip-one">
+        <mat-icon>verified</mat-icon>
+        {{ 'public.landing.preview.verifiedMentors' | translate }}
+      </div>
+
+      <div class="floating-chip chip-two">
+        <mat-icon>bolt</mat-icon>
+        {{ 'public.landing.preview.fastHelp' | translate }}
+      </div>
+
+      <div class="floating-chip chip-three">
+        <mat-icon>school</mat-icon>
+        {{ 'public.landing.preview.studentNetwork' | translate }}
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-strip">
+    <span>
+      {{ 'public.landing.skills.title' | translate }}
+    </span>
+
+    <div class="skills-list">
+      @for (skill of skills; track skill) {
+        <mat-chip>{{ skill }}</mat-chip>
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-title">
+      <span class="eyebrow">
+        {{ 'public.landing.howItWorks.eyebrow' | translate }}
+      </span>
+
+      <h2>
+        {{ 'public.landing.howItWorks.title' | translate }}
+      </h2>
+
+      <p>
+        {{ 'public.landing.howItWorks.description' | translate }}
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      @for (step of steps; track step.titleKey) {
+        <mat-card class="step-card">
+          <mat-card-content>
+            <div class="step-number">
+              0{{ $index + 1 }}
+            </div>
+
+            <div class="step-icon">
+              <mat-icon>{{ step.icon }}</mat-icon>
+            </div>
+
+            <h3>
+              {{ step.titleKey | translate }}
+            </h3>
+
+            <p>
+              {{ step.descriptionKey | translate }}
+            </p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </section>
+
+  <section class="feature-showcase">
+    <div class="showcase-visual">
+      <app-matching-lottie></app-matching-lottie>
+    </div>
+
+    <div class="showcase-copy">
+      <span class="eyebrow">
+        {{ 'public.landing.showcase.eyebrow' | translate }}
+      </span>
+
+      <h2>
+        {{ 'public.landing.showcase.title' | translate }}
+      </h2>
+
+      <p>
+        {{ 'public.landing.showcase.description' | translate }}
+      </p>
+
+      <div class="benefits-grid">
+        @for (benefit of benefits; track benefit.titleKey) {
+          <article class="benefit-item">
+            <mat-icon>{{ benefit.icon }}</mat-icon>
+
+            <div>
+              <h3>
+                {{ benefit.titleKey | translate }}
+              </h3>
+
+              <p>
+                {{ benefit.descriptionKey | translate }}
+              </p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+
+    <span class="eyebrow">
+      {{ 'public.landing.cta.eyebrow' | translate }}
+    </span>
+
+    <h2>
+      {{ 'public.landing.cta.title' | translate }}
+    </h2>
+
+    <p>
+      {{ 'public.landing.cta.description' | translate }}
+    </p>
+
+    <div class="cta-actions">
+      <button mat-flat-button class="primary-action" routerLink="/sign-up">
+        {{ 'public.landing.cta.primaryAction' | translate }}
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+
+      <button mat-button class="secondary-action" routerLink="/dashboard">
+        {{ 'public.landing.cta.secondaryAction' | translate }}
+      </button>
+    </div>
+  </section>
+</section>

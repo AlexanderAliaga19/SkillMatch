@@ -1,0 +1,27 @@
+<div class="language-switcher">
+  <button
+    type="button"
+    class="language-option"
+    [class.active]="isCurrentLanguage('en')"
+    [attr.aria-pressed]="isCurrentLanguage('en')"
+    (click)="useLanguage('en')"
+    aria-label="Switch language to English">
+    <span class="flag-wrapper">
+      <img src="assets/flags/us.svg" alt="United States flag" />
+    </span>
+    <span class="language-text">EN</span>
+  </button>
+
+  <button
+    type="button"
+    class="language-option"
+    [class.active]="isCurrentLanguage('es')"
+    [attr.aria-pressed]="isCurrentLanguage('es')"
+    (click)="useLanguage('es')"
+    aria-label="Cambiar idioma a español">
+    <span class="flag-wrapper">
+      <img src="assets/flags/es.svg" alt="Spain flag" />
+    </span>
+    <span class="language-text">ES</span>
+  </button>
+</div>

@@ -1,0 +1,1241 @@
+{
+  "brand": {
+    "name": "SkillMatch",
+    "tagline": "Academic mentor matching",
+    "workspaceTagline": "Mentoring workspace"
+  },
+  "public": {
+    "nav": {
+      "home": "Home",
+      "explore": "Explore",
+      "signIn": "Sign In",
+      "signUp": "Sign Up",
+      "getStarted": "Get Started"
+    },
+    "landing": {
+      "hero": {
+        "eyebrow": "SkillMatch Platform",
+        "title": "Find the right academic mentor before you get stuck.",
+        "description": "SkillMatch connects students who need help with mentors who already master the courses, technologies and skills they want to learn.",
+        "primaryAction": "Get started",
+        "secondaryAction": "Explore mentors"
+      },
+      "stats": {
+        "matchAccuracy": "Match accuracy",
+        "availableMentors": "Available mentors",
+        "averageResponse": "Average response"
+      },
+      "preview": {
+        "eyebrow": "Smart Match",
+        "title": "Best mentor for Angular",
+        "verifiedMentors": "Verified mentors",
+        "fastHelp": "Fast help",
+        "studentNetwork": "Student network"
+      },
+      "skills": {
+        "title": "Popular skills"
+      },
+      "howItWorks": {
+        "eyebrow": "How it works",
+        "title": "From doubt to mentor match in three steps.",
+        "description": "SkillMatch is designed to make academic help easier, faster and more organized for students.",
+        "steps": {
+          "goal": {
+            "title": "Create your learning goal",
+            "description": "Tell SkillMatch what course, technology or topic you need help with."
+          },
+          "match": {
+            "title": "Get smart mentor matches",
+            "description": "The platform recommends mentors based on skills, level, rating and availability."
+          },
+          "learn": {
+            "title": "Start learning faster",
+            "description": "Send a request, connect with a mentor and move forward with focused support."
+          }
+        }
+      },
+      "showcase": {
+        "eyebrow": "Why SkillMatch",
+        "title": "A smarter way to ask for help and find people who can actually guide you.",
+        "description": "Instead of searching randomly or asking in group chats, students can create focused requests and get matched with mentors based on useful academic signals.",
+        "centerLabel": "SkillMatch",
+        "benefits": {
+          "skillMatching": {
+            "title": "Skill-based matching",
+            "description": "Find mentors by real skills, not random search."
+          },
+          "availability": {
+            "title": "Availability first",
+            "description": "Prioritize mentors who can help you soon."
+          },
+          "profiles": {
+            "title": "Student mentor profiles",
+            "description": "Showcase experience, ratings and academic strengths."
+          },
+          "progress": {
+            "title": "Learning progress",
+            "description": "Track requests, goals and your growth over time."
+          }
+        }
+      },
+      "cta": {
+        "eyebrow": "Start now",
+        "title": "Build your academic support network with SkillMatch.",
+        "description": "Create your profile, explore mentors and start matching based on your real learning goals.",
+        "primaryAction": "Create account",
+        "secondaryAction": "View dashboard"
+      }
+    },
+    "explore": {
+      "hero": {
+        "eyebrow": "Explore SkillMatch",
+        "title": "Preview mentors before creating your account.",
+        "description": "Discover how SkillMatch recommends academic mentors based on skills, availability, rating and learning goals.",
+        "primaryAction": "Join SkillMatch",
+        "secondaryAction": "Back to home"
+      },
+      "preview": {
+        "scoreLabel": "Top public match",
+        "verified": "Verified"
+      },
+      "skills": {
+        "title": "Popular mentor skills"
+      },
+      "catalog": {
+        "eyebrow": "Public preview",
+        "title": "Featured mentors",
+        "viewAll": "See full catalog",
+        "match": "match",
+        "requestAfterSignUp": "Request after sign up"
+      },
+      "conversion": {
+        "eyebrow": "Want the full experience?",
+        "title": "Create your account to unlock complete mentor profiles.",
+        "description": "Sign up to send requests, view detailed availability, save mentors and receive smarter recommendations.",
+        "action": "Get started"
+      }
+    },
+    "auth": {
+      "signIn": {
+        "visual": {
+          "eyebrow": "Welcome back",
+          "title": "Continue building your academic support network.",
+          "description": "Sign in to discover mentors, manage your requests and keep improving your learning path with SkillMatch.",
+          "matchReady": "Mentor match ready",
+          "angularAvailable": "Angular mentor available",
+          "activeRequests": "3 active help requests"
+        },
+        "card": {
+          "eyebrow": "SkillMatch",
+          "title": "Sign in to your account",
+          "description": "Access your dashboard and continue matching with academic mentors.",
+          "emailLabel": "Email address",
+          "emailPlaceholder": "alexander@email.com",
+          "passwordLabel": "Password",
+          "passwordPlaceholder": "Enter your password",
+          "showPassword": "Show password",
+          "hidePassword": "Hide password",
+          "rememberMe": "Remember me",
+          "forgotPassword": "Forgot password?",
+          "primaryAction": "Sign in",
+          "divider": "or continue with",
+          "universityAccount": "University account",
+          "newUser": "New to SkillMatch?",
+          "createAccount": "Create an account",
+          "passwordHint": "For the MVP, use student@skillmatch.com with password student123."
+        }
+      },
+      "signUp": {
+        "card": {
+          "eyebrow": "Join SkillMatch",
+          "title": "Create your account",
+          "description": "Start matching with students, mentors and skills that fit your academic goals.",
+          "firstNameLabel": "First name",
+          "firstNamePlaceholder": "Alexander",
+          "lastNameLabel": "Last name",
+          "lastNamePlaceholder": "Aliaga",
+          "emailLabel": "Email address",
+          "emailPlaceholder": "alexander@email.com",
+          "passwordLabel": "Password",
+          "passwordPlaceholder": "Create a secure password",
+          "showPassword": "Show password",
+          "hidePassword": "Hide password",
+          "primaryAction": "Create account",
+          "alreadyHaveAccount": "Already have an account?",
+          "signIn": "Sign in"
+        },
+        "roles": {
+          "student": {
+            "title": "Student",
+            "description": "Find mentors and request academic help."
+          },
+          "mentor": {
+            "title": "Mentor",
+            "description": "Share your knowledge and help other students."
+          }
+        },
+        "visual": {
+          "eyebrow": "Academic network",
+          "title": "Turn your skills into real connections.",
+          "description": "SkillMatch helps students find the right mentor at the right moment, while mentors build experience by helping others grow."
+        },
+        "benefits": {
+          "recommendations": "Smart mentor recommendations",
+          "support": "Skill-based academic support",
+          "tracking": "Track your learning requests"
+        }
+      }
+    }
+  },
+  "app": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "mentors": "Mentors",
+      "requests": "Requests",
+      "profile": "Profile",
+      "admin": "Admin",
+      "settings": "Settings"
+    },
+    "toolbar": {
+      "title": "SkillMatch Workspace",
+      "subtitle": "Internal academic mentoring dashboard",
+      "publicSite": "Public site",
+      "signOut": "Sign out"
+    },
+    "workspaceCard": {
+      "title": "Smart matching",
+      "subtitle": "Find mentors faster"
+    },
+    "notifications": {
+      "label": "Workspace notifications",
+      "closeLabel": "Close notifications",
+      "eyebrow": "Activity inbox",
+      "title": "Notifications",
+      "unread": "updates",
+      "none": "No updates",
+      "open": "Open",
+      "footerAction": "Review requests",
+      "emptyTitle": "Everything is clear",
+      "emptyDescription": "Session updates and pending actions will appear here.",
+      "session": {
+        "title": "Upcoming session",
+        "description": "A scheduled mentoring session is ready to review."
+      },
+      "review": {
+        "title": "Review pending",
+        "description": "Rate your completed session to update the mentor score."
+      },
+      "schedule": {
+        "title": "Schedule needed",
+        "description": "A matched student is waiting for a session time."
+      },
+      "progress": {
+        "title": "Session in progress",
+        "description": "An active request is ready to continue."
+      },
+      "admin": {
+        "title": "Admin review needed",
+        "description": "There are open requests waiting for system oversight."
+      }
+    },
+    "admin": {
+      "hero": {
+        "eyebrow": "Admin Console",
+        "title": "Control the SkillMatch workspace with real system signals.",
+        "description": "Review users, roles, requests, sessions and mentor quality from one protected admin view.",
+        "refresh": "Refresh",
+        "back": "Back to dashboard",
+        "control": "System control",
+        "users": "Users",
+        "sessions": "Sessions",
+        "reviews": "Reviews"
+      },
+      "states": {
+        "loading": "Loading admin data...",
+        "errorTitle": "Admin data unavailable",
+        "errorDescription": "Only admin users can access this protected workspace."
+      },
+      "summary": {
+        "users": "Total users",
+        "requests": "Total requests",
+        "scheduled": "Scheduled sessions",
+        "rating": "Average mentor rating"
+      },
+      "roles": {
+        "students": "Students",
+        "mentors": "Mentors",
+        "admins": "Admins",
+        "reviews": "Reviews"
+      },
+      "users": {
+        "eyebrow": "Users",
+        "title": "Recent accounts",
+        "searchPlaceholder": "Search users, email or role",
+        "roleLabel": "Role",
+        "active": "Active",
+        "suspended": "Suspended",
+        "currentUser": "Your account",
+        "emptyTitle": "No users in this filter",
+        "emptyDescription": "Try another role or refresh the admin dashboard."
+      },
+      "requests": {
+        "eyebrow": "Requests",
+        "title": "Latest activity",
+        "searchPlaceholder": "Search requests, students, mentors or skills",
+        "emptyTitle": "No requests in this filter",
+        "emptyDescription": "Recent requests will appear here when they match this status."
+      },
+      "actions": {
+        "clear": "Clear filters",
+        "refresh": "Refresh data",
+        "export": "Export CSV",
+        "open": "Open",
+        "delete": "Delete",
+        "suspend": "Suspend",
+        "activate": "Activate"
+      },
+      "filters": {
+        "allRoles": "All roles",
+        "students": "Students",
+        "mentors": "Mentors",
+        "admins": "Admins",
+        "allStatuses": "All statuses"
+      }
+    },
+    "dashboard": {
+      "hero": {
+        "eyebrow": "SkillMatch Dashboard",
+        "title": "Build your academic network with smarter mentor matches.",
+        "description": "Track your learning progress, discover mentor recommendations and manage your academic help requests from one polished workspace.",
+        "mentorEyebrow": "Mentor Workspace",
+        "mentorTitle": "Support assigned students from one focused dashboard.",
+        "mentorDescription": "Review matched requests, move sessions forward and keep your mentor profile aligned with the skills students need.",
+        "findMentor": "Find mentor",
+        "createRequest": "Create request",
+        "viewAssigned": "View assigned requests",
+        "updateProfile": "Update profile",
+        "skillMatch": "Skill match",
+        "mentorReady": "Mentor ready",
+        "adminEyebrow": "Admin Overview",
+        "adminTitle": "Monitor SkillMatch without breaking student workflows.",
+        "adminDescription": "Review requests, mentors, sessions and system activity from a protected workspace built for oversight.",
+        "openAdmin": "Open admin panel",
+        "reviewRequests": "Review requests"
+      },
+      "summary": {
+        "availableMentors": "Available mentors",
+        "activeRequests": "Active requests",
+        "skillMatches": "Skill matches",
+        "learningStreak": "Learning streak",
+        "assignedRequests": "Assigned requests",
+        "activeMentorRequests": "Active sessions",
+        "completedSessions": "Completed sessions",
+        "focusSkills": "Focus skills",
+        "thisWeek": "+8 this week",
+        "inProgress": "3 in progress",
+        "highCompatibility": "High compatibility",
+        "keepGoing": "Keep it going",
+        "catalogReady": "Mentor catalog ready",
+        "activeNow": "Open right now",
+        "noActiveRequests": "No active requests yet",
+        "scheduledSessions": "Scheduled sessions",
+        "nextSessionReady": "Next session ready",
+        "noScheduledSessions": "No sessions scheduled",
+        "assignedQueue": "Students waiting",
+        "noAssignedRequests": "No assigned requests yet",
+        "sessionsInProgress": "Ready to support",
+        "completedSupport": "Support delivered",
+        "startMentoring": "Start mentoring",
+        "profileReady": "Profile ready",
+        "noFocusSkills": "Add skills to profile",
+        "matchesFound": "Matches found",
+        "noSkillMatches": "No matches yet",
+        "startStreak": "Start your streak",
+        "adminActiveRequests": "Open requests",
+        "adminQueue": "Needs review",
+        "adminMatches": "Mentor matches"
+      },
+      "recommended": {
+        "eyebrow": "Recommended",
+        "title": "Top mentor matches",
+        "viewAll": "View all",
+        "match": "match"
+      },
+      "assigned": {
+        "eyebrow": "Assigned work",
+        "title": "Students waiting for support",
+        "viewAll": "View requests",
+        "emptyTitle": "No assigned requests yet",
+        "emptyDescription": "When a student matches with your mentor profile, their request will appear here.",
+        "emptyAction": "Review availability"
+      },
+      "sessions": {
+        "eyebrow": "Upcoming sessions",
+        "title": "Next scheduled meetings",
+        "viewAll": "View all",
+        "emptyTitle": "No sessions scheduled",
+        "emptyDescription": "When a request gets a date and time, it will appear here so both sides know what comes next.",
+        "emptyStudentAction": "Create a request",
+        "emptyMentorAction": "Open assigned queue",
+        "emptyAdminAction": "Review system activity"
+      },
+      "progress": {
+        "eyebrow": "Learning progress",
+        "title": "Frontend path",
+        "description": "You are getting closer to your frontend learning goal. Keep building projects and asking for mentor feedback.",
+        "completed": "Completed"
+      },
+      "activity": {
+        "eyebrow": "Timeline",
+        "title": "Recent activity",
+        "refresh": "Refresh",
+        "emptyTitle": "No recent activity yet",
+        "emptyDescription": "New requests, sessions and reviews will appear here once the workspace starts moving.",
+        "emptyStudentAction": "Create first request",
+        "emptyMentorAction": "Open mentor queue",
+        "emptyAdminAction": "Open admin console"
+      },
+      "action": {
+        "title": "Ready to request help?",
+        "description": "Create a focused request and SkillMatch will suggest mentors based on your skill needs, level and availability.",
+        "button": "Start request"
+      },
+      "mentorAction": {
+        "title": "Keep your mentor profile fresh",
+        "description": "Update your skills and availability so SkillMatch can route better student requests to you.",
+        "button": "Review requests"
+      },
+      "mentors": {
+        "camila": {
+          "role": "Frontend Mentor",
+          "skill": "Angular",
+          "availability": "Available today"
+        },
+        "mateo": {
+          "role": "Backend Mentor",
+          "skill": "ASP.NET Core",
+          "availability": "Tomorrow"
+        },
+        "lucia": {
+          "role": "Database Mentor",
+          "skill": "SQL Server",
+          "availability": "Few slots"
+        }
+      },
+      "activities": {
+        "newMatch": {
+          "title": "New mentor match found",
+          "description": "Angular mentor available for your frontend goal.",
+          "time": "8 min ago"
+        },
+        "requestUpdated": {
+          "title": "Request updated",
+          "description": "Your ASP.NET Core request received a response.",
+          "time": "26 min ago"
+        },
+        "skillProgress": {
+          "title": "Skill progress increased",
+          "description": "You improved your TypeScript learning score.",
+          "time": "1 hour ago"
+        }
+      },
+      "adminAction": {
+        "title": "Need to audit the system?",
+        "description": "Open the admin console to review users, mentor quality, requests, sessions and platform health from one place.",
+        "button": "Open admin panel"
+      }
+    },
+    "mentors": {
+      "hero": {
+        "eyebrow": "Mentor Catalog",
+        "title": "Discover mentors who already master what you want to learn.",
+        "description": "Search by technology, course or skill and find students ready to guide you with real academic experience.",
+        "mentorEyebrow": "Mentor Network",
+        "mentorTitle": "Review the mentor network without creating student requests.",
+        "mentorDescription": "Explore peer profiles, compare skills and keep your own mentor profile ready for assigned students.",
+        "searchLabel": "Search mentors, skills or courses",
+        "searchPlaceholder": "Angular, C#, databases, UX...",
+        "matchNow": "Match now",
+        "smartMatching": "Smart matching",
+        "signals": "Skills · Availability · Rating",
+        "adminEyebrow": "Mentor audit",
+        "adminTitle": "Review mentor coverage and profile quality.",
+        "adminDescription": "Inspect skills, availability, ratings and active mentor profiles before students rely on them."
+      },
+      "filters": {
+        "eyebrow": "Explore by skill",
+        "title": "Popular skills"
+      },
+      "card": {
+        "rating": "Rating",
+        "sessions": "Sessions",
+        "level": "Level",
+        "request": "Request mentoring",
+        "viewProfile": "View profile",
+        "manageProfile": "Manage profile",
+        "yourProfile": "Your profile"
+      },
+      "empty": {
+        "title": "No mentors found",
+        "description": "Try another skill, course or technology.",
+        "action": "Clear filters"
+      },
+      "detail": {
+        "hero": {
+          "eyebrow": "Mentor Profile",
+          "ownEyebrow": "Your Mentor Profile",
+          "description": "Review this mentor profile, academic strengths, availability and matching signals before requesting a session.",
+          "mentorDescription": "Review mentor skills and positioning. Requests are created by students, while mentors manage assigned support sessions.",
+          "back": "Back to mentors",
+          "request": "Request mentoring",
+          "manageProfile": "Manage profile",
+          "mentorOnlyNote": "Mentor view only",
+          "match": "Skill match"
+        },
+        "sections": {
+          "overview": "Mentor overview",
+          "skills": "Main skills",
+          "availability": "Availability",
+          "performance": "Mentor performance",
+          "about": "About this mentor",
+          "nextSteps": "Before requesting"
+        },
+        "labels": {
+          "university": "University",
+          "mainSkill": "Main skill",
+          "level": "Level",
+          "rating": "Rating",
+          "sessions": "Sessions",
+          "response": "Response time"
+        },
+        "about": {
+          "description": "This mentor has experience helping students understand academic topics through practical explanations, focused examples and project-based guidance."
+        },
+        "availability": {
+          "title": "Real mentor availability.",
+          "description": "These slots come from the mentor profile and help students choose a realistic time before creating a session.",
+          "emptyTitle": "No slots published",
+          "emptyDescription": "This mentor has not added availability yet."
+        },
+        "nextSteps": {
+          "requestGoal": "Prepare a clear learning goal for the session.",
+          "shareContext": "Mention your current blocker and what you already tried.",
+          "bringQuestions": "Bring specific questions to make the session more useful.",
+          "updateSkills": "Keep your skills and mentor description updated.",
+          "updateAvailability": "Review your availability so students know when you can help.",
+          "assignedRequests": "Use Requests to manage students assigned to your profile.",
+          "compareSkills": "Compare this mentor's skills with your own focus areas.",
+          "reviewAvailability": "Review how this profile presents availability and strengths.",
+          "sharePractice": "Use strong mentor profiles as reference for your own profile."
+        },
+        "notFound": {
+          "title": "Mentor not found",
+          "description": "The mentor profile you are looking for does not exist or is not available.",
+          "action": "Go back to mentors"
+        }
+      }
+    },
+    "requests": {
+      "hero": {
+        "eyebrow": "Help Requests",
+        "title": "Manage your academic support requests in one place.",
+        "description": "Create focused requests, track their status and connect with mentors who can help you move forward faster.",
+        "mentorEyebrow": "Assigned Requests",
+        "mentorTitle": "Manage the academic requests matched to your mentor profile.",
+        "mentorDescription": "Review student context, move active sessions forward and complete requests when the goal is reached.",
+        "primaryAction": "Create request",
+        "secondaryAction": "View mentors",
+        "mentorSecondaryAction": "View profile",
+        "activeRequests": "Active requests",
+        "matchedRequests": "Matched requests",
+        "completedRequests": "Completed requests",
+        "adminEyebrow": "Request Audit",
+        "adminTitle": "Review every academic request across SkillMatch.",
+        "adminDescription": "Inspect student requests, mentor assignments, session status and progress without changing the workflow.",
+        "adminSecondaryAction": "Open admin console"
+      },
+      "mentorWorkbench": {
+        "eyebrow": "Mentor queue",
+        "title": "Focus on the students assigned to your profile.",
+        "description": "Start matched sessions, complete active support work and keep your queue moving without leaving this workspace.",
+        "waiting": "Waiting for time",
+        "ready": "Ready to start",
+        "active": "Active now",
+        "completed": "Completed"
+      },
+      "mentorActionCenter": {
+        "eyebrow": "Action center",
+        "title": "Handle the next request that needs you.",
+        "items": "items",
+        "emptyTitle": "Your mentor queue is clear",
+        "emptyDescription": "Assigned requests that need a schedule, start or completion action will appear here.",
+        "waitingTitle": "Waiting for student schedule",
+        "waitingDescription": "The student needs to choose a time from your availability before you can start.",
+        "readyTitle": "Session ready to start",
+        "readyDescription": "A time is scheduled. Open the request, join the meeting and start support when the session begins.",
+        "activeTitle": "Active support in progress",
+        "activeDescription": "This session is already in progress. Complete it when the student reaches the agreed goal.",
+        "reviewTitle": "Review student context",
+        "reviewDescription": "Open the request to read the blocker, course and expected result before the session.",
+        "openRequest": "Open request",
+        "startNow": "Start now",
+        "completeNow": "Complete",
+        "reviewAvailability": "Review availability"
+      },
+      "mentorAgenda": {
+        "eyebrow": "Mentor agenda",
+        "title": "Upcoming session calendar",
+        "upcomingCount": "upcoming",
+        "sessionCount": "sessions",
+        "startsIn": "Starts in",
+        "join": "Join",
+        "emptyTitle": "No sessions scheduled",
+        "emptyDescription": "Schedule a matched request and it will appear here with the student, skill and time."
+      },
+      "sessionHistory": {
+        "eyebrow": "Session history",
+        "title": "Closed mentoring sessions",
+        "items": "items",
+        "emptyTitle": "No session history yet",
+        "emptyDescription": "Completed and cancelled sessions will appear here after you close them."
+      },
+      "summary": {
+        "pending": "Pending",
+        "matched": "Matched",
+        "inProgress": "In progress",
+        "completed": "Completed"
+      },
+      "filters": {
+        "eyebrow": "Request overview",
+        "title": "Track your requests",
+        "all": "All",
+        "pending": "Pending",
+        "matched": "Matched",
+        "inProgress": "In progress",
+        "completed": "Completed"
+      },
+      "cards": {
+        "angular": {
+          "title": "Need help with Angular routing",
+          "course": "Frontend Development",
+          "description": "I need to understand nested routes, layouts and route guards for my Angular project."
+        },
+        "backend": {
+          "title": "ASP.NET Core JWT authentication",
+          "course": "Backend Development",
+          "description": "I want guidance to implement secure login with JWT, roles and protected endpoints."
+        },
+        "database": {
+          "title": "SQL Server query optimization",
+          "course": "Database Systems",
+          "description": "I need help improving joins, indexes and query performance for an academic project."
+        }
+      },
+      "cardLabels": {
+        "status": "Status",
+        "skill": "Skill",
+        "mentor": "Mentor",
+        "student": "Student",
+        "created": "Created",
+        "session": "Session",
+        "viewDetails": "View details",
+        "edit": "Edit",
+        "findMentor": "Find mentor",
+        "scheduleSession": "Schedule session",
+        "upcomingSession": "Upcoming session",
+        "startSession": "Start session",
+        "completeSession": "Complete"
+      },
+      "status": {
+        "pending": "Pending",
+        "matched": "Matched",
+        "inProgress": "In progress",
+        "completed": "Completed"
+      },
+      "mentorNames": {
+        "notAssigned": "Not assigned yet",
+        "camila": "Camila Torres",
+        "mateo": "Mateo Rivera",
+        "lucia": "Lucía Mendoza",
+        "diego": "Diego Salazar"
+      },
+      "dates": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "twoDaysAgo": "2 days ago"
+      },
+      "insights": {
+        "eyebrow": "Smart request insights",
+        "title": "Your requests are becoming more focused.",
+        "description": "Clear requests with specific skills, goals and expected outcomes receive better mentor recommendations.",
+        "tipTitle": "Pro tip",
+        "tipDescription": "Add the course, topic, current blocker and what you already tried before asking for help.",
+        "quality": "Quality",
+        "course": "Course",
+        "goal": "Goal",
+        "context": "Context"
+      },
+      "mentorInsights": {
+        "eyebrow": "Mentor operating rhythm",
+        "title": "A clear queue makes every session easier to run.",
+        "description": "Use matched requests as your waiting room, move active sessions forward and complete requests only when the student goal is reached.",
+        "tipDescription": "Before starting a session, scan the course, blocker and expected result so your first response is specific."
+      },
+      "emptyState": {
+        "title": "No requests yet",
+        "description": "Create your first academic help request and SkillMatch will suggest mentors based on your needs.",
+        "mentorTitle": "No assigned student requests yet",
+        "mentorDescription": "New matched requests will appear here once students choose your profile or the matching engine assigns them to you.",
+        "action": "Create first request",
+        "adminTitle": "No requests in the system yet",
+        "adminDescription": "When students create academic help requests, they will appear here for admin review."
+      },
+      "form": {
+        "hero": {
+          "eyebrow": "New Request",
+          "title": "Create a focused academic help request.",
+          "description": "Tell SkillMatch what you need, what you already tried and which skill you want to improve. Clear requests get better mentor matches.",
+          "editEyebrow": "Edit Request",
+          "editTitle": "Refine your academic help request.",
+          "editDescription": "Update the course, skill, context and expected result before the mentoring flow continues."
+        },
+        "fields": {
+          "title": "Request title",
+          "titlePlaceholder": "Example: I need help with Angular routing",
+          "course": "Course or area",
+          "coursePlaceholder": "Frontend Development",
+          "skill": "Main skill",
+          "skillPlaceholder": "Angular",
+          "urgency": "Urgency level",
+          "description": "Describe your problem",
+          "descriptionPlaceholder": "Explain what you need help with, what you already tried and what result you expect.",
+          "descriptionHint": "Include your blocker, what you tried and the result you expect."
+        },
+        "urgency": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        },
+        "course": {
+          "frontend": "Frontend Development",
+          "backend": "Backend Development"
+        },
+        "path": {
+          "eyebrow": "Smart request path",
+          "title": "SkillMatch will use this route for matching.",
+          "area": "Area",
+          "skill": "Skill",
+          "matching": "Matching",
+          "emptyCourse": "Select an area",
+          "emptySkill": "Select a skill",
+          "defaultHint": "Choose an area to tune the match",
+          "frontendHint": "Frontend mentor route",
+          "backendHint": "Backend mentor route"
+        },
+        "selectedMentor": {
+          "eyebrow": "Selected mentor"
+        },
+        "actions": {
+          "create": "Create request",
+          "save": "Save changes",
+          "cancel": "Cancel",
+          "back": "Back to requests",
+          "creating": "Creating...",
+          "saving": "Saving..."
+        },
+        "tips": {
+          "title": "How to write a better request",
+          "specific": "Be specific about the course, topic and blocker.",
+          "context": "Mention what you already tried before asking.",
+          "goal": "Explain what you want to achieve after the session."
+        },
+        "visual": {
+          "request": "Request",
+          "course": "Course",
+          "skill": "Skill",
+          "match": "Match"
+        }
+      },
+      "detail": {
+        "hero": {
+          "eyebrow": "Request Detail",
+          "mentorEyebrow": "Assigned Student Request",
+          "title": "Review your academic help request.",
+          "description": "Check the request information, assigned mentor, status and next steps for this learning goal.",
+          "mentorDescription": "Review the student's context, start the session when you are ready and complete it once the learning goal is reached.",
+          "back": "Back to requests",
+          "edit": "Edit request",
+          "delete": "Delete",
+          "findMentor": "Find mentor",
+          "markProgress": "Mark in progress",
+          "complete": "Complete request",
+          "completed": "Completed",
+          "adminEyebrow": "Request Audit",
+          "adminDescription": "Inspect this request, student context, mentor assignment and session state without changing student or mentor actions."
+        },
+        "sections": {
+          "overview": "Request overview",
+          "student": "Student context",
+          "description": "Problem description",
+          "mentor": "Assigned mentor",
+          "timeline": "Request timeline",
+          "nextSteps": "Recommended next steps"
+        },
+        "labels": {
+          "course": "Course",
+          "skill": "Skill",
+          "status": "Status",
+          "created": "Created",
+          "mentor": "Mentor",
+          "urgency": "Urgency"
+        },
+        "student": {
+          "noEmail": "No email available"
+        },
+        "mentor": {
+          "notAssignedTitle": "No mentor assigned yet",
+          "notAssignedDescription": "SkillMatch can recommend mentors based on the skill and topic of this request.",
+          "assignedDescription": "This mentor matches your request based on skill compatibility, rating and availability.",
+          "viewProfile": "View mentor profile"
+        },
+        "session": {
+          "eyebrow": "Session time",
+          "title": "Schedule the mentoring session.",
+          "description": "Choose the date, duration and optional meeting link before moving this request into progress.",
+          "scheduledTitle": "Mentoring session scheduled.",
+          "scheduledDescription": "Both sides now have a clear time to meet and work on this request.",
+          "upcomingTitle": "Upcoming mentoring session.",
+          "upcomingDescription": "The session is ready. Join from here when it is time to meet.",
+          "activeTitle": "Session in progress.",
+          "activeDescription": "Use this request as the working space while the student and mentor move through the blocker.",
+          "completedTitle": "Session completed.",
+          "completedDescription": "This mentoring session is closed and ready for student feedback.",
+          "startsIn": "Starts in",
+          "joinMeeting": "Join meeting",
+          "action": "Schedule session",
+          "saveChanges": "Save session",
+          "saving": "Saving session...",
+          "reschedule": "Change session time",
+          "cancel": "Cancel session",
+          "openLink": "Open meeting link",
+          "noLink": "Link pending",
+          "suggestions": "Suggested slots from mentor availability",
+          "status": {
+            "scheduled": "Scheduled",
+            "completed": "Completed",
+            "cancelled": "Cancelled"
+          },
+          "labels": {
+            "when": "When",
+            "duration": "Duration",
+            "link": "Meeting link"
+          },
+          "form": {
+            "when": "Date and time",
+            "duration": "Duration in minutes",
+            "link": "Meeting link",
+            "notes": "Session notes",
+            "linkPlaceholder": "Example: https://meet.google.com/abc-defg-hij",
+            "notesPlaceholder": "Example: Bring the routing file and the error screenshot.",
+            "invalid": "Complete the date, time and duration before scheduling.",
+            "durationInvalid": "Choose a duration between 30 and 180 minutes."
+          }
+        },
+        "workflow": {
+          "eyebrow": "Mentor flow",
+          "waitingTitle": "Waiting for the student to schedule the session.",
+          "waitingDescription": "This request is already assigned to you. The next step belongs to the student: they need to choose a time from your availability before you can start.",
+          "readyTitle": "Session scheduled. Ready to start.",
+          "readyDescription": "Join the meeting when it is time and move the request to in progress once active support begins.",
+          "activeTitle": "Session in progress.",
+          "activeDescription": "Use this request as your working space and complete it only when the student reaches the agreed goal.",
+          "completedTitle": "Mentoring request completed.",
+          "completedDescription": "This session is closed. The student can now leave a review and your mentor score will update.",
+          "waitingAction": "Waiting for schedule",
+          "reviewAvailability": "Review availability",
+          "startAction": "Start session",
+          "completeAction": "Complete session",
+          "doneAction": "Completed",
+          "steps": {
+            "matched": "Matched",
+            "scheduled": "Scheduled",
+            "completed": "Completed"
+          }
+        },
+        "mentorNextAction": {
+          "eyebrow": "Next mentor action",
+          "waitingTitle": "Keep this request ready while the student schedules.",
+          "waitingDescription": "You cannot start yet because the session time is not set. Review your availability and the student context so the request is ready when they choose a slot.",
+          "readyTitle": "Start the scheduled session when it begins.",
+          "readyDescription": "The student already chose a time. Join the meeting if there is a link, then move the request to in progress when support starts.",
+          "activeTitle": "Close the session once the learning goal is reached.",
+          "activeDescription": "This request is in progress. Keep it open as your shared workspace and complete it only when the blocker is resolved.",
+          "completedTitle": "This mentoring flow is complete.",
+          "completedDescription": "The request is closed. The student can leave a review and the session remains in your history.",
+          "reviewTitle": "Review this assigned request.",
+          "reviewDescription": "Read the student's blocker, course, urgency and skill before the session moves forward.",
+          "reviewAvailability": "Review availability",
+          "startAction": "Start session",
+          "completeAction": "Complete session",
+          "doneAction": "Completed"
+        },
+        "studentWorkflow": {
+          "eyebrow": "Your next step",
+          "matchTitle": "Find a mentor for this request.",
+          "matchDescription": "SkillMatch can compare your skill, course and request context to recommend a mentor.",
+          "scheduleTitle": "Choose when the session will happen.",
+          "scheduleDescription": "You already have a mentor. Pick a time from their availability so both of you know when to meet.",
+          "waitingTitle": "Your request is matched.",
+          "waitingDescription": "The mentor is assigned. Review the mentor profile and schedule the session when you are ready.",
+          "readyTitle": "Session scheduled. Keep the link ready.",
+          "readyDescription": "You have a time reserved. Join the meeting when it starts and bring the context you wrote in this request.",
+          "activeTitle": "Session in progress.",
+          "activeDescription": "Use this request as the shared workspace while you and the mentor work through the blocker.",
+          "reviewTitle": "Leave a review to close the loop.",
+          "reviewDescription": "Your feedback updates the mentor rating and helps future students choose better.",
+          "reviewedTitle": "Request completed and reviewed.",
+          "reviewedDescription": "This mentoring flow is closed. You can create a new request whenever you need help again.",
+          "scheduleAction": "Choose session time",
+          "viewSessionAction": "View session details",
+          "reviewAction": "Review mentor",
+          "doneAction": "Review sent",
+          "steps": {
+            "requested": "Requested",
+            "matched": "Matched",
+            "scheduled": "Scheduled",
+            "review": "Review"
+          }
+        },
+        "review": {
+          "eyebrow": "Session review",
+          "completedEyebrow": "Review submitted",
+          "title": "Rate this mentoring session.",
+          "description": "Your review updates the mentor rating and helps future students choose with more confidence.",
+          "placeholder": "Example: The mentor helped me understand the blocker and gave me practical next steps.",
+          "error": "Write a short comment before submitting.",
+          "action": "Submit review",
+          "saving": "Saving review...",
+          "thanks": "Thanks for reviewing this session."
+        },
+        "timeline": {
+          "created": "Request created",
+          "createdDescription": "Your academic help request was registered in SkillMatch.",
+          "matching": "Matching process",
+          "matchingDescription": "SkillMatch is reviewing compatible mentors for your request.",
+          "mentorAssigned": "Mentor assigned",
+          "mentorAssignedDescription": "A compatible mentor can help you move forward."
+        },
+        "nextSteps": {
+          "prepareContext": "Prepare context before the session.",
+          "shareCode": "Share code, screenshots or notes if they help explain the problem.",
+          "defineGoal": "Define what result you want to achieve after the mentoring session.",
+          "mentorReviewContext": "Read the student's blocker and expected result before responding.",
+          "mentorStartSession": "Move the request to in progress when you begin active support.",
+          "mentorCloseLoop": "Complete the request only when the student reaches the agreed goal.",
+          "adminAuditStatus": "Verify that the request status matches the latest session state.",
+          "adminCheckSession": "Check whether a matched request already has a scheduled session.",
+          "adminReviewMentor": "Open the mentor profile if the assignment needs quality review."
+        },
+        "notFound": {
+          "title": "Request not found",
+          "description": "The request you are looking for does not exist or was removed.",
+          "action": "Go back to requests"
+        },
+        "matching": {
+          "loading": "Matching...",
+          "title": "Finding your best mentor",
+          "description": "SkillMatch is comparing skills, availability and request context to recommend a compatible mentor.",
+          "success": "Recommended mentor found",
+          "steps": {
+            "skill": "Analyzing skill",
+            "availability": "Checking availability",
+            "compatibility": "Ranking compatibility"
+          }
+        }
+      },
+      "adminInsights": {
+        "eyebrow": "Admin request audit",
+        "title": "The queue is healthiest when every request has an owner and a next step.",
+        "description": "Use this view to catch requests without sessions, stalled matches and completed work that still needs review context.",
+        "tipDescription": "Check status, assigned mentor and session state before deciding whether a request needs follow-up."
+      }
+    },
+    "profile": {
+      "hero": {
+        "eyebrow": "Student Profile",
+        "title": "Showcase your skills, goals and academic progress.",
+        "description": "Your SkillMatch profile helps mentors understand your learning path, current goals and the skills you want to improve.",
+        "mentorDescription": "Your mentor profile helps students understand your strengths, availability and the kind of academic support you can provide.",
+        "editProfile": "Edit profile",
+        "viewRequests": "View requests",
+        "studentRole": "Software Engineering Student",
+        "availability": "Available for mentoring sessions"
+      },
+      "stats": {
+        "skillMatches": "Skill matches",
+        "completedRequests": "Completed requests",
+        "mentorRating": "Mentor rating",
+        "learningStreak": "Learning streak",
+        "assignedRequests": "Assigned requests",
+        "completedSessions": "Completed sessions",
+        "availabilitySlots": "Availability slots"
+      },
+      "sections": {
+        "about": "About profile",
+        "skills": "Main skills",
+        "goals": "Learning goals",
+        "mentorFocus": "Mentor focus",
+        "activity": "Recent academic activity",
+        "availability": "Availability"
+      },
+      "about": {
+        "description": "Focused on web development, frontend architecture and backend fundamentals. Currently building SkillMatch as a personal portfolio project using Angular and ASP.NET Core."
+      },
+      "skills": {
+        "angular": "Angular",
+        "typescript": "TypeScript",
+        "aspnet": "ASP.NET Core",
+        "sql": "SQL Server",
+        "uxui": "UX/UI",
+        "api": "REST APIs"
+      },
+      "goals": {
+        "frontend": {
+          "title": "Improve frontend architecture",
+          "description": "Practice Angular layouts, routing, signals and reusable components."
+        },
+        "backend": {
+          "title": "Strengthen backend security",
+          "description": "Learn JWT authentication, roles and protected endpoints with ASP.NET Core."
+        },
+        "database": {
+          "title": "Build stronger database foundations",
+          "description": "Improve SQL queries, relationships and data modeling."
+        },
+        "custom": {
+          "description": "Learning goal added from your profile editor."
+        }
+      },
+      "activity": {
+        "requestCreated": {
+          "title": "Created a new help request",
+          "description": "Asked for guidance with Angular routing and layouts.",
+          "time": "Today"
+        },
+        "mentorMatched": {
+          "title": "Matched with a frontend mentor",
+          "description": "Camila Torres matched with your Angular learning goal.",
+          "time": "Yesterday"
+        },
+        "profileUpdated": {
+          "title": "Updated skills",
+          "description": "Added ASP.NET Core and SQL Server to your profile.",
+          "time": "2 days ago"
+        },
+        "empty": {
+          "title": "No recent academic activity yet",
+          "description": "Create or receive a request and SkillMatch will show your latest progress here.",
+          "time": "Not started"
+        }
+      },
+      "availability": {
+        "weekdays": "Weekdays",
+        "weekdaysTime": "7:00 PM - 10:00 PM",
+        "weekend": "Weekend",
+        "weekendTime": "10:00 AM - 1:00 PM",
+        "mode": "Preferred mode",
+        "modeValue": "Online sessions"
+      },
+      "sessions": {
+        "eyebrow": "Mentor agenda",
+        "title": "Upcoming student sessions",
+        "viewAll": "View queue",
+        "emptyTitle": "No sessions scheduled",
+        "emptyDescription": "Scheduled requests will appear here with the student, skill and meeting time."
+      },
+      "days": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
+      },
+      "edit": {
+        "eyebrow": "Profile editor",
+        "title": "Update your public learning profile",
+        "mentorTitle": "Update your public mentor profile",
+        "fullName": "Full name",
+        "role": "Role",
+        "description": "Profile description",
+        "descriptionHint": "Write a short summary of your academic learning path.",
+        "bio": "Mentor bio",
+        "bioHint": "Explain what you can help students with and how you guide sessions.",
+        "skills": "Skills, separated by commas",
+        "goals": "Goals, one per line as title | description",
+        "availability": "Availability slots",
+        "save": "Save profile",
+        "cancel": "Cancel",
+        "skillsHint": "Example: Angular, TypeScript, SQL Server",
+        "goalsHint": "Write one goal per line. Use title | description for more detail.",
+        "availabilityHint": "Use one slot per line: Monday | 19:00 | 22:00",
+        "saving": "Saving..."
+      }
+    },
+    "settings": {
+      "hero": {
+        "eyebrow": "Settings",
+        "title": "Customize your SkillMatch experience.",
+        "description": "Manage your account preferences, language, notifications and visibility settings from one clean workspace.",
+        "saveChanges": "Save changes",
+        "reset": "Reset",
+        "saving": "Saving...",
+        "resetting": "Resetting..."
+      },
+      "sections": {
+        "account": "Account preferences",
+        "notifications": "Notifications",
+        "privacy": "Privacy",
+        "learning": "Learning preferences",
+        "appearance": "Appearance"
+      },
+      "account": {
+        "profileVisibility": "Profile visibility",
+        "profileVisibilityDescription": "Allow mentors and students to view your academic profile.",
+        "mentorMode": "Mentor mode",
+        "mentorModeDescription": "Let other students request mentoring sessions from you.",
+        "universityEmail": "University email",
+        "universityEmailDescription": "Use your academic email for verification and trust signals."
+      },
+      "notifications": {
+        "newMatches": "New mentor matches",
+        "newMatchesDescription": "Receive alerts when SkillMatch finds a strong mentor recommendation.",
+        "requestUpdates": "Request updates",
+        "requestUpdatesDescription": "Get notified when a mentor replies or your request status changes.",
+        "weeklySummary": "Weekly learning summary",
+        "weeklySummaryDescription": "Receive a short summary of your learning progress every week."
+      },
+      "privacy": {
+        "showAvailability": "Show availability",
+        "showAvailabilityDescription": "Display your available mentoring hours on your profile.",
+        "showRating": "Show rating",
+        "showRatingDescription": "Allow others to see your mentor rating and session feedback.",
+        "dataUsage": "Smart recommendation data",
+        "dataUsageDescription": "Use your skills, requests and activity to improve mentor matching."
+      },
+      "learning": {
+        "mainGoal": "Main learning goal",
+        "mainGoalValue": "Improve full-stack development skills",
+        "preferredMode": "Preferred mentoring mode",
+        "preferredModeValue": "Online sessions",
+        "focusArea": "Current focus area",
+        "focusAreaValue": "Angular and ASP.NET Core"
+      },
+      "appearance": {
+        "theme": "Theme",
+        "themeValue": "Light premium",
+        "language": "Language",
+        "languageValue": "English / Spanish",
+        "density": "Interface density",
+        "densityValue": "Comfortable"
+      },
+      "status": {
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "recommended": "Recommended"
+      },
+      "feedback": {
+        "saved": "Settings saved",
+        "reset": "Settings reset"
+      },
+      "visual": {
+        "control": "Control",
+        "alerts": "Alerts",
+        "privacy": "Privacy"
+      }
+    },
+    "common": {
+      "availableToday": "Available today",
+      "availableTomorrow": "Available tomorrow",
+      "fewSlotsLeft": "Few slots left",
+      "usuallyRepliesIn": "Usually replies in",
+      "minutes": "min"
+    },
+    "forms": {
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address.",
+        "minLength": "Use a little more detail."
+      }
+    },
+    "feedback": {
+      "dashboardRefreshed": "Dashboard refreshed with the latest activity.",
+      "authFormInvalid": "Complete your email and password before continuing.",
+      "mentorAssigned": "Mentor assigned successfully.",
+      "requestInProgress": "Request moved to in progress.",
+      "requestCompleted": "Request completed. Great work.",
+      "profileSaved": "Profile saved successfully.",
+      "profileFormInvalid": "Complete the highlighted profile fields before saving.",
+      "requestCreated": "Request created successfully.",
+      "requestUpdated": "Request updated successfully.",
+      "requestFormInvalid": "Complete the highlighted fields before creating the request.",
+      "requestDeleted": "Request deleted.",
+      "reviewSubmitted": "Review submitted successfully.",
+      "reviewFormInvalid": "Write a short review before submitting your rating.",
+      "sessionScheduled": "Session scheduled successfully.",
+      "sessionCancelled": "Session cancelled.",
+      "sessionRequired": "Schedule the session before starting.",
+      "sessionFormInvalid": "Complete the session details before saving.",
+      "sessionScheduleFailed": "Choose a time inside the mentor availability and without another scheduled session.",
+      "sessionAvailabilityFailed": "Choose a time inside the mentor availability.",
+      "sessionConflictFailed": "That time overlaps with another scheduled session.",
+      "sessionFutureFailed": "Choose a future date and time.",
+      "sessionStateFailed": "This request needs an assigned mentor and matched status before scheduling.",
+      "sessionPermissionFailed": "Only the student who created the request can schedule the session.",
+      "sessionCancelFailed": "We could not cancel the session. Try again.",
+      "adminExported": "Admin export downloaded.",
+      "adminUserSuspended": "User suspended. They can no longer sign in.",
+      "adminUserActivated": "User activated.",
+      "adminRoleChanged": "User role updated.",
+      "adminRequestDeleted": "Request removed from admin console.",
+      "adminActionFailed": "Admin action could not be completed.",
+      "adminSelfActionBlocked": "You cannot change or suspend your own admin account here.",
+      "filtersCleared": "Filters cleared.",
+      "settingsSaved": "Settings saved successfully.",
+      "settingsReset": "Settings reset to defaults.",
+      "sessionExpired": "Your session expired. Sign in again to continue."
+    }
+  },
+  "footer": {
+    "public": {
+      "description": "A smart academic mentoring platform built to connect students with the right mentors, skills and learning opportunities.",
+      "platform": "Platform",
+      "builtForLearning": "Built for learning",
+      "fastMatching": "Fast matching",
+      "studentMentors": "Student mentors",
+      "smartSkills": "Smart skills"
+    },
+    "app": {
+      "portfolioProject": "Portfolio project",
+      "versionLabel": "Version",
+      "developedBy": "Developed by Alexander Auden Aliaga Ocampo."
+    },
+    "developedBy": "Developed by Alexander Auden Aliaga Ocampo.",
+    "copyright": "© {{ year }} SkillMatch. Developed by Alexander Auden Aliaga Ocampo.",
+    "portfolioProject": "Portfolio project"
+  },
+  "auth": {
+    "errors": {
+      "invalidCredentials": "We could not sign you in. Please check your credentials.",
+      "signUpFailed": "We could not create your account. Please try again.",
+      "emailAlreadyRegistered": "This email is already registered. Try signing in instead.",
+      "validation": "Please check the information and try again.",
+      "sessionExpired": "Your session expired. Please sign in again."
+    }
+  },
+  "language": {
+    "english": "English",
+    "spanish": "Spanish"
+  }
+}

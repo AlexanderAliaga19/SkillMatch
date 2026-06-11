@@ -1,0 +1,55 @@
+<footer class="footer">
+  <div class="footer-glow"></div>
+
+  <section class="footer-content">
+    <div class="footer-brand">
+      <div class="brand-logo">
+        <mat-icon>hub</mat-icon>
+      </div>
+
+      <div>
+        <h2>{{ 'brand.name' | translate }}</h2>
+
+        <p>
+          {{ 'footer.public.description' | translate }}
+        </p>
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <h3>{{ 'footer.public.platform' | translate }}</h3>
+
+      <div class="footer-links">
+        @for (link of platformLinks; track link.labelKey) {
+          <a [routerLink]="link.route">
+            {{ link.labelKey | translate }}
+          </a>
+        }
+      </div>
+    </nav>
+
+    <div class="footer-badges">
+      <h3>{{ 'footer.public.builtForLearning' | translate }}</h3>
+
+      <div class="badge-list">
+        @for (badge of featureBadges; track badge.labelKey) {
+          <span class="feature-badge">
+            <mat-icon>{{ badge.icon }}</mat-icon>
+            {{ badge.labelKey | translate }}
+          </span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="footer-bottom">
+    <p>
+      {{ 'footer.copyright' | translate: { year: currentYear } }}
+    </p>
+
+    <span class="status-pill">
+      <span class="status-dot"></span>
+      {{ 'footer.portfolioProject' | translate }}
+    </span>
+  </section>
+</footer>

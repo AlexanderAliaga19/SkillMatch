@@ -1,0 +1,70 @@
+@SkillMatchApi_HostAddress = http://localhost:5201
+
+### Health
+GET {{SkillMatchApi_HostAddress}}/api/health
+Accept: application/json
+
+### Mentors
+GET {{SkillMatchApi_HostAddress}}/api/mentors
+Accept: application/json
+
+### Requests
+GET {{SkillMatchApi_HostAddress}}/api/requests
+Accept: application/json
+
+### Dashboard Summary
+GET {{SkillMatchApi_HostAddress}}/api/dashboard/summary
+Accept: application/json
+
+### Current Profile
+GET {{SkillMatchApi_HostAddress}}/api/profile/me
+Accept: application/json
+
+### Update Profile
+PUT {{SkillMatchApi_HostAddress}}/api/profile/me
+Content-Type: application/json
+
+{
+  "fullName": "Alexander Aliaga",
+  "role": "Student",
+  "skills": [
+    "Angular",
+    "TypeScript",
+    "ASP.NET Core",
+    "SQL"
+  ],
+  "goals": [
+    {
+      "icon": "architecture",
+      "title": "Frontend architecture",
+      "description": "Build cleaner Angular features with reusable components."
+    },
+    {
+      "icon": "storage",
+      "title": "Database practice",
+      "description": "Model requests, mentors and progress using real SQL data."
+    }
+  ]
+}
+
+### Sign In
+POST {{SkillMatchApi_HostAddress}}/api/auth/sign-in
+Content-Type: application/json
+
+{
+  "email": "student@skillmatch.com",
+  "password": "student123"
+}
+
+### Create Request
+POST {{SkillMatchApi_HostAddress}}/api/requests
+Content-Type: application/json
+
+{
+  "mentorProfileId": null,
+  "title": "I need help with SQL joins",
+  "course": "Database Fundamentals",
+  "skill": "SQL",
+  "description": "I need help understanding inner joins and left joins.",
+  "urgency": "Medium"
+}

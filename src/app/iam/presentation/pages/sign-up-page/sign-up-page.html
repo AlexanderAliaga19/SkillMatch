@@ -1,0 +1,189 @@
+<section class="auth-page sign-up-page page-enter">
+  <section class="auth-card-section">
+    <form class="auth-card" [formGroup]="signUpForm" autocomplete="off" (ngSubmit)="signUp()">
+      <span class="eyebrow">
+        {{ 'public.auth.signUp.card.eyebrow' | translate }}
+      </span>
+
+      <h2>
+        {{ 'public.auth.signUp.card.title' | translate }}
+      </h2>
+
+      <p>
+        {{ 'public.auth.signUp.card.description' | translate }}
+      </p>
+
+      <div class="role-preview">
+        <button
+          type="button"
+          [class.active]="signUpForm.controls.role.value === 'Student'"
+          (click)="selectRole('Student')">
+          <mat-icon>school</mat-icon>
+
+          <div>
+            <strong>{{ 'public.auth.signUp.roles.student.title' | translate }}</strong>
+            <span>{{ 'public.auth.signUp.roles.student.description' | translate }}</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          [class.active]="signUpForm.controls.role.value === 'Mentor'"
+          (click)="selectRole('Mentor')">
+          <mat-icon>workspace_premium</mat-icon>
+
+          <div>
+            <strong>{{ 'public.auth.signUp.roles.mentor.title' | translate }}</strong>
+            <span>{{ 'public.auth.signUp.roles.mentor.description' | translate }}</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="form-grid two-columns">
+        <mat-form-field appearance="fill">
+          <mat-label>
+            {{ 'public.auth.signUp.card.firstNameLabel' | translate }}
+          </mat-label>
+
+          <input
+            matInput
+            autocomplete="off"
+            formControlName="firstName"
+            [placeholder]="'public.auth.signUp.card.firstNamePlaceholder' | translate" />
+
+          @if (signUpForm.controls.firstName.hasError('required')) {
+            <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>
+            {{ 'public.auth.signUp.card.lastNameLabel' | translate }}
+          </mat-label>
+
+          <input
+            matInput
+            autocomplete="off"
+            formControlName="lastName"
+            [placeholder]="'public.auth.signUp.card.lastNamePlaceholder' | translate" />
+
+          @if (signUpForm.controls.lastName.hasError('required')) {
+            <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="fill">
+        <mat-label>
+          {{ 'public.auth.signUp.card.emailLabel' | translate }}
+        </mat-label>
+
+        <mat-icon matPrefix>mail</mat-icon>
+
+        <input
+          matInput
+          autocomplete="off"
+          type="email"
+          formControlName="email"
+          [placeholder]="'public.auth.signUp.card.emailPlaceholder' | translate" />
+
+        @if (signUpForm.controls.email.hasError('required')) {
+          <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+        }
+
+        @if (signUpForm.controls.email.hasError('email')) {
+          <mat-error>{{ 'app.forms.errors.email' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>
+          {{ 'public.auth.signUp.card.passwordLabel' | translate }}
+        </mat-label>
+
+        <mat-icon matPrefix>lock</mat-icon>
+
+        <input
+          matInput
+          autocomplete="off"
+          [type]="passwordVisible() ? 'text' : 'password'"
+          formControlName="password"
+          [placeholder]="'public.auth.signUp.card.passwordPlaceholder' | translate" />
+
+        <button
+          matSuffix
+          class="password-toggle"
+          type="button"
+          [attr.aria-label]="passwordVisible() ? ('public.auth.signUp.card.hidePassword' | translate) : ('public.auth.signUp.card.showPassword' | translate)"
+          [attr.title]="passwordVisible() ? ('public.auth.signUp.card.hidePassword' | translate) : ('public.auth.signUp.card.showPassword' | translate)"
+          (click)="togglePasswordVisibility()">
+          <mat-icon>{{ passwordVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+
+        @if (signUpForm.controls.password.hasError('required')) {
+          <mat-error>{{ 'app.forms.errors.required' | translate }}</mat-error>
+        }
+
+        @if (signUpForm.controls.password.hasError('minlength')) {
+          <mat-error>{{ 'app.forms.errors.minLength' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      @if (authError) {
+        <p class="auth-error">
+          {{ authError | translate }}
+        </p>
+      }
+
+      <button
+        mat-flat-button
+        class="primary-auth-button"
+        type="submit"
+        [disabled]="isLoading">
+        {{ 'public.auth.signUp.card.primaryAction' | translate }}
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+
+      <p class="auth-switch">
+        {{ 'public.auth.signUp.card.alreadyHaveAccount' | translate }}
+
+        <a routerLink="/sign-in">
+          {{ 'public.auth.signUp.card.signIn' | translate }}
+        </a>
+      </p>
+    </form>
+  </section>
+
+  <section class="auth-visual">
+    <div class="visual-content">
+      <span class="eyebrow">
+        {{ 'public.auth.signUp.visual.eyebrow' | translate }}
+      </span>
+
+      <h1>
+        {{ 'public.auth.signUp.visual.title' | translate }}
+      </h1>
+
+      <p>
+        {{ 'public.auth.signUp.visual.description' | translate }}
+      </p>
+
+      <div class="benefit-list">
+        <span>
+          <mat-icon>auto_awesome</mat-icon>
+          {{ 'public.auth.signUp.benefits.recommendations' | translate }}
+        </span>
+
+        <span>
+          <mat-icon>hub</mat-icon>
+          {{ 'public.auth.signUp.benefits.support' | translate }}
+        </span>
+
+        <span>
+          <mat-icon>analytics</mat-icon>
+          {{ 'public.auth.signUp.benefits.tracking' | translate }}
+        </span>
+      </div>
+    </div>
+  </section>
+</section>
