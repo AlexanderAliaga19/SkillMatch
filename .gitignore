@@ -10,9 +10,12 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+pnpm-debug.log
+*.log
 
 # IDEs and editors
 .idea/
+.vs/
 .project
 .classpath
 .c9/
@@ -29,16 +32,36 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# Local AI/editor agent workspaces
+.agents/
+.claude/
+
 # Backend (ASP.NET Core)
 backend/**/bin/
 backend/**/obj/
 backend/**/appsettings.Development.json
+backend/**/*.user
+backend/**/*.suo
+backend/**/TestResults/
+backend/**/artifacts/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+*.crt
+secrets.json
+appsettings.Local.json
 
 # Miscellaneous
 /.angular/
 .sass-cache/
 /connect.lock
 /coverage
+coverage/
 /libpeerconnection.log
 testem.log
 /typings
